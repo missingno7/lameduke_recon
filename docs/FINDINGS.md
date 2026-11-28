@@ -1559,4 +1559,18 @@ Each entry names the command or artefact that supports it.
   raytrace, wallfront; partly others) end in "no source-level lever known".
 - RESULT (ledger): spawn 259 -> 261/276 and prelevel 296 -> 297/320 at exact extents (x/y declaration order in spawn,
   already a steered line; an independent owner store moved after two hittype stores); PREMAP 558 blocks, 10 STRICT.
+- unsteer (build/workers/unsteer/REPORT.md): 129 compiler-steering sites inventoried (COMPILER_STEERED comments plus
+  unmarked ones from history), 139 single reversions to the natural form: 26 unneeded, 51 needed by a STRICT function,
+  60 lose NEAR blocks, 1 gain, 1 trade (packet decoder). NEGATIVE for the hypothesis that earlier steering holds the
+  source in local optima: the fully un-steered source loses 393 matched blocks and 51 STRICT functions, and a
+  combination search over 42 lanes returns only the single gain. Both controls (prelevel `tile`, sync
+  `packet_length`) are rediscovered. Integrated: moveactors 501 -> 502/521 (`sprite[i].yvel++` replaces the staged
+  bomb timer) and 11 byte-identical restorations of natural C in ACTORS, GAME, PREMAP (newgame's `owned` byte) and
+  MULTI (getpacket's function-scope position/address) - same bytes, steering removed.
+- donorlat (build/workers/donorlat/REPORT.md): donor spellings (Duke 1.3D/1.5, Ken 2000, Apogee) substituted into 30
+  STRICT functions, 84 DOS trials: 43 keep the match, 41 break it (78 of the 84 are declaration lists/variables) -
+  the later sources' declaration order is NOT a reliable prior for the 1994 order. Only 119 donor alternatives exist
+  across the 13 open groups (our text already follows the donors; 11 groups have none): 457 distinct outcomes,
+  0 new STRICT. Integrated: cheatkeys 263 -> 264/290 from the donor declaration order `short i, p;` in
+  operateforcefields (Duke 1.5).
 

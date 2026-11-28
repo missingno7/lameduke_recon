@@ -498,7 +498,6 @@ void getpackets(void)
 /* Wait until every player is ready. After Ken Silverman's waitforeverybody, Build GAME.C (1995); Duke 1.5 PREMAP.C keeps the name. */
 void waitforeverybody(void)
 {
-    long player; /* COMPILER_STEERED: keep the send index separate from the ready-count walk. */
     long i, j;
     long start;
 
@@ -517,9 +516,9 @@ void waitforeverybody(void)
             if (totalclock >= oldtotalclock + 120) {
                 oldtotalclock = totalclock;
                 tempbuf[0] = 5;
-                for (player = connecthead; player >= 0; player = connectpoint2[player])
-                    if (player != connecthead)
-                        sendpacket(player, (unsigned char *)tempbuf, 1);
+                for (i = connecthead; i >= 0; i = connectpoint2[i])
+                    if (i != connecthead)
+                        sendpacket(i, (unsigned char *)tempbuf, 1);
             }
             getpackets();
             ready = 0;
@@ -688,11 +687,7 @@ void myos(short x, short y, short tilenum, unsigned char shade,
 /* Big-font text; returns the next x. Duke Nukem 3D 1.5 keeps the name. */
 long gametext(long x, long y, unsigned char *t, unsigned char s)
 {
-    /* COMPILER_STEERED: the glyph and line origin persist across characters. */
-    short ac;
-    short left;
-
-    left = x;
+    short ac, left = x;
     if (ps[screenpeek].dimensionmode == 2)
         return 0;
     while (*t) {
@@ -2399,9 +2394,7 @@ void closedemowrite(void)
  * (short) casts on the wall-loop starts keep this NEAR reconstruction's signed loads (COMPILER_STEERED). */
 void moveeffectors(void)
 {
-    long q;
-    long l;
-    long m;
+    long q, l, m;
     short nexti;
     short i;
     short startwall;

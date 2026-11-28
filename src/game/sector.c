@@ -645,7 +645,7 @@ void operatemasterswitches(short low)
 /* Switch the force fields on channel low (or all) on/off. */
 void operateforcefields(short low)
 {
-    short p, i;
+    short i, p;
 
     for (p = 0; p < numanimwalls; p++) {
         i = animwall[p].wallnum;

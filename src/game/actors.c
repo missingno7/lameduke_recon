@@ -356,14 +356,10 @@ void moveactors(void)
                     switch (sprite[j].lotag) {
                     case 2:
                     case 21:
-                        /* COMPILER_STEERED: hold the activation value in l, as in case 3. */
-                        l = 1;
-                        hittype[j][0] = l;
+                        hittype[j][0] = 1;
                         break;
                     case 3:
-                        /* COMPILER_STEERED: the named constant changes the master-switch allocation. */
-                        l = 1;
-                        hittype[j][4] = l;
+                        hittype[j][4] = 1;
                         break;
                     case 23:
                         sprite[i].shade = 1;
@@ -800,9 +796,7 @@ wait:
                 sprite[i].xvel = 0;
             MOVE_ALONG(i, sprite[i].zvel, 0);
             if (ps[l].hbomb_on == 0 && ps[l].i == sprite[i].owner) {
-                /* COMPILER_STEERED: stage the bomb timer before testing visibility. */
-                j = 1 + sprite[i].yvel;
-                sprite[i].yvel = j;
+                sprite[i].yvel++;
                 if (sprite[i].xrepeat || sprite[i].yrepeat) {
                     sprite[i].xrepeat = sprite[i].yrepeat = 0;
                     hitradius(i, 3092, sprite[i].extra);
@@ -889,9 +883,8 @@ wait:
                 sector[sect].ceilingshade = 20;
             }
         } else if (sprite[i].picnum >= REACTOR && sprite[i].picnum <= 625) {
-            /* COMPILER_STEERED: the frame-first sum pairs with the narrow slime phase above. */
             if ((krand() >> 8) >= 63)
-                sprite[i].picnum = 620 + (short)t[2];
+                sprite[i].picnum = 620 + t[2];
             else
                 sprite[i].picnum = 623 + t[2];
             if (++t[2] == 3)
@@ -1127,8 +1120,7 @@ void moveweapons(void)
 /* Update effect sprites (status 5): debris, gibs, casings and splashes; other effects run CON. */
 void moveexplosions(void)
 {
-    /* COMPILER_STEERED: local order selects the effect loop stack homes. */
-    short i, sect, nexti;
+    short i, nexti;
     long x;
     short p;
     /* COMPILER_STEERED: keep the arm blood angle in a separate short. */
@@ -1136,6 +1128,7 @@ void moveexplosions(void)
 
     for (i = headspritestat[STAT_MISC]; i >= 0; i = nexti) {
         long *t;
+        short sect;
 
         nexti = nextspritestat[i];
         sect = sprite[i].sectnum;
@@ -1502,8 +1495,7 @@ void movefx(void)
 void movestandables(void)
 {
     short nexti;
-    short i;
-    short p;
+    short i, p;
     short j;
     short sect;
     short craneplayer;

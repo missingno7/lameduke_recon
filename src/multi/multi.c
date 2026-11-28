@@ -691,9 +691,6 @@ void sendpacket(short otherconnectindex, unsigned char *buffer, short length)
 
 short getpacket(short *otherconnectindex, unsigned char *buffer)
 {
-    /* COMPILER_STEERED. Share the widened input position and flat address. */
-    long position;
-    unsigned long address;
     short start, length, sublength, i, j;
     unsigned char totalbad, bad, toindex;
 
@@ -718,8 +715,7 @@ short getpacket(short *otherconnectindex, unsigned char *buffer)
                         syncbuf[syncbufleng++] = ESC2;
                     else if (i < 64)
                     {
-                        /* COMPILER_STEERED. Keep the ring mask on the short index. */
-                        i = ((short)outbufindex[i] + COMBUFSIZ - 2) & (COMBUFSIZ - 1);
+                        i = (outbufindex[i] + COMBUFSIZ - 2) & (COMBUFSIZ - 1);
                         outbuf[i] = ESC1;
                         outbuf[i + 1] = ESC2;
                         _disable();
@@ -826,8 +822,8 @@ short getpacket(short *otherconnectindex, unsigned char *buffer)
             }
             else if (toindex != 254)
             {
-                position = *inbufplc;
-                address = (unsigned long)inbuf;
+                long position = *inbufplc;
+                unsigned long address = (unsigned long)inbuf;
                 j = *(volatile unsigned char *)(position + address);
                 *inbufplc = (*inbufplc + 1) & (COMBUFSIZ - 1);
                 if (j != netincnt[*otherconnectindex]) bad = 1;
@@ -849,8 +845,8 @@ short getpacket(short *otherconnectindex, unsigned char *buffer)
             {
                 /* COMPILER_STEERED. Accumulate the flat input address after forming dst. */
                 unsigned char *dst;
-                position = *inbufplc;
-                address = (unsigned long)inbuf;
+                long position = *inbufplc;
+                unsigned long address = (unsigned long)inbuf;
                 dst = buffer + i;
                 *dst = *(volatile unsigned char *)(position + address);
                 *inbufplc = (*inbufplc + 1) & (COMBUFSIZ - 1);
