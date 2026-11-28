@@ -166,7 +166,8 @@ void netoff(void)
 
 int neton(void)
 {
-    short i, j;
+    /* COMPILER_STEERED. The long counters have signed 16-bit indices and tests. */
+    long i, j;
     /* COMPILER_STEERED. Name the IPX address buffer for the copy and node-number reads. */
     volatile unsigned char *address;
     /* COMPILER_STEERED. Stage the low segment byte before each store. */
@@ -228,13 +229,21 @@ int neton(void)
     ecbput[8] = 0;
     *inbufplc = 0;
     *inbufend = 0;
-    for (j = 0; j < MAXPLAYERS; j++)
-        netoutcnt[j] = netincnt[j] = 0;
+    j = 0;
+    do
+        netoutcnt[(short)j] = netincnt[(short)j] = 0;
+    while ((short)++j < MAXPLAYERS);
     prevpacketlength = 0;
     prevpacketindex = 0;
 
-    for (i = 0; i < 30; i++) ipxin[i] = 0;
-    for (i = 0; i < 48; i++) ecbget[i] = 0;
+    i = 0;
+    do
+        ipxin[(short)i] = 0;
+    while ((short)++i < 30);
+    j = 0;
+    do
+        ecbget[(short)j] = 0;
+    while ((short)++j < 48);
     ecbget[4] = (long)rmnethandler - rmoffset32;
     ecbget[5] = ((long)rmnethandler - rmoffset32) >> 8;
     segmentlow = rmsegment16;

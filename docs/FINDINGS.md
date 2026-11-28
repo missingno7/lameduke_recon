@@ -1602,4 +1602,16 @@ Each entry names the command or artefact that supports it.
   arguments with the oracle's widths; 58 call sites distinguish the models and the existing mixed per-file
   declarations explain all of them; removing prototypes wholesale does not compile GAME and, with three declarations
   restored, loses 6 STRICT functions and 95 blocks; no declaration variant raises any NEAR block count.
+- RESULT neton STRICT (1,079 B; MULTI 23/25) - astra-multi: the three initialisation loops use long counters with
+  signed 16-bit subscripts and tests in do-while form; reusing one long counter raises its savings to 328, ahead of
+  the widened index at 280. COMPILER_STEERED (marked): Ken's later text supports long counters and indexed copies,
+  the narrowing casts are not attested. Not integrated: sendpacket 10 -> 3 B (source/destination address tie at 120;
+  needs volatile-pointer staging), getpacket stays 4 B (header-first write recovers the shift/count order; the raw
+  header then favours EDX over EAX by 2). Total 619/666.
+- msearch pass 3 (REPORT3.md): context operators (global types, callee declarations, signatures, macro/function,
+  include order): 2/14 dev cases restored, all seven out-of-body obstructions reached; planted global-type faults
+  recovered 10/12 with 24 DOS-confirmed false friends (target exact, another STRICT function lost). Live, 17 small
+  residues, 20,000 proposals: 0 protected STRICT gains; one trade (nonsharedkeys vs playback) whose lead astra-game
+  turned into the in-body `-1U` match. Neutral diversity r=1/3/10: 13/11/11 of 64 at 500 and 11/13/10 of 28 at
+  5,000 - no general benefit; same-object sources diverge on only 2.77 % of aligned edits.
 
