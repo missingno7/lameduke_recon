@@ -116,6 +116,11 @@ hide a misunderstanding.
 - `tools/permute/permute.py UNIT FUNC... --out DIR` — automated search over semantics-neutral C rewrites
   (declaration order, temporaries, commutative operands, independent statements, loop forms) with whole-unit STRICT
   regression checks and DOS confirmation; workers set PERMUTE_WORK to their own directory.
+- `tools/msearch/run.py SPACE.json [--source UNIT.c] --out DIR` — hypothesis-space search (supersedes permute for new
+  work; docs/MSEARCH_HYPOTHESES.md, examples in tools/msearch/examples/): a reasoning worker writes a small JSON space
+  (targets, protected publics, per site a list of spellings or an operator with a scope: literal, order,
+  counter-and-uses, loop-grid, materialize, ...) and the engine enumerates or searches it on whole units with DOS
+  confirmation; `--mode auto` runs aimed automatic proposals. Use it instead of compiling variant grids by hand.
 - `tools/donors.py FUNC...` — one-stop donor lookup (source donors compiled with our Watcom 9.5, dated binary donors,
   Ken GAME.C ancestry, Duke 1.5 / extras / raynorpat hits). RULE: run it before writing or rewriting any function;
   start from the closest historical text and record which donor you used.
