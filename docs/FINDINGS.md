@@ -1532,4 +1532,20 @@ Each entry names the command or artefact that supports it.
   directly (removes the earlier COMPILER_STEERED `packet_length` local); all 37 GAME STRICT kept. Not integrated:
   drawmaskwall 79/79 blocks, 7 -> 5 B via reuse of the dead local `bot` and grouvline 448 -> 444 via `col` (steered
   reuse of unrelated locals; build/workers/reach/live/engine/proof-29287-51317/); SECTOR/PREMAP positional-only gains.
+- judge (build/workers/judge/REPORT.md; sealed truths, predictions hash verified): reach's frozen predictions on the 31
+  held-out cases: OPEN recall 253/301 changed token runs (84.1 %) with 43.8 % of anchors kept (2.28x reduction;
+  dev 84.5 % / 44.1 %); the true lost fact is in the top 1 / 3 / 10 of the ranked suspects in 17 / 21 / 28 of 28
+  changed cases. 141/301 changed runs overlap FREE anchors (truth and start compile alike there); 21 runs overlap
+  ONLY frozen anchors and three of those are jointly binary-relevant: FREE sites are deprioritised, never locked.
+  Predicted separators coincide with no erased fact.
+- websurvey (build/workers/websurvey/REPORT.md, 2026-11-28): online survey of Watcom and other matching projects.
+  Daggerfall (Watcom 10.0a, -od: 2,297/2,297 functions; unoptimised, so no allocator coupling), KKND (patched Open
+  Watcom, asm fallback), Warcraft I, Blood-RE / Redneck-RE, NY00123's SW recreation, Dethrace, LEGO Island (reccmp,
+  ReproBit), Wind Waker (regalloc guide: review inline helpers with their callers), MWCC debugger notes, decomp.me,
+  EED/lexicase, Echo, Decaf. Nearly everything is KNOWN here or FORBIDDEN by our rules (asm fallback, patched
+  compiler, per-function options, manufactured padding). Three NEW ideas tested (693 compiles): build-path length
+  (LineWars II reports it changes Open Watcom 16-bit -oe code) - NEGATIVE for 9.5 GA, identical code and fixups on
+  NT and DOS; top-level `const` on scalar inline formals - NEGATIVE, identical; lexicase parent selection by oracle
+  block - ties the byte-score beam (351/377 on the saturated dev case). No external project documents a systematic
+  answer for optimised Watcom allocator residuals; the common practice is to carry them as non-matching debt.
 
