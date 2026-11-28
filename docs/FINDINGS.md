@@ -1548,4 +1548,15 @@ Each entry names the command or artefact that supports it.
   NT and DOS; top-level `const` on scalar inline formals - NEGATIVE, identical; lexicase parent selection by oracle
   block - ties the byte-score beam (351/377 on the saturated dev case). No external project documents a systematic
   answer for optimised Watcom allocator residuals; the common practice is to carry them as non-matching debt.
+- ledger (build/workers/ledger/ledger.py, re-runnable; docs/FUNCTION_LEDGER.md, docs/WORKSHEETS.md, docs/QUEUE.md):
+  271 Watcom 9.5 functions: 33 SETTLED (no alternative in the body changes any NEAR public's code, no shared inline
+  text, no conditional site), 202 STRICT-SHARED (54 measurably connected to OPEN code - these stay editable; 148 held
+  only for incomplete coverage, no observed NEAR edge), 36 OPEN in 17 groups. Freeze check: 0 NEAR code changes in
+  209 pair/triple builds inside non-OPEN functions (upper bound 1.8 %). ENGINE cross-public effects reclassified as
+  pure displacement in 991 of 1,143 signatures. Every OPEN function has a work sheet: residual, symptoms per block,
+  conflicts, hubs, ten ranked single edits compared against the oracle block, classes with zero footprint on the
+  residual (skip lists), what was tried, next experiment. Seven groups (getpacket, neton, sendpacket, scansector,
+  raytrace, wallfront; partly others) end in "no source-level lever known".
+- RESULT (ledger): spawn 259 -> 261/276 and prelevel 296 -> 297/320 at exact extents (x/y declaration order in spawn,
+  already a steered line; an independent owner store moved after two hittype stores); PREMAP 558 blocks, 10 STRICT.
 

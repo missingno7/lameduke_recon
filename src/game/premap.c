@@ -243,7 +243,7 @@ void spawn(long j, short pn)
 {
     /* COMPILER_STEERED: declaration order affects the stack slots. */
     short clostest, endwall, sect, startwall, i;
-    long x, y, d;
+    long y, x, d;
     short s;
     long q;
 
@@ -680,9 +680,9 @@ void spawn(long j, short pn)
                         sector[s].floorstat |= 64;
                     }
                 }
-                sprite[i].owner = -1;
                 hittype[i][0] = s;
                 hittype[i][3] = sprite[i].hitag;
+                sprite[i].owner = -1;
             }
             if (sprite[i].lotag == 16)
                 hittype[i][3] = sector[sect].ceilingz;
