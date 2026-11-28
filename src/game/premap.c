@@ -242,8 +242,10 @@ extern long angvel, svel, vel;
 void spawn(long j, short pn)
 {
     /* COMPILER_STEERED: declaration order affects the stack slots. */
-    short clostest, s, endwall, sect, startwall, i;
-    long x, y, d, q;
+    short clostest, endwall, sect, startwall, i;
+    long x, y, d;
+    short s;
+    long q;
 
     if (j >= 0) {
         i = EGS(sprite[j].sectnum, sprite[j].x, sprite[j].y, sprite[j].z,
@@ -376,7 +378,6 @@ void spawn(long j, short pn)
         msx[tempwallptr + 2] = sprite[i].z;
         for (s = headspritestat[STAT_DEFAULT]; s >= 0; s = nextspritestat[s]) {
             if (sprite[s].picnum == 1174 && sprite[s].hitag == sprite[i].hitag) {
-                hittype[i][1] = sprite[s].sectnum;
                 sprite[s].xrepeat = 48;
                 sprite[s].yrepeat = 128;
                 msx[tempwallptr + 1] = sprite[s].x;
@@ -384,6 +385,7 @@ void spawn(long j, short pn)
                 sprite[s].x = sprite[i].x;
                 sprite[s].y = sprite[i].y;
                 sprite[s].z = sprite[i].z;
+                hittype[i][1] = sprite[s].sectnum;
                 sprite[s].shade = sprite[i].shade;
                 msy[tempwallptr + 2] = s;
                 setsprite(s, sprite[s].x, sprite[s].y, sprite[s].z);
@@ -438,15 +440,15 @@ void spawn(long j, short pn)
         show2dsprite[i >> 3] |= 1 << (i & 7);
         sprite[i].xrepeat = 52;
         sprite[i].yrepeat = 43;
-        /* COMPILER_STEERED: the explicit assignment affects Watcom register allocation. */
         if (sprite[i].picnum == 408)
-            sprite[i].xrepeat = sprite[i].xrepeat - 9;
+            sprite[i].xrepeat -= 9;
         changespritestat(i, STAT_ZOMBIEACTOR);
         sprite[i].cstat |= 1;
         break;
     case 34:
         changespritestat(i, STAT_LOCATOR);
-        sprite[i].xrepeat = sprite[i].yrepeat = 0;
+        sprite[i].yrepeat = 0;
+        sprite[i].xrepeat = 0;
         break;
     case 23: case 31:
         sprite[i].xrepeat = sprite[i].yrepeat = 0;
@@ -579,6 +581,9 @@ void spawn(long j, short pn)
                 }
             break;
         case 20: {
+            short startwall, endwall;
+            long q;
+
             startwall = sector[sect].wallptr;
             endwall = startwall + sector[sect].wallnum;
             q = 0x7fffffff;
@@ -858,10 +863,8 @@ void resetprestat(short snum)
 /* Set up a freshly loaded board: reset state, scan sector tags, spawn all map sprites, collect animated walls. */
 void prelevel(void)
 {
-    short i, k, sect, nexti;
+    short i, nexti, k;
     long j;
-    /* COMPILER_STEERED: keep the overpicnum switch value in an int. */
-    int tile;
 
     resetprestat(0);
 
@@ -900,8 +903,8 @@ void prelevel(void)
     for (i = 0; i < numwalls; i++) {
         if (numanimwalls >= 256)
             gameexit("Maxed out on anim walls\n");
-        tile = wall[i].overpicnum;
-        switch (tile) {
+        k = wall[i].overpicnum;
+        switch (k) {
         case 1184:
             if (waloff[1184] == -1)
                 for (k = 0; k < 3; k++)

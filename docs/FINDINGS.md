@@ -1462,4 +1462,26 @@ Each entry names the command or artefact that supports it.
   differently at each site; a STRICT standalone copy does not confirm the helper's spelling.
 - GAME font group (operatefta/displayhighscores/nonsharedkeys with helpers, 20,000 proposals, 8,939 distinct extents):
   no gain (4/10/14 B). update_menu_cursor: 6,859-proposal grammar exhausted, stays 2 B. rotatesprite 17 -> 16 B.
+- msearch (build/workers/msearch/{REPORT,REPORT2,MEASUREMENTS2,AUDIT,CATALOGUES}.md): unguarded natural-edit catalogue
+  (variable merge/split/reuse, temp introduce/inline, init move, store splitting, switch-arm moves, loop/branch
+  spelling, call staging; helpers in scope) with beam / Pareto / MAP-Elites retention, object-hash dedup, parallel NT
+  pool (40-145 compiles/s on 8 slots; reduced units valid for 43 of 62 STRICT controls), every exact result DOS-proven.
+  Eight parked functions: 1,300 target-extent hashes outside permute v3's complete neighbourhoods.
+  Dev benchmark (64 positives): 48 distinct extents: beam 7, Pareto 13, MAP 9; 500: 22 / 21 / 15, union 25 (permute v3
+  at the same source limit 14). Held-out test (frozen): 16/28 positives exact, 0/2 unreachable controls "solved".
+  Budget beyond 500 rarely helps: of 19 cases taken to 5,000 and two to 50,000, one more solved (e075 at 6,634);
+  b011 stayed 412 B away after 50,000 distinct extents. Reachability: 11 cases with a literal operator path to the
+  truth, 20 with a proven obstruction (7 of them need a change OUTSIDE the function body: signature or other text),
+  33 unresolved. PROVEN on h001 (checkhitwall): both edits regress the byte score alone; Pareto keeps the block-gaining
+  intermediate and solves at 94 distinct extents, beam evicts it. Strategies are complementary (4 solves beam-only,
+  2 Pareto-only). CONCLUSION: the limit is proposal coverage and edit scope, not compute or acceptance rule.
+- msearch live (14 groups x 10,000 proposals, 63,833 distinct extents, 54 CPU hours in total for the pass): 0 new
+  STRICT. Integrated: prelevel 288 -> 296/320 at exact extents with spawn unchanged at 259/276 (reuses `k` for the
+  overpicnum switch value, removing the earlier steered `int tile`; PREMAP 555 blocks). Not integrated (kept as
+  progress branches under build/workers/msearch/scale2/): moveeffectors 450/492 (needs `for (; i >= 0; )` and staged
+  player fields), displayweapon 84/101 (negated range test + goto), movestandables 151/155 (sector kept in `p`),
+  rotatesprite 16 B (operand order unlike its neighbours) - each gains <= 2 blocks with spelling a 1994 programmer
+  would not plausibly write; execute 227/236 costs parse 11 blocks (trade). No movement: getpacket 4 B (4,885
+  distinct extents), update_menu_cursor 2 B, raytrace 27 B, wait pair, moveexplosions, SECTOR group (7,020 extents).
+  The 2-27 byte residues do not respond to body edits at all.
 
