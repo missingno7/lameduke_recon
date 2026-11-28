@@ -1,0 +1,55 @@
+{
+  "unit": "game_game",
+  "targets": [
+    "sync",
+    "main"
+  ],
+  "protect": [],
+  "sites": [
+    {
+      "id": "packet argument",
+      "function": "sync",
+      "choices": [
+        {
+          "label": "original length",
+          "edits": [
+            {
+              "old": "short packet_length;",
+              "new": ""
+            },
+            {
+              "old": "packet_length = j;",
+              "new": ""
+            },
+            {
+              "old": "tempbuf, packet_length);",
+              "new": "tempbuf, j);"
+            }
+          ]
+        },
+        {
+          "label": "short length",
+          "edits": [
+            {
+              "old": "short packet_length;",
+              "new": ""
+            },
+            {
+              "old": "packet_length = j;",
+              "new": ""
+            },
+            {
+              "old": "tempbuf, packet_length);",
+              "new": "tempbuf, (short)j);"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assumptions": "Staged packet length and caller expansion can move together.",
+  "minimum_blocks": {
+    "sync": 119,
+    "main": 302
+  }
+}

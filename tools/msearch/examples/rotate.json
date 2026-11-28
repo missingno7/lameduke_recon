@@ -1,0 +1,180 @@
+{
+  "unit": "engine",
+  "targets": [
+    "rotatesprite"
+  ],
+  "protect": [],
+  "sites": [
+    {
+      "id": "creation and declaration order",
+      "function": "rotatesprite",
+      "choices": [
+        {
+          "label": "original plus new identities",
+          "edits": [
+            {
+              "old": "\tlong xsiz, ysiz;\n\tlong k, sinang, p, ystep;\n\tlong gx, gy;\n\tlong widthcos, heightsin, projectx, projecty;\n\tlong startu, startv, u, v, du, dv;\n\tlong t, dx, cosang;\n\tlong umin, vmax, vmin, umax;\n\tlong i, lastx, x, y1, y2, yoffs;\n\tlong bufplc, xstep, pitch, buf, step, stride;\n\tshort count;\n\tshort tilewidth, tileheight;",
+              "new": "\tlong xsiz, ysiz;\n\tlong k, sinang, p, ystep;\n\tlong gx, gy;\n\tlong widthcos, heightsin, projectx, projecty;\n\tlong startu, startv, u, v, du, dv;\n\tlong t, dx, cosang;\n\tlong umin, vmax, vmin, umax;\n\tlong i, lastx, x, y1, y2, yoffs;\n\tlong bufplc, xstep, pitch, buf, step, stride;\n\tshort count;\n\tshort tilewidth, tileheight;\n\tlong xspan, yspan, column, voffset;"
+            }
+          ]
+        },
+        {
+          "label": "pre-match six-byte allocator witness",
+          "edits": [
+            {
+              "old": "\tlong xsiz, ysiz;\n\tlong k, sinang, p, ystep;\n\tlong gx, gy;\n\tlong widthcos, heightsin, projectx, projecty;\n\tlong startu, startv, u, v, du, dv;\n\tlong t, dx, cosang;\n\tlong umin, vmax, vmin, umax;\n\tlong i, lastx, x, y1, y2, yoffs;\n\tlong bufplc, xstep, pitch, buf, step, stride;\n\tshort count;\n\tshort tilewidth, tileheight;",
+              "new": "\tlong projecty, ysiz, xspan, yspan, k, sinang;\n\tlong p, ystep, gx, gy, xsiz, heightsin;\n\tlong projectx, widthcos, vmax, dx, u, v;\n\tlong du, dv, t, startv, cosang, umin;\n\tlong startu, vmin, umax, yoffs, lastx, x;\n\tlong y1, y2, i, bufplc, xstep, pitch;\n\tlong buf, step, stride;\n\tshort count, tilewidth, tileheight;\n\tlong column, voffset;"
+            }
+          ]
+        },
+        {
+          "label": "witness with dimensions reversed",
+          "edits": [
+            {
+              "old": "\tlong xsiz, ysiz;\n\tlong k, sinang, p, ystep;\n\tlong gx, gy;\n\tlong widthcos, heightsin, projectx, projecty;\n\tlong startu, startv, u, v, du, dv;\n\tlong t, dx, cosang;\n\tlong umin, vmax, vmin, umax;\n\tlong i, lastx, x, y1, y2, yoffs;\n\tlong bufplc, xstep, pitch, buf, step, stride;\n\tshort count;\n\tshort tilewidth, tileheight;",
+              "new": "\tlong projecty, ysiz, yspan, xspan, k, sinang;\n\tlong p, ystep, gx, gy, xsiz, heightsin;\n\tlong projectx, widthcos, vmax, dx, u, v;\n\tlong du, dv, t, startv, cosang, umin;\n\tlong startu, vmin, umax, yoffs, lastx, x;\n\tlong y1, y2, i, bufplc, xstep, pitch;\n\tlong buf, step, stride;\n\tshort count, tilewidth, tileheight;\n\tlong column, voffset;"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dimension copies",
+      "function": "rotatesprite",
+      "choices": [
+        {
+          "label": "projection",
+          "edits": [
+            {
+              "old": "cosang = sintable",
+              "new": "xspan = xsiz; yspan = ysiz;\n\tcosang = sintable"
+            },
+            {
+              "old": "widthcos = cosang*xsiz",
+              "new": "widthcos = cosang*xspan"
+            },
+            {
+              "old": "heightsin = sinang*ysiz",
+              "new": "heightsin = sinang*yspan"
+            },
+            {
+              "old": "projecty = sinang*xsiz+cosang*ysiz",
+              "new": "projecty = sinang*xspan+cosang*yspan"
+            }
+          ]
+        },
+        {
+          "label": "projection and clipping",
+          "edits": [
+            {
+              "old": "cosang = sintable",
+              "new": "xspan = xsiz; yspan = ysiz;\n\tcosang = sintable"
+            },
+            {
+              "old": "widthcos = cosang*xsiz",
+              "new": "widthcos = cosang*xspan"
+            },
+            {
+              "old": "heightsin = sinang*ysiz",
+              "new": "heightsin = sinang*yspan"
+            },
+            {
+              "old": "projecty = sinang*xsiz+cosang*ysiz",
+              "new": "projecty = sinang*xspan+cosang*yspan"
+            },
+            {
+              "old": "umax = ysiz<<16",
+              "new": "umax = yspan<<16"
+            },
+            {
+              "old": "vmax = xsiz<<16",
+              "new": "vmax = xspan<<16"
+            },
+            {
+              "old": "cosang*xsiz,z,22",
+              "new": "cosang*xspan,z,22"
+            },
+            {
+              "old": "(-sinang)*ysiz,z,22",
+              "new": "(-sinang)*yspan,z,22"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "column subscript",
+      "function": "rotatesprite",
+      "choices": [
+        {
+          "label": "name common index",
+          "edits": [
+            {
+              "old": "y1 = startumost[x-windowx1]",
+              "new": "column = x-windowx1;\n\t\ty1 = startumost[column]"
+            },
+            {
+              "old": "y2 = startdmost[x-windowx1]",
+              "new": "y2 = startdmost[column]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vertical displacement",
+      "function": "rotatesprite",
+      "choices": [
+        {
+          "label": "name product",
+          "edits": [
+            {
+              "old": "v += ystep*y1;",
+              "new": "voffset = ystep*y1;\n\t\t\tv += voffset;"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "planar address",
+      "function": "rotatesprite",
+      "choices": [
+        {
+          "label": "exchange terms",
+          "edits": [
+            {
+              "old": "(y1*80+(x>>2))",
+              "new": "((x>>2)+y1*80)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "origin product",
+      "function": "rotatesprite",
+      "choices": [
+        {
+          "label": "reuse k",
+          "edits": [
+            {
+              "old": "k = -gy;\n\tt = mulscale(ystep,k,16);\n\tdx = (i<<16)-gx;\n\tstartv = t-mulscale(dx,xstep,16);\n\tstartu = mulscale(ystep,dx,16)+mulscale(k,xstep,16);",
+              "new": "k = mulscale(ystep,-gy,16);\n\tdx = (i<<16)-gx;\n\tstartv = k-mulscale(dx,xstep,16);\n\tstartu = mulscale(ystep,dx,16)+mulscale(-gy,xstep,16);"
+            }
+          ]
+        },
+        {
+          "label": "reuse t",
+          "edits": [
+            {
+              "old": "k = -gy;\n\tt = mulscale(ystep,k,16);\n\tdx = (i<<16)-gx;\n\tstartv = t-mulscale(dx,xstep,16);\n\tstartu = mulscale(ystep,dx,16)+mulscale(k,xstep,16);",
+              "new": "t = mulscale(ystep,-gy,16);\n\tdx = (i<<16)-gx;\n\tstartv = t-mulscale(dx,xstep,16);\n\tstartu = mulscale(ystep,dx,16)+mulscale(-gy,xstep,16);"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assumptions": "Conditional on the earlier six-byte rot-focused witness, including its allocator-derived declaration order. Source input still comes from the parent. Does not reproduce how the layout was discovered."
+}

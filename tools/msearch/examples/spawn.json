@@ -1,0 +1,41 @@
+{
+  "unit": "game_premap",
+  "targets": [
+    "spawn",
+    "prelevel"
+  ],
+  "protect": [],
+  "sites": [
+    {
+      "id": "coordinate order",
+      "function": "spawn",
+      "operator": "order",
+      "names": [
+        "x",
+        "y",
+        "d"
+      ],
+      "anchor": "x, y, d"
+    },
+    {
+      "id": "owner store",
+      "function": "spawn",
+      "choices": [
+        {
+          "label": "owner last",
+          "edits": [
+            {
+              "old": "sprite[i].owner = -1;\n                hittype[i][0] = s;\n                hittype[i][3] = sprite[i].hitag;",
+              "new": "hittype[i][0] = s;\n                hittype[i][3] = sprite[i].hitag;\n                sprite[i].owner = -1;"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assumptions": "Ledger singles identify the declaration and independent store.",
+  "minimum_blocks": {
+    "spawn": 261,
+    "prelevel": 297
+  }
+}

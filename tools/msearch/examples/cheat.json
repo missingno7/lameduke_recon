@@ -1,0 +1,26 @@
+{
+  "unit": "game_sector",
+  "targets": [
+    "cheatkeys"
+  ],
+  "protect": [],
+  "sites": [
+    {
+      "id": "helper declaration",
+      "function": "operateforcefields",
+      "operator": "order",
+      "names": [
+        "p",
+        "i"
+      ],
+      "anchor": "p, i"
+    }
+  ],
+  "assumptions": "Later Duke helper has the opposite declaration order.",
+  "minimum_blocks": {
+    "cheatkeys": 264
+  },
+  "max_extent": {
+    "cheatkeys": 7616
+  }
+}

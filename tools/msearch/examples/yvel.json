@@ -1,0 +1,37 @@
+{
+  "unit": "game_actors",
+  "targets": [
+    "moveactors"
+  ],
+  "protect": [],
+  "sites": [
+    {
+      "id": "timer update",
+      "function": "moveactors",
+      "choices": [
+        {
+          "label": "increment",
+          "edits": [
+            {
+              "old": "j = 1 + sprite[i].yvel;\n                sprite[i].yvel = j;",
+              "new": "sprite[i].yvel++;"
+            }
+          ]
+        },
+        {
+          "label": "compound store",
+          "edits": [
+            {
+              "old": "j = 1 + sprite[i].yvel;\n                sprite[i].yvel = j;",
+              "new": "sprite[i].yvel += 1;"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assumptions": "Unsteer the explicit timer update.",
+  "minimum_blocks": {
+    "moveactors": 502
+  }
+}

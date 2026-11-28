@@ -1,0 +1,43 @@
+{
+  "unit": "game_actors",
+  "targets": [
+    "moveactors"
+  ],
+  "protect": [],
+  "sites": [
+    {
+      "id": "projectile owner",
+      "function": "ifhitbyweapon",
+      "choices": [
+        {
+          "label": "exchange",
+          "edits": [
+            {
+              "old": "i != sprite[j].owner",
+              "new": "sprite[j].owner != i"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "timer operand",
+      "function": "moveactors",
+      "choices": [
+        {
+          "label": "literal first",
+          "edits": [
+            {
+              "old": "j = sprite[i].yvel + 1;",
+              "new": "j = 1 + sprite[i].yvel;"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assumptions": "Inlined helper and bomb timer are both implicated by the residual.",
+  "minimum_blocks": {
+    "moveactors": 501
+  }
+}

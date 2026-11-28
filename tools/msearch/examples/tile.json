@@ -1,0 +1,75 @@
+{
+  "unit": "game_premap",
+  "targets": [
+    "prelevel"
+  ],
+  "protect": [],
+  "sites": [
+    {
+      "id": "tile selector type",
+      "function": "prelevel",
+      "choices": [
+        {
+          "label": "word",
+          "edits": [
+            {
+              "old": "int tile;",
+              "new": "short tile;"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "switch value ownership",
+      "function": "prelevel",
+      "choices": [
+        {
+          "label": "reuse k",
+          "edits": [
+            {
+              "old": "int tile;",
+              "new": ""
+            },
+            {
+              "old": "tile = wall[i].overpicnum;",
+              "new": "k = wall[i].overpicnum;"
+            },
+            {
+              "old": "switch (tile)",
+              "new": "switch (k)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining short order",
+      "function": "prelevel",
+      "choices": [
+        {
+          "label": "drop unused sect",
+          "edits": [
+            {
+              "old": "short i, k, sect, nexti;",
+              "new": "short i, k, nexti;"
+            }
+          ]
+        },
+        {
+          "label": "move next index",
+          "edits": [
+            {
+              "old": "short i, k, sect, nexti;",
+              "new": "short i, nexti, k;"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assumptions": "Prior compiler-steering comment singles out the tile temporary. This isolated space measures the selector, apart from the commit's spawn changes.",
+  "minimum_blocks": {
+    "prelevel": 296
+  }
+}

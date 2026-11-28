@@ -1645,4 +1645,22 @@ Each entry names the command or artefact that supports it.
   equivalence (workers semaudit: per function by differential execution; exeval: complete executable built, played
   and compared with the original state by state, incl. new recordings, multiplayer and coverage). Behavioural
   equivalence is a separate certificate and never replaces STRICT.
+- permfix (build/workers/permfix/; docs/SEARCH_RETROSPECTIVE.md, docs/MSEARCH_HYPOTHESES.md; tool installed as
+  tools/msearch/): why automated search missed five small fixes. ANSWER: proposal generation and site selection,
+  not search strategy or evaluation - no recorded run wrongly rejected a protected exact solution.
+  nonsharedkeys: 0 of 160 body edits changed a literal's signedness (missing operator). neton: none of 370 single
+  edits supplied a wide counter WITH its short subscripts/tests and ownership (missing coordinated operator; the
+  wide-only step worsens 10 -> 283 B). drawmaskwall: endpoint form and comparison each cost 4 bytes of extent and
+  22 STRICT neighbours alone, both together are exact (coupled proposal + barrier). rotatesprite: six coupled
+  factors (named vs anonymous values, repeated consumers, declaration layout); 30,000 journalled proposals never
+  came closer than 16 B. draw_and_probe was a search SUCCESS once helper and caller were editable together.
+  New in tools/msearch: integer-sentinel spellings, a coordinated counter/subscript/latch loop operator, and scoped
+  HYPOTHESIS SPACES (JSON: targets, protected publics, per site a list of spellings or an operator with a scope)
+  that a reasoning agent writes and the engine enumerates or searches. Retrospective from pre-fix sources: automatic
+  mode 2/5, hypothesis spaces 5/5 (7,442 STRICT bytes on DOS; e.g. neton at proposal 4 of a 25-state space,
+  nonsharedkeys at 2, drawmaskwall at 7 of 10, draw_and_probe at 44, rotatesprite at 190 of 288 given the earlier
+  six-byte layout). Benchmark at 48 / 500 distinct: dev 17 / 25 of 64, frozen test 13 / 18 of 28 (msearch 6 / 16,
+  profile prior 9 / 17). Live: 32 OPEN functions x 48 proposals, 17 DOS finalists, 0 new STRICT.
+  The effective workflow is the hybrid one: a donor, trace or witness identifies the source decision; a small scoped
+  space is searched mechanically.
 

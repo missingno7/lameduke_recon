@@ -1,0 +1,95 @@
+{
+  "unit": "engine",
+  "targets": [
+    "drawmaskwall"
+  ],
+  "protect": [],
+  "sites": [
+    {
+      "id": "endpoint lifetime",
+      "function": "drawmaskwall",
+      "choices": [
+        {
+          "label": "stage denominator (dead local)",
+          "edits": [
+            {
+              "old": "hplc = (65536*2048)/yb1[z];\n\thinc = (65536*2048)/yb2[z];\n\thinc = (hinc-hplc)/(xb2[z]-xb1[z]+1);\n\tdax = hplc;",
+              "new": "hplc = (65536*2048)/yb1[z];\n\tbot = yb2[z];\n\thinc = (65536*2048)/bot;\n\thinc = (hinc-hplc)/(xb2[z]-xb1[z]+1);\n\tdax = hplc;"
+            }
+          ]
+        },
+        {
+          "label": "own right endpoint",
+          "edits": [
+            {
+              "old": "long z2, z1, llin",
+              "new": "long y2, z2, z1, llin"
+            },
+            {
+              "old": "hplc = (65536*2048)/yb1[z];\n\thinc = (65536*2048)/yb2[z];\n\thinc = (hinc-hplc)/(xb2[z]-xb1[z]+1);\n\tdax = hplc;",
+              "new": "hplc = (65536*2048)/yb1[z];\n\ty2 = (65536*2048)/yb2[z];\n\thinc = (y2-hplc)/(xb2[z]-xb1[z]+1);\n\tdax = hplc;"
+            }
+          ]
+        },
+        {
+          "label": "April endpoint/copy",
+          "edits": [
+            {
+              "old": "long z2, z1, llin",
+              "new": "long y1, y2, z2, z1, llin"
+            },
+            {
+              "old": "hplc = (65536*2048)/yb1[z];\n\thinc = (65536*2048)/yb2[z];\n\thinc = (hinc-hplc)/(xb2[z]-xb1[z]+1);\n\tdax = hplc;",
+              "new": "y1 = (65536*2048)/yb1[z];\n\ty2 = (65536*2048)/yb2[z];\n\thplc = y1;\n\thinc = (y2-y1)/(xb2[z]-xb1[z]+1);"
+            },
+            {
+              "old": "dax = mulscale(hplc",
+              "new": "hplc = mulscale(hplc"
+            },
+            {
+              "old": "xb2[z]-xb1[z],dax,hinc",
+              "new": "xb2[z]-xb1[z],hplc,hinc"
+            }
+          ]
+        },
+        {
+          "label": "later copy",
+          "edits": [
+            {
+              "old": "long z2, z1, llin",
+              "new": "long y1, y2, z2, z1, llin"
+            },
+            {
+              "old": "hplc = (65536*2048)/yb1[z];\n\thinc = (65536*2048)/yb2[z];\n\thinc = (hinc-hplc)/(xb2[z]-xb1[z]+1);\n\tdax = hplc;",
+              "new": "y1 = (65536*2048)/yb1[z];\n\ty2 = (65536*2048)/yb2[z];\n\thinc = (y2-y1)/(xb2[z]-xb1[z]+1);\n\thplc = y1;"
+            },
+            {
+              "old": "dax = mulscale(hplc",
+              "new": "hplc = mulscale(hplc"
+            },
+            {
+              "old": "xb2[z]-xb1[z],dax,hinc",
+              "new": "xb2[z]-xb1[z],hplc,hinc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tile height comparison",
+      "function": "drawmaskwall",
+      "choices": [
+        {
+          "label": "shift first",
+          "edits": [
+            {
+              "old": "tilesizy[globalpicnum] != (1<<globalshiftval)",
+              "new": "(1<<globalshiftval) != tilesizy[globalpicnum]"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assumptions": "April 1994 drawmaskwall and December drawsprite supply y1/y2. April and March agree on compare order. Dead-bot matrix witness points to yb2."
+}

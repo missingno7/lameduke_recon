@@ -1,0 +1,122 @@
+{
+  "unit": "game_menues",
+  "targets": [
+    "draw_and_probe"
+  ],
+  "protect": [],
+  "sites": [
+    {
+      "id": "word declaration order",
+      "function": "menutext",
+      "choices": [
+        {
+          "label": "shade first",
+          "edits": [
+            {
+              "old": "short ac;\n    short base_shade;\n    short start_x;",
+              "new": "short base_shade;\n    short ac;\n    short start_x;"
+            }
+          ]
+        },
+        {
+          "label": "start first",
+          "edits": [
+            {
+              "old": "short ac;\n    short base_shade;\n    short start_x;",
+              "new": "short start_x;\n    short ac;\n    short base_shade;"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "byte formal copy",
+      "function": "menutext",
+      "choices": [
+        {
+          "label": "copy then widen",
+          "edits": [
+            {
+              "old": "base_shade = (unsigned char)s;",
+              "new": "shade = s;\n    base_shade = shade;"
+            }
+          ]
+        },
+        {
+          "label": "direct formal",
+          "edits": [
+            {
+              "old": "base_shade = (unsigned char)s;",
+              "new": "base_shade = s;"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "glyph advance identity",
+      "function": "menutext",
+      "choices": [
+        {
+          "label": "short",
+          "edits": [
+            {
+              "old": "    /* The byte shade",
+              "new": "    short advance;\n    /* The byte shade"
+            },
+            {
+              "old": "x += tilesizx[ac] + 1;",
+              "new": "advance = tilesizx[ac] + 1;\n            x += advance;"
+            }
+          ]
+        },
+        {
+          "label": "int",
+          "edits": [
+            {
+              "old": "    /* The byte shade",
+              "new": "    int advance;\n    /* The byte shade"
+            },
+            {
+              "old": "x += tilesizx[ac] + 1;",
+              "new": "advance = tilesizx[ac] + 1;\n            x += advance;"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coordinate read",
+      "function": "probe",
+      "choices": [
+        {
+          "label": "short",
+          "edits": [
+            {
+              "old": "if (MOVED_CURSOR)\n                {",
+              "new": "if (MOVED_CURSOR)\n                {\n                    short page_y;"
+            },
+            {
+              "old": "if (menu_y < m.y + 8)",
+              "new": "page_y = m.y;\n                    if (menu_y < page_y + 8)"
+            }
+          ]
+        },
+        {
+          "label": "int",
+          "edits": [
+            {
+              "old": "if (MOVED_CURSOR)\n                {",
+              "new": "if (MOVED_CURSOR)\n                {\n                    int page_y;"
+            },
+            {
+              "old": "if (menu_y < m.y + 8)",
+              "new": "page_y = m.y;\n                    if (menu_y < page_y + 8)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assumptions": "Trade localizes helper/caller coupling. Includes probe's expansion in menus. Byte formal, glyph load and page bounds chosen by inspection."
+}

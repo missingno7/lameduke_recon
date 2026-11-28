@@ -1,0 +1,15 @@
+{
+  "unit": "multi",
+  "targets": [
+    "neton"
+  ],
+  "protect": [],
+  "sites": [
+    {
+      "id": "initialization loop family",
+      "function": "neton",
+      "operator": "counter-and-uses"
+    }
+  ],
+  "assumptions": "Later MULTI.C declares long counters; sign extension at each array use and latch and cg95 savings motivate coordinated cast/form/identity trials."
+}

@@ -1,0 +1,17 @@
+{
+  "unit": "game_game",
+  "targets": [
+    "nonsharedkeys"
+  ],
+  "protect": [],
+  "sites": [
+    {
+      "id": "end of connected list",
+      "function": "nonsharedkeys",
+      "operator": "literal",
+      "anchor": "-1",
+      "occurrence": 0
+    }
+  ],
+  "assumptions": "Context-screen trade on an all-ones compare warrants changing a sentinel in the affected function."
+}
