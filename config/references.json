@@ -1104,7 +1104,7 @@
    "local": "build/workers/histhunt2/dl/hrac-sfx.exe",
    "size": 4043177,
    "sha256": "760fdbda0a625a2ca7a39980850122c48ffb7795bce741a4c89c547e321d71a3",
-   "title": "HrĂˇÄŤ 9, February 1997, LameDuke RAR self-extractor",
+   "title": "Hr\u0102\u02c7\u00c4\u0164 9, February 1997, LameDuke RAR self-extractor",
    "page": "https://discmaster.textfiles.com/browse/22617",
    "retrieved": "2026-11-28",
    "build_date_evidence": "D3D.EXE inner timestamp 1994-12-30 18:38:34, original 1997-01-29 publisher release note retained",
@@ -1268,6 +1268,24 @@
    ],
    "license": "Sybase Open Watcom Public License (license.txt)",
    "relevance": "Code generator source of the Watcom 11.0 lineage (descendant of the 9.5 compiler that built LameDuke): register allocator (regalloc.c, dataflo.c AllocBefore = the candidate-sort key derived from 9.5 traces), stack homes (temps.c), inlining, switch emission. Reference only; every rule verified against 9.5."
+  },
+  "gh-simonlindholm_decomp-permuter": {
+   "url": "https://github.com/simonlindholm/decomp-permuter.git",
+   "commit": "860b6d95b5350c2677c89b0c195c7bf3bb6bad0b",
+   "path": "external/gh/simonlindholm_decomp-permuter",
+   "relevance": "Randomised C permuter used by matching-decompilation projects (pycparser passes, objdump diff score). Method reference for the 2026-11-28 search research; no code donor value."
+  },
+  "gh-macabeus_transmuter": {
+   "url": "https://github.com/macabeus/transmuter.git",
+   "commit": "9d0dd3622c0abd5295f460a30f27c3918691f07a",
+   "path": "external/gh/macabeus_transmuter",
+   "relevance": "Source-mutation search tool for matching decompilation. Method reference for the 2026-11-28 search research."
+  },
+  "gh-RetroReversing_decomp-repair": {
+   "url": "https://github.com/RetroReversing/decomp-repair.git",
+   "commit": "e3f09214e4add7d0bb116b1cf4df8cbc1665477e",
+   "path": "external/gh/RetroReversing_decomp-repair",
+   "relevance": "Automated repair of non-matching decompiled functions. Method reference for the 2026-11-28 search research."
   }
  },
  "leads": {

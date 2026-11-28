@@ -269,7 +269,7 @@ short ifhitbyweapon(short i)
     short j;
 
     for (j = headspritestat[STAT_PROJECTILE]; j >= 0; j = nextspritestat[j])
-        if (i != j && i != sprite[j].owner
+        if (i != j && sprite[j].owner != i
             && klabs(sprite[i].x - sprite[j].x) + klabs(sprite[i].y - sprite[j].y) < 768
             && klabs((sprite[i].z - sprite[j].z) >> 8) <= 48) {
             if (sprite[i].statnum != STAT_EFFECTOR) {
@@ -801,7 +801,7 @@ wait:
             MOVE_ALONG(i, sprite[i].zvel, 0);
             if (ps[l].hbomb_on == 0 && ps[l].i == sprite[i].owner) {
                 /* COMPILER_STEERED: stage the bomb timer before testing visibility. */
-                j = sprite[i].yvel + 1;
+                j = 1 + sprite[i].yvel;
                 sprite[i].yvel = j;
                 if (sprite[i].xrepeat || sprite[i].yrepeat) {
                     sprite[i].xrepeat = sprite[i].yrepeat = 0;

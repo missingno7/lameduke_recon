@@ -32,14 +32,14 @@ Run `python tools/gate.py` then `python tools/status.py` for live numbers.
 | game_sounds | 13 | 13 | 1,931 |
 | game_gamedef | 14 | 12 | 8,360 |
 | multi | 25 | 22 | 5,062 |
-| game_menues | 11 | 10 | 8,634 |
+| game_menues | 11 | 11 | 9,530 |
 | game_sector | 18 | 13 | 5,602 |
 | game_player | 8 | 5 | 3,724 |
 | game_game | 49 | 37 | 22,956 |
 | game_premap | 12 | 10 | 5,413 |
 | game_actors | 18 | 15 | 6,712 |
 
-Totals: 614 STRICT / 666 functions, 194,628 bytes; LameDuke 254 STRICT (145,430 bytes); Apogee Sound System 360 (49,198 bytes); CODE_BYTES_MATCH 14; verified data 10,630 bytes, verified _BSS layout 1,812,142 bytes.
+Totals: 615 STRICT / 666 functions, 195,524 bytes; LameDuke 255 STRICT (146,326 bytes); Apogee Sound System 360 (49,198 bytes); CODE_BYTES_MATCH 14; verified data 10,630 bytes, verified _BSS layout 1,812,142 bytes.
 
 Identified, not reconstructed: Watcom 9.5 runtime (docs/RUNTIME_CENSUS.md), Creative AWE32 and Gravis GF1 vendor objects (docs/AUDIOLIB.md).
 

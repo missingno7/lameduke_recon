@@ -166,15 +166,17 @@ void draw_menu_slider(short x, short y, short *value, short shade)
 long menutext(long x, long y, unsigned char *t, unsigned char s,
     short cursor)
 {
+    int glyph_advance;
     /* The byte shade is widened after the dimension-mode check. */
     unsigned char shade;
-    short ac;
     short base_shade;
+    short ac;
     short start_x;
 
     if (ps[0].dimensionmode == 2) return 0;
     start_x = x;
-    base_shade = (unsigned char)s;
+    shade = s;
+    base_shade = shade;
         while (*t) {
             if (*t == '\n') {
                 x = start_x;
@@ -200,7 +202,9 @@ long menutext(long x, long y, unsigned char *t, unsigned char s,
             if (*t >= 'A' && *t <= 'Z') ac = *t + 32;
             overwritesprite(x, y, ac, (unsigned char)shade, 0,
                 sector[ps[screenpeek].cursectnum].floorpal);
-            x += tilesizx[ac] + 1;
+            /* COMPILER_STEERED: the advance is staged in its own local (search, 2026-11-28). */
+            glyph_advance = tilesizx[ac] + 1;
+            x += glyph_advance;
             ++t;
         }
     return x;
@@ -248,12 +252,15 @@ long probe(struct menu m)
                 if (PRESSED_DOWN) menu_y += 16;
                 if (MOVED_CURSOR)
                 {
+                    int page_y;
                     keystatus[0x48] = 0;
                     keystatus[0x50] = 0;
                     keystatus[0xc8] = 0;
                     keystatus[0xd0] = 0;
                     menu_x = m.x;
-                    if (menu_y < m.y + 8) menu_y = m.y + (m.lines << 4) - 8;
+                    /* COMPILER_STEERED: the upper bound reads a staged copy of m.y. */
+                    page_y = m.y;
+                    if (menu_y < page_y + 8) menu_y = m.y + (m.lines << 4) - 8;
                     if (menu_y > m.y + (m.lines << 4) - 8) menu_y = m.y + 8;
                 }
             }

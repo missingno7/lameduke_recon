@@ -1424,3 +1424,42 @@ Each entry names the command or artefact that supports it.
   playback STRICT. CONCLUSION: saturation explains WHY local fixes interact globally, but merely reaching or crossing the
   cutoff does not converge; it requires the original's exact candidate set and weights, which local evidence does not
   determine.
+
+## Search research 2026-11-28 (user request; build/workers/{research3,bench,msearch,varstruct,reach}/)
+- bench (build/workers/bench/{REPORT,TAXONOMY,BASELINE}.md, bench.py): 100 DOS-verified ground-truth cases (69 dev, 31
+  held out; truths of the held-out split kept outside the repository): Ken's April-1994 pairs, Duke 1.3D/1.5 and Ken
+  sources compiled by the pinned compiler, and historical NEAR bodies of functions that are STRICT now; classes
+  var-identity, frame, coupled, inlined, saturated, expression, init-control, negative controls.
+  Taxonomy of 86 historical NEAR->STRICT edits: control 36, init 26, access 20, expression 19, statement order 18, call
+  17, variable-add 16 ... declaration order 6; tools/permute v3 could express 5 fully, 12 conditionally, 36 partly,
+  33 not at all. Baseline: permute v3 at 500 variants solves 14 of 66 positive dev cases (13 with --cg95), 0/13 frame,
+  0/7 coupled; 68 % of its compiles repeat an object already seen.
+- varstruct pass 1 (REPORT.md): PROVEN by DOS fixtures: a reused local and two separate locals can compile to
+  identical code and fixups with different allocator weights and first-batch bits - emitted code underdetermines source
+  variable identity. Machine-code proxies recover all stack-home starts (116/116 on six STRICT controls) but the
+  global-candidate count in 0/18. A ranked home diff names the consequence, not the cause (named-cause hit 1/7).
+- varstruct pass 2 (REPORT2.md): PROVEN home allocation rules of 9.5 GA (sort at 4d5bc: flag 0200h, ascending unrounded
+  width, alias offset; gap sort 4c22d/4c3c5 unstable on ties; reservations rounded to 4 at 4d6a5; interval sharing
+  4dcc2). A pure replay from the list at 4d51a reproduces the home tables of all 113 home-bearing STRICT functions of
+  the ten 9.5 units (4,356 emitted stack accesses accounted for). Inverse search in allocator-input space (6.6 M single
+  edits, no compiles): exact inputs for operatefta, displayhighscores, draw_and_probe, nonsharedkeys, moveactors; a
+  unique five-cycle for rotatesprite. Realisation in C is the open step: 52 hand-written variants, 0 STRICT; on dev
+  truths the top solution names the lost fact in 1/43. Conditional register replay: 23/23 conflict sorts and
+  1,785/1,785 choices on 11 STRICT controls GIVEN traced eligibility/scores/vetoes.
+- varstruct pass 3 (REPORT3.md): objectives compared on 45 dev cases at 500 attempts, same proposals: bytes+fixups,
+  matched blocks, paired stack-site misses, allocator-input distance, Pareto(blocks, input distance) = 15 / 15 / 15 /
+  12 / 14 DOS-proven solves. NEGATIVE: the compiler-internal distance is not a better search objective than emitted
+  code. Rough-sort replay keeps the surviving row order in 113/113 but predicts the complete pre-home list in only
+  7/113: register allocation prepends rows (3,238 in total), so the home input cannot be computed from declaration
+  order and reference counts alone. Use the replay to generate/check proposals; rank and accept by emitted code.
+- RESULT draw_and_probe STRICT (896 B; MENUES 11/11, 9,530 B): joint search over menutext + draw_and_probe + menus with
+  both as objectives (proposal 2,650 of the grammar): a staged glyph advance and a byte shade copy in menutext, a
+  staged m.y in menus (COMPILER_STEERED, marked in the source). The earlier trade (draw_and_probe vs menutext) was a
+  symptom of treating the STRICT helper as finished. Engine total 615/666.
+- RESULT moveactors 497 -> 501/521 at exact extent: `sprite[j].owner != i` in the STRICT helper ifhitbyweapon (its
+  standalone bytes and movestandables are unchanged; only the inlined copies in moveactors move) plus the bomb-timer
+  operand order. The four entry homes are unchanged. LESSON: text compiled at several sites (inlined helpers) is pinned
+  differently at each site; a STRICT standalone copy does not confirm the helper's spelling.
+- GAME font group (operatefta/displayhighscores/nonsharedkeys with helpers, 20,000 proposals, 8,939 distinct extents):
+  no gain (4/10/14 B). update_menu_cursor: 6,859-proposal grammar exhausted, stays 2 B. rotatesprite 17 -> 16 B.
+
