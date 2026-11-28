@@ -1503,4 +1503,33 @@ Each entry names the command or artefact that supports it.
   vs 8/15) - a modest efficiency gain, not a new capability. No inverse map from a residual register byte to a
   unique source edit exists; the guide ranks what to try and what to skip. Its PREMAP candidate (staged random angle)
   only realigns positional bytes (555 blocks unchanged) and was not integrated.
+- reach (build/workers/reach/{REPORT,MEASUREMENTS}.md; matrices live/<unit>/matrix.jsonl.gz): every single-edit
+  alternative of all ten 9.5 units compiled as whole units (129,697 attempts, 128,144 objects) with per-public /
+  per-block effects, plus 62,072 guarded pairs. Site classes (8,413 anchors): FREE 4,880 (no alternative changes any
+  public), PROVISIONAL 477 (every alternative breaks a matched block), OPEN 2,411, CONDITIONAL 645.
+  NEGATIVE (islands inside a function): every NEAR function is one giant influence component (91.5-99.8 % of its
+  bytes; median 99.0 % saturated, 98.6 % unsaturated; zero OPEN components of 1-25 sites in any unit; a typical edit
+  touches 136 blocks in saturated and 19 in unsaturated functions). Removing the top hub sites or hub variables
+  leaves the component connected; conditioning on hub spellings gives no tractable split (SECTOR full control:
+  1,225 of 1,244 sites stay in one component; MULTI/ENGINE conditioned samples show non-additive pairs).
+  POSITIVE (independence between functions): sampled cross-island pairs are additive in 179/180 (the outlier is a
+  mechanical shared-tail displacement on DOS); 137/180 within-island pairs are not. FREE edits combined with OPEN
+  edits never changed the OPEN footprint (240/240). So the function, extended by its inlined helpers, is the unit of
+  independence - not a region of it.
+  Freeze reliability: 0/179 compensating pairs and 0/179 triples in PROVISIONAL strata (upper bound 2.1 %); on dev
+  truths 59 of 1,418 truth-difference runs touched only frozen anchors (4.2 % false freeze). Individually neutral
+  edits must be rechecked in combination (144 of 3,618 ACTORS combinations broke a STRICT public).
+  Hidden freedom: 12,523 alternatives keep every STRICT public byte-identical while changing a NEAR public; 253 of
+  them sit inside STRICT helpers (e.g. 57 in shoot -> processinput, 51 in getpackets-family -> sync, 9 in menutext,
+  8 in ifsquished). Benchmark, sealed split: helper edits solve 3/4 inlined cases, caller-only edits 0/4; overall
+  13/28 vs msearch 16/28 at 500 distinct. Wrong-variable-model hypothesis: NOT supported - structural edits (variable
+  identity, pointer cache, width of hub variables moveactors.i / processinput.snum / parse.j) touch as many residual
+  regions as local spellings and all lose blocks. Mechanism traces: an inlined helper's operand swap changes only IR
+  operand roles in the caller copies with all first-pass weights and 1,589 allocation decisions unchanged; two
+  same-function effects travel through frame homes; ENGINE size shifts propagate to 32 publics purely as relative
+  branch fields (mechanical).
+- RESULT (reach): sync 114 -> 119/125 and main 295 -> 302/308 at exact extents by passing the packet length `j`
+  directly (removes the earlier COMPILER_STEERED `packet_length` local); all 37 GAME STRICT kept. Not integrated:
+  drawmaskwall 79/79 blocks, 7 -> 5 B via reuse of the dead local `bot` and grouvline 448 -> 444 via `col` (steered
+  reuse of unrelated locals; build/workers/reach/live/engine/proof-29287-51317/); SECTOR/PREMAP positional-only gains.
 

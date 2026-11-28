@@ -551,8 +551,6 @@ void sync(void)
         getinput(myconnectindex);
         getpackets();
         if (synctics > 0 && getoutputcirclesize() < 16) {
-            short packet_length; /* COMPILER_STEERED: save the master packet length in a word. */
-
             tempbuf[0] = 2;
             tempbuf[1] = synctics;
             j = ((numplayers + 1) >> 1) + 2;
@@ -585,10 +583,9 @@ void sync(void)
                 }
                 k += 4;
             }
-            packet_length = j;
             for (i = connecthead; i >= 0; i = connectpoint2[i])
                 if (i != myconnectindex)
-                    sendpacket(i, (unsigned char *)tempbuf, packet_length);
+                    sendpacket(i, (unsigned char *)tempbuf, j);
             domovethings();
         }
     } else {
