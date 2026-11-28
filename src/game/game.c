@@ -1409,7 +1409,8 @@ void nonsharedkeys(void)
     }
     if (keystatus[0x25]) {
         screenpeek = connectpoint2[screenpeek];
-        if (screenpeek == -1)
+        /* COMPILER_STEERED: the unsigned all-ones constant selects the font stack homes (astra-game 2026-11-28). */
+        if (screenpeek == -1U)
             screenpeek = connecthead;
         if (ps[screenpeek].dimensionmode == 3) {
             overwritesprite(0, 0, 1170, 0, 0, 0);

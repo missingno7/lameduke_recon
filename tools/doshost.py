@@ -118,6 +118,9 @@ def compile_staged(src, out, flags, inst, include, *, subdir='', mtime=wcc.STAGE
             f'set PATH={guest_home / "BIN"}', r'set TMP=D:\TMP', r'set TEMP=D:\TMP',
             'set TZ=UTC0',
         ]
+        # Diagnostic only (default unset): Watcom's documented code-generator work-area limit, in kilobytes.
+        if os.environ.get('LAMEDUKE_WCGMEMORY'):
+            commands.append(f"set WCGMEMORY={os.environ['LAMEDUKE_WCGMEMORY']}")
         if guest_source.drive == 'C:':
             commands.extend(['c:', f'cd {guest_source}'])
         elif subdir:

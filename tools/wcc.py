@@ -52,6 +52,8 @@ def compile_c(src, out, flags, inst="wc95b", include=(), tool="wcc386"):
         inc = [str(stage_src.parent), str(base / "H")]
         env = {"SYSTEMROOT": os.environ.get("SYSTEMROOT", "C:\\Windows"), "WATCOM": str(base),
                "INCLUDE": ";".join(inc), "PATH": str(base / "BINNT"), "TMP": str(tmp), "TEMP": str(tmp)}
+        if os.environ.get("LAMEDUKE_WCGMEMORY"):  # diagnostic only: code-generator work area in KB
+            env["WCGMEMORY"] = os.environ["LAMEDUKE_WCGMEMORY"]
         exe = base / ent[tool]["nt"]
         cmd = [str(exe)] + list(flags) + [str(stage_src), f"-fo={stage_out}"]
         r = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=300, cwd=str(tmp))

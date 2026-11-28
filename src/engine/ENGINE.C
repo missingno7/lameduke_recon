@@ -3449,7 +3449,7 @@ drawmasks()
 drawmaskwall(short damaskwallcnt)
 {
 	long z, j, k, x, i, wallnum, sectnum, nextsectnum;
-	long z2, z1, llin, rlin, top, topinc, bot, botinc;
+	long y2, yb, z2, z1, llin, rlin, top, topinc, bot, botinc;
 	long hplc, hinc, dax, lx, rx;
 
 	z = maskwall[damaskwallcnt];
@@ -3491,8 +3491,9 @@ drawmaskwall(short damaskwallcnt)
 	}
 
 	hplc = (65536*2048)/yb1[z];
-	hinc = (65536*2048)/yb2[z];
-	hinc = (hinc-hplc)/(xb2[z]-xb1[z]+1);
+	yb = yb2[z];
+	y2 = (65536*2048)/yb;
+	hinc = (y2-hplc)/(xb2[z]-xb1[z]+1);
 	dax = hplc;
 	if (xdimen != XDIM)
 	{
@@ -3513,7 +3514,7 @@ drawmaskwall(short damaskwallcnt)
 		globalpicnum += animateoffs(globalpicnum);
 	globalshade = (long)wall[wallnum].shade;
 	globalshiftval = (picsiz[globalpicnum]>>4);
-	if (tilesizy[globalpicnum] != (1<<globalshiftval)) globalshiftval++;
+	if ((1<<globalshiftval) != tilesizy[globalpicnum]) globalshiftval++;
 	globalshiftval = 32-globalshiftval;
 	globalyscale = (wall[wallnum].yrepeat<<(globalshiftval-19));
 	if ((globalorientation&4) == 0)

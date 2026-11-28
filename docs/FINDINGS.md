@@ -1573,4 +1573,23 @@ Each entry names the command or artefact that supports it.
   across the 13 open groups (our text already follows the donors; 11 groups have none): 457 distinct outcomes,
   0 new STRICT. Integrated: cheatkeys 263 -> 264/290 from the donor declaration order `short i, p;` in
   operateforcefields (Duke 1.5).
+- RESULT drawmaskwall STRICT (1,890 B; ENGINE 98/103) - astra-engine, 2026-11-28 (build/workers/astra-engine/): the
+  right reciprocal is computed into its own local `y2` (as in Ken's April-1994 text `hinc = (y2-y1)/(xb2[z]-xb1[z]+1)`)
+  from a staged `yb = yb2[z]`, and the tile-height test has the shifted value on the left
+  (`(1<<globalshiftval) != tilesizy[globalpicnum]`, the order both the April-1994 and March-1995 ENGINE.C use).
+  1,044 whole-unit variants; six spellings give the oracle bytes (y2 or hplc2, declaration placement), so the
+  literal December text is not determined. The earlier 5-byte witness (reuse of dead `bot`) pointed at the missing
+  local.
+- RESULT nonsharedkeys STRICT (2,080 B; GAME 38) - astra-game, 2026-11-28: the end-of-list test in the screenpeek
+  key path compares against an unsigned all-ones constant (`screenpeek == -1U`; hex all-ones, UINT_MAX and ~0U give
+  the same bytes), which changes the inlined font helpers' stack homes. COMPILER_STEERED and marked in the source:
+  Ken's September-1994 GAME.C writes the signed -1 there. The lead came from the context search (the type of an
+  all-ones comparison moved these homes). Total 617/666.
+- NEGATIVE (integrator, 2026-11-28): compiler version is not the systemic factor. ACTORS/PLAYER with the game flags:
+  Watcom 10.0 and 10.0a match 0 of 26 functions (also none of the small ones); 9.5a, 9.5b-patched and 9.5c match 7/18
+  in ACTORS and shrink moveactors to 11,432-11,448 B (oracle and 9.5 GA: 12,360 B, 502/521 blocks). The `register`
+  keyword is ignored by 9.5 (identical object). WCGMEMORY 1..2000 KB on the DOS host gives the default object for
+  ACTORS (the DOS compiler reports "Maximum WCGMEMORY=31182" at 32 MB, 2566 at 4 MB; open: is there a low-memory
+  path at all - worker sysfactor). Diagnostic env LAMEDUKE_WCGMEMORY added to tools/wcc.py and tools/doshost.py
+  (default unset).
 

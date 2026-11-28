@@ -207,7 +207,7 @@
      "status": "STRICT"
     },
     "drawmaskwall": {
-     "status": "NEAR_MATCH"
+     "status": "STRICT"
     },
     "drawsprite": {
      "status": "STRICT"
@@ -2350,7 +2350,7 @@
      "status": "NEAR_MATCH"
     },
     "nonsharedkeys": {
-     "status": "NEAR_MATCH"
+     "status": "STRICT"
     },
     "checkcommandline": {
      "status": "STRICT"
