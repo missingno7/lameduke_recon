@@ -1484,4 +1484,23 @@ Each entry names the command or artefact that supports it.
   would not plausibly write; execute 227/236 costs parse 11 blocks (trade). No movement: getpacket 4 B (4,885
   distinct extents), update_menu_cursor 2 B, raytrace 27 B, wait pair, moveexplosions, SECTOR group (7,020 extents).
   The 2-27 byte residues do not respond to body edits at all.
+- profile (build/workers/profile/; docs/EDIT_EFFECTS.md, docs/SYMPTOM_GUIDE.md): effect of 106,382 isolated edits
+  (msearch cache + 705 replays) by edit class: 27.6 % change nothing, 4.7 % one block, 53.1 % several blocks of the
+  function, 14.5 % code of another public (44 % displace another public's layout). EMPIRICAL no-effect classes
+  (>= 97 % identical objects): prototype vs old-style header declaration with equal promotions (187/187), formal /
+  return / type spelling of the same type, address identities, ternary-vs-branch store, `x += 1` vs `x = x + 1`
+  update spelling, comma splitting, loop header-to-guard, declaration grouping; PROVEN no effect: renaming locals and
+  formals, whitespace/comments, independent file-scope declaration order, redundant macro parentheses.
+  Mostly local when effective: operand commutation (74-85 % quiet; effect usually within one line), statement order
+  (48 % one block). Global: variable merge (median 81 blocks), index-to-pointer (104), switch-arm order (52), temp
+  inlining (26), variable reuse (20), narrowing (17), staging (8), declaration order (5; 43 in saturated functions vs
+  3 in unsaturated). Staging inside an -oe helper changes another public in 51 % of cases (7.6 % elsewhere).
+  Distance by kind of change (238 replays): register changes median 1 line from the edit, homes 40, frame 48, control
+  52, branch width 154. Mechanism rules (temp IDs by reverse declaration traversal, rough sort, 128-bit batches,
+  colouring ties via the gap sorter, home sort, late cyclic scratch selection) are in docs/EDIT_EFFECTS.md with RVAs.
+  Validation: class+context predicts held-out effect scope at 70.9 % (majority baseline 52.3 %). As a proposal prior
+  on the frozen test: 17/28 vs 16/28 for uniform sampling, 1.15 vs 0.89 solves per 1,000 compiles (dev at 500: 6/15
+  vs 8/15) - a modest efficiency gain, not a new capability. No inverse map from a residual register byte to a
+  unique source edit exists; the guide ranks what to try and what to skip. Its PREMAP candidate (staged random angle)
+  only realigns positional bytes (555 blocks unchanged) and was not integrated.
 
