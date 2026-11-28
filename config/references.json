@@ -1200,6 +1200,30 @@
     "external/steam-bloodrs/19950115/SETUP.EXE": "aa7bb09f56e5814d50f404349e99a777eb84a042fbaa722eb64f77567fcb90ac",
     "external/steam-bloodrs/timestamps.txt": "413bd410a662a3e76380ebc51a255f638c39af2dbbb89ca885c400991f01cdd5"
    }
+  },
+  "envcheck-doom19s": {
+   "url": "https://www.gamers.org/pub/idgames/idstuff/doom/doom19s.zip",
+   "path": "external/dl/envcheck/doom19s/doom19s.zip",
+   "size": 2450688,
+   "sha256": "cacf0142b31ca1af00796b4a0339e07992ac5f21bc3f81e7532fe1b5e1b486e6",
+   "license": "id Software shareware, freely redistributable",
+   "relevance": "Doom v1.9 shareware (DOOM.EXE built with Watcom 9.5b): environment control against gamesrc-ver-recreation doom - 693/719 extents reproduce in our DOS host."
+  },
+  "envcheck-raptor10": {
+   "url": "https://www.classicdosgames.com/files/games/mountainking/1raptor.zip",
+   "path": "external/dl/envcheck/raptor10/1raptor.zip",
+   "size": 1931104,
+   "sha256": "dce3df694f6660ef847eacd681a7601d575dd1b85a9cfb9fb057586e1862df3a",
+   "license": "Publisher shareware, freely redistributable",
+   "relevance": "Raptor 1.0 shareware (Watcom 9.5b): environment control, 408/419 extents incl. all 8 large functions."
+  },
+  "envcheck-raptor12": {
+   "url": "https://www.classicdosgames.com/files/games/mountainking/1rap12.zip",
+   "path": "external/dl/envcheck/raptor12/1rap12.zip",
+   "size": 2013010,
+   "sha256": "7d6b062dcdc76d9ea02d8d71af14e5043223581d792f6ead4eb1316fd0351552",
+   "license": "Publisher shareware, freely redistributable",
+   "relevance": "Raptor 1.2 shareware (GFX library Watcom 9.5b): environment control, 184/195 GFX extents."
   }
  },
  "repositories": {

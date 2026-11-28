@@ -1614,4 +1614,35 @@ Each entry names the command or artefact that supports it.
   residues, 20,000 proposals: 0 protected STRICT gains; one trade (nonsharedkeys vs playback) whose lead astra-game
   turned into the in-body `-1U` match. Neutral diversity r=1/3/10: 13/11/11 of 64 at 500 and 11/13/10 of 28 at
   5,000 - no general benefit; same-object sources diverge on only 2.77 % of aligned edits.
+- steerroot (build/workers/steerroot/{REPORT,STEERING_TABLE,CLUSTERS,COUNTERFACTUAL,COMPILER_BUILDS}.md): all 111
+  steering alternatives traced. Common mechanism: Watcom 9.5 GA carries temporary identities (from declaration order)
+  and list positions into decisions between equally ranked values. Changing only that order inside the compiler
+  recovers the whole steered function in 22 of 27 pairs whose normalised optimiser input agrees (12 of 83 where the
+  input already differs); a sufficient mechanism is isolated for 46 of 110 cases, 64 stay open. Confirmed on authentic
+  code: reversing one declaration group in Ken's April-1994 cansee breaks the match with his object. No global rule:
+  17 whole-unit rule changes (sort stability, ID order, tie register, weight bases, live-set capacity ...) and eight
+  compiler builds make none of the 36 residuals identical (stable rough sort fixes 2 functions and breaks 40).
+  9.5 GA beats 10.0 GA 114:19 STRICT on canonical game source and 97:18 on fully un-steered source. So much of the
+  steering compensates for declaration orders the binary only records through ties; it is lost source detail, not a
+  build fault. A COMPILER_STEERED marker therefore means "not attested and compiler-driven", not "known wrong".
+- envcheck (build/workers/envcheck/{REPORT,SWRESULTS}.md; shareware archives under external/dl/envcheck, fetched by
+  the integrator with the user's permission): our DOS host reproduces authentic optimised code. Ken's April-1994 GAME
+  main (13,685 B, 157 eligible temporaries, saturated) from untouched source; Doom v1.9 shareware with patched 9.5b:
+  693/719 extents incl. M_Responder (3,264 B, inlined helpers); Raptor 1.0 408/419 incl. all 8 large functions;
+  Raptor 1.2 GFX 184/195; ROTT with 10.0a: all 18 large functions; Witchaven with 10.5: seven large functions
+  (one of 27,307 B). `-bt=dos` is needed on the NT host for some units (April BUILD 39/42 -> 42/42). Open: no
+  authentic 9.5 control is both saturated AND built with -oe inlining.
+- nondet (build/workers/nondet/REPORT.md): the two "same compiler, same source, different code" observations are
+  explained and do NOT reach LameDuke. (1) April ENGINE with the game flags: MoveHead overwrites a known loop count of
+  one with an UNINITIALISED estimate, which moves a nine-byte alignment pad in record_ (path-dependent on NT); the
+  triggering combination occurs in 0 of 304 header moves in LameDuke. (2) Doom D_DoomMain under the trace harness: the
+  Windows debug heap changes a block-splitting decision via an unnumbered compiler-generated PUSH (_NO_DEBUG_HEAP=1
+  restores ordinary code, 4/4); its difference from the original DOOM.EXE persists (reconstructed source). Across
+  6,390 NT and 180 DOS builds (path lengths, file names, INCLUDE/TMP, environment size, debug heap, memory size,
+  dirtied memory, Phar Lap DOSX switches, WCGMEMORY) every setting gives the same public code for all 271 LameDuke
+  functions. NEGATIVE: the build environment is not the missing factor.
+- PHASE CHANGE (user, 2026-11-29): no further matching / compiler-research campaigns for now; establish behavioural
+  equivalence (workers semaudit: per function by differential execution; exeval: complete executable built, played
+  and compared with the original state by state, incl. new recordings, multiplayer and coverage). Behavioural
+  equivalence is a separate certificate and never replaces STRICT.
 
