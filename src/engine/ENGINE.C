@@ -3449,7 +3449,7 @@ drawmasks()
 drawmaskwall(short damaskwallcnt)
 {
 	long z, j, k, x, i, wallnum, sectnum, nextsectnum;
-	long y2, yb, z2, z1, llin, rlin, top, topinc, bot, botinc;
+	long y1, y2, z2, z1, llin, rlin, top, topinc, bot, botinc;
 	long hplc, hinc, dax, lx, rx;
 
 	z = maskwall[damaskwallcnt];
@@ -3490,20 +3490,19 @@ drawmaskwall(short damaskwallcnt)
 			lwall[x] = j-lwall[x];
 	}
 
-	hplc = (65536*2048)/yb1[z];
-	yb = yb2[z];
-	y2 = (65536*2048)/yb;
-	hinc = (y2-hplc)/(xb2[z]-xb1[z]+1);
-	dax = hplc;
+	y1 = (65536*2048)/yb1[z];
+	y2 = (65536*2048)/yb2[z];
+	hplc = y1;
+	hinc = (y2-y1)/(xb2[z]-xb1[z]+1);
 	if (xdimen != XDIM)
 	{
-		dax = mulscale(hplc,xdimenscale,16);
+		hplc = mulscale(hplc,xdimenscale,16);
 		hinc = mulscale(hinc,xdimenscale,16);
 	}
 
 	wallmost(uwall,z,z1-globalposz);
 	wallmost(dwall,z,z2-globalposz);
-	qinterpolate((long)(&swall[xb1[z]]),xb2[z]-xb1[z],dax,hinc);
+	qinterpolate((long)(&swall[xb1[z]]),xb2[z]-xb1[z],hplc,hinc);
 
 	globalorientation = (long)wall[wallnum].cstat;
 	globalpicnum = wall[wallnum].overpicnum;
@@ -7091,17 +7090,18 @@ rotatesprite(long sx, long sy, long z, short a, short picnum)
 {
 	/* COMPILER_STEERED. Preserve the projection stack slots. After clipping,
 	   reuse the scan limit for the fractional step and keep the integer step separate. */
-	long xsiz, ysiz;
-	long k, sinang, p, ystep;
-	long gx, gy;
-	long widthcos, heightsin, projectx, projecty;
 	long startu, startv, u, v, du, dv;
-	long t, dx, cosang;
-	long umin, vmax, vmin, umax;
-	long i, lastx, x, y1, y2, yoffs;
-	long bufplc, xstep, pitch, buf, step, stride;
-	short count;
-	short tilewidth, tileheight;
+	short tilewidth, tileheight, count;
+	long i, lastx, x, column;
+	long pitch, p;
+	long widthcos, heightsin;
+	long voffset, dx, t, k;
+	long y1, y2, yoffs;
+	long umin, umax, vmin, vmax;
+	long bufplc, buf, stride, step;
+	long gx, gy, projectx, projecty;
+	long sinang, cosang, xstep, ystep;
+	long xoff, yoff, xsiz, ysiz;
 
 	if ((z <= 16) || ((tilesizx[picnum]|tilesizy[picnum]) == 0)) return(0);
 	if ((picanm[picnum]&192) != 0) picnum += animateoffs(picnum);
@@ -7113,17 +7113,18 @@ rotatesprite(long sx, long sy, long z, short a, short picnum)
 	if ((sx+t < 0) || (sy+t < 0) || (sx-t > (320L<<16)) ||
 		 (sy-t > (200L<<16))) return(0);
 
+	xoff = xsiz; yoff = ysiz;
 	cosang = sintable[(a+2560)&2047];
 	sinang = sintable[(a+2048)&2047];
 	t = divscale(65536L,z,16);
 	ystep = mulscale(cosang,t,14);
 	xstep = mulscale(sinang,t,14);
 
-	widthcos = cosang*xsiz;
-	heightsin = sinang*ysiz;
+	widthcos = cosang*xoff;
+	heightsin = sinang*yoff;
 	projectx = widthcos-heightsin;
 	gx = sx-mulscale(projectx,z,15);
-	projecty = sinang*xsiz+cosang*ysiz;
+	projecty = sinang*xoff+cosang*yoff;
 	gy = sy-mulscale(projecty,z,15);
 
 	umin = 0; umax = ysiz<<16;
@@ -7150,17 +7151,17 @@ rotatesprite(long sx, long sy, long z, short a, short picnum)
 	if (option[0] == 0) koutp(0x3c4,2);
 
 	yoffs = (YDIM>>1)-((windowy1+windowy2+1)>>1);
-	k = -gy;
-	t = mulscale(ystep,k,16);
+	k = mulscale(ystep,-gy,16);
 	dx = (i<<16)-gx;
-	startv = t-mulscale(dx,xstep,16);
-	startu = mulscale(ystep,dx,16)+mulscale(k,xstep,16);
+	startv = k-mulscale(dx,xstep,16);
+	startu = mulscale(ystep,dx,16)+mulscale(-gy,xstep,16);
 
 	for (x=i; x<=lastx; startv-=xstep, startu+=ystep, x++)
 	{
 		v = startv; u = startu;
-		y1 = startumost[x-windowx1]-yoffs;
-		y2 = startdmost[x-windowx1]-yoffs-1;
+		column = x-windowx1;
+		y1 = startumost[column]-yoffs;
+		y2 = startdmost[column]-yoffs-1;
 
 		if (ystep > 0)
 		{
@@ -7204,14 +7205,15 @@ rotatesprite(long sx, long sy, long z, short a, short picnum)
 
 		if ((y1 <= y2) && (y2 >= 0) && (y1 < YDIM))
 		{
-			v += ystep*y1;
+			voffset = ystep*y1;
+			v += voffset;
 			u += xstep*y1;
 			count = y2-y1;
 
 			if (option[0] == 0)
 			{
 				koutp(0x3c5,1<<(x&3));
-				p = (page<<14)+(y1*80+(x>>2))+0xa0000;
+				p = (page<<14)+((x>>2)+y1*80)+0xa0000;
 				pitch = 80;
 			}
 			else if (option[0] != 7)

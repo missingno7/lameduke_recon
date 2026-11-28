@@ -1592,4 +1592,14 @@ Each entry names the command or artefact that supports it.
   ACTORS (the DOS compiler reports "Maximum WCGMEMORY=31182" at 32 MB, 2566 at 4 MB; open: is there a low-memory
   path at all - worker sysfactor). Diagnostic env LAMEDUKE_WCGMEMORY added to tools/wcc.py and tools/doshost.py
   (default unset).
+- RESULT rotatesprite STRICT (1,497 B, 27 references; ENGINE 99/103, 76,903 B) - astra-engine: `-gy` used directly in
+  both multiplications, the first product named, the tile sizes copied to xoff/yoff before the projection, and a
+  declaration order found by allocator-guided search resolve the last stack-offset bytes (COMPILER_STEERED, marked).
+  drawmaskwall rewritten in the natural April-1994 form (y1, y2, `hplc = y1`, slope from y2-y1; no staging local):
+  still STRICT. Open in ENGINE: scansector 7 B, raytrace 27 B, wallfront 67 B, grouvline 448 B. Total 618/666.
+- NEGATIVE (callsite, build/workers/callsite/{CENSUS,MODELS,REPORT}.md): declaration visibility at call sites is a
+  local cause, not a systemic one. 2,273 oracle calls, 2,213 paired; all 1,098 calls inside STRICT functions pass
+  arguments with the oracle's widths; 58 call sites distinguish the models and the existing mixed per-file
+  declarations explain all of them; removing prototypes wholesale does not compile GAME and, with three declarations
+  restored, loses 6 STRICT functions and 95 blocks; no declaration variant raises any NEAR block count.
 

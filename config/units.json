@@ -348,7 +348,7 @@
      "status": "STRICT"
     },
     "rotatesprite": {
-     "status": "NEAR_MATCH"
+     "status": "STRICT"
     },
     "makepalookup": {
      "status": "STRICT"
