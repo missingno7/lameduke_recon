@@ -1940,7 +1940,9 @@ void domovethings(void)
 void dobonus(void)
 {
     /* COMPILER_STEERED: declaration order selects the stack homes for these screen values. */
-    long pct;
+    /* pct is read uninitialised when a level has no secret rooms; as a short it occupies the stack word the
+       original reads there (behavioural audit 2026-11-29: 26 of 321 runs awarded a different score as a long). */
+    short pct;
     short shade;
     short start;
     short pulse;

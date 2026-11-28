@@ -1664,3 +1664,21 @@ Each entry names the command or artefact that supports it.
   The effective workflow is the hybrid one: a donor, trace or witness identifies the source decision; a small scoped
   space is searched mechanically.
 
+## Behavioural equivalence (phase from 2026-11-29; docs/BEHAVIOUR.md is the per-function table)
+- semaudit pass 1 (build/workers/semaudit/{AUDIT,REPORT}.md, audit.py): whole-function differential execution of the
+  oracle's and our machine code (same registers, stack and data snapshot; identical deterministic stubs for every
+  callee; compared: call sequence with arguments, external writes, I/O, return value). Control: 20 STRICT functions,
+  0 divergences in 6,063 runs. Of the 33 NEAR functions: 19 EQUIVALENT-TESTED (all oracle blocks ran, or every
+  residual lies in exercised blocks, or invariant data accounts for the omitted blocks), 1 BEHAVIOUR DIFFERS, 13
+  UNDECIDED for lack of coverage (moveactors 41.7 % of oracle blocks, movestandables 40.3 %, main 31.2 %,
+  processinput 55.6 %, checksectors 56.8 %, moveeffectors 60.1 %, execute 68.5 %, operatesectors 77.0 %, spawn
+  77.5 %, parse 80.3 %, cheatkeys 81.8 %, prelevel 87.4 %, grouvline 96.6 %) - no divergence was observed in any
+  of them on the paths that ran.
+- operateactivators (96 B longer than the oracle) and checkhitswitch (16 B longer) are EQUIVALENT-TESTED at 169/169
+  and 84/84 oracle blocks: the size difference is code generation, not behaviour. The suspected missing effect in
+  checksectors (door-speed write) agrees in both directions.
+- FIXED dobonus: with zero secret rooms both binaries read `pct` uninitialised, but ours read a different stack
+  word and could award a different score (26 of 321 runs). Declaring `pct` short puts it in the word the original
+  reads: 768/768 replays agree. Integrated although matched blocks fall 157 -> 156/159 (behaviour has priority over
+  code-generation similarity; all 38 GAME STRICT functions kept).
+

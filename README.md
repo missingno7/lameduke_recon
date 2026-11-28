@@ -55,13 +55,13 @@ size, so it can only grow by proving more of the original.
 - Identified library code, not counted as reconstruction: Watcom 9.5 C runtime (CLIB3R/MATH387R/EMU387) (35,080 bytes), Creative AWE32 + Gravis GF1 vendor objects (48,812 bytes).
 - Every compiled object of the program already has candidate source; the code object is 443,461 bytes in total.
 
-Code that does not match yet (71 functions, 190,039 bytes), by how much of each function's basic blocks already have the original's content (`tools/blockdiff.py`; a diagnostic, never counted as matched):
+Code that does not match yet (47 functions, 156,761 bytes), by how much of each function's basic blocks already have the original's content (`tools/blockdiff.py`; a diagnostic, never counted as matched):
 
-- statements missing or wrong: 136,040 bytes (71.6%)
-- nearly written: small block edits: 24,351 bytes (12.8%)
-- code written: order/registers left: 22,580 bytes (11.9%)
-- code written: register/stack homes differ: 7,068 bytes (3.7%)
-- byte-weighted share of blocks already right: 71.4% exact, 91.9% counting near-identical blocks
+- nearly written: small block edits: 64,224 bytes (41.0%)
+- statements missing or wrong: 60,109 bytes (38.3%)
+- code written: order/registers left: 31,874 bytes (20.3%)
+- code written: register/stack homes differ: 554 bytes (0.4%)
+- byte-weighted share of blocks already right: 80.0% exact, 95.1% counting near-identical blocks
 
 <!-- progress:end -->
 
