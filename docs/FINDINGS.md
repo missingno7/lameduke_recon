@@ -1907,4 +1907,15 @@ Each entry names the command or artefact that supports it.
   identity from home/register permutations, and the one new candidate it suggested (centre order) passed 22,041
   entry replays yet lost blocks and was rejected. 0 new STRICT. Use: a discrete REJECTION test for proposed
   repairs (a fix must hold in every copy), not a generator.
+- constraints (build/workers/constraints/{REPORT,FRAME}.md): discrete constraints solved jointly. CONTROL on a
+  STRICT function: of 5,040 declaration orders of the tested local group, 20 compile to the exact bytes, and 19 of
+  21 pairwise orders stay ambiguous - exact whole-function bytes do NOT determine declaration order. processinput:
+  complete oracle frame map with the behaviourally fixed slots as hard constraints (missed-ray hitwall and
+  coordinates, crane xvect); the hard constraints reject our current home for the missed-wall word outright and
+  guard the crane/tracer slots; but 0 of 13,824 joint source models and 0 of 362,880 conditional shoot-order
+  models satisfy all constraints, and at the level of the home allocator's INPUT 40,320 schedules remain (one, if
+  eight merely STRONG owner identifications are accepted). The source family across unknown local counts, widths,
+  scopes and sharing could not be enumerated: such changes alter the upstream population the home model assumes.
+  VERDICT: stack-dependent behaviour adds real, discrete constraints (useful as hard rejection tests), but they do
+  not select a C declaration structure; the inversion boundary is the map from source to the allocator's input.
 
