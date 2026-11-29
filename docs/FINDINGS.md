@@ -1883,3 +1883,16 @@ Each entry names the command or artefact that supports it.
   recordings; 331 blocks executed equal, 65 static, 39 without a feasible path. Same class as the laser-sight
   difference: it needs the original's frame layout in processinput, i.e. the byte match.
 
+## Feasibility pass 2026-11-29 (user request; build/workers/research4/COMMON.md)
+- databind (docs/DATA_ACCOUNTING.md, docs/PROPOSAL_LITERAL_REFERENCES.md): exact accounting of the 14
+  CODE_BYTES_MATCH functions: 86 unverified references, all to the START of one of 82 string literals in nine
+  Watcom 10.0 CONST literal pools; every literal (2,128 B incl. terminators) equals the original and each pool has
+  exactly one base in the original's data; the whole-segment rule rejects them only because 70 of 126 alignment
+  bytes BETWEEN literals differ (residue of the 1994 library build; no held material reproduces it). Ten further
+  _DATA differences are padding too. PROPOSAL (not implemented - a verifier change needs the user's
+  authorisation): accept a reference to the start of a literal whose full bytes are equal at an independently
+  and uniquely established address, without marking the segment verified or counting its data; 14 controls
+  specified. It would make the 14 functions eligible for STRICT (625 -> 639, +3,084 B); CONST stays MISMATCH.
+- Binding added: __OpenStreams at 2:1c8930 (Watcom CLIB stinit public; 11 agreeing references from six
+  byte-matched library members): the library iob _DATA (529 B) verifies. Library identity, no reconstruction credit.
+

@@ -6491,6 +6491,10 @@
    "startsectnum": {
     "addr": "2:1bde68",
     "evidence": "BLOOD.EXE 1995-01-15 Watcom v3 debug ENGINE.C data symbol 2:108434. All 19 existing D3D LE anchors in the window option\u2013globalcursectnum give one local displacement +0xb5a34, including two bracketing symbols. Translated named donor layout, independently of the compiled candidate."
+   },
+   "__OpenStreams": {
+    "addr": "2:1c8930",
+    "evidence": "LIBRARY_MEMBER Watcom 9.5 GA DOS/CLIB3R.LIB:stinit _BSS public ___OpenStreams+0; 11 agreeing absolute references in whole-code byte/site-matched library contributions from 6 members (fopen, fclose, allocfp, initfile, ioexit, flushall); data contents were not used to select the address (databind worker 2026-11-29, build/workers/databind/binding_candidate.json)."
    }
   }
  }
