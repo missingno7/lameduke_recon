@@ -1696,4 +1696,18 @@ Each entry names the command or artefact that supports it.
   (one vs two animation passes per step at fixed emulated speed). Original block coverage 8,958 / 20,004 (44.8 %).
   NOT VERIFIED: multiplayer (six serial/IPX pairings log in but no pairing - not even original with original -
   advances a simulation step in this setup), enemy-by-kind death matrix, crane transport, mirrors, slime.
+- RESULT checkhitswitch STRICT (1,740 B, 124 relocation sites; SECTOR 14/18, 7,342 B; total 620/666) - hy-secpre,
+  overnight hybrid pass (48 hypothesis spaces, 5,836 NT compiles): block-scoped `j`/`displacement` in the wall loop
+  and `short i, lotag;` at function scope in checkhitswitch, plus coordinated changes in three functions that share
+  its inlined text (a long `sect` in operateactivators in place of the steered sprite pointer, a block-scoped `i`
+  in operateforcefields, a function-scope `scuba_flags` byte in cheatkeys). All 13 earlier STRICT functions kept.
+  Cost accepted: diagnostic blocks of NEAR neighbours fall (operateactivators 139 -> 132, cheatkeys 264 -> 260,
+  checksectors 339 -> 326); verified bytes outrank diagnostic block counts. Not integrated: PREMAP positional-only
+  change (-189 differing bytes, same blocks), GAMEDEF diagnostics (parse 141 B residual; execute exact extent at
+  221/236), a SECTOR build with operateactivators at 5,040 B (original 4,996).
+- hybrid pass, first returns: hy-enginemulti (39 spaces, 9,506 compiles): no STRICT; getpacket diagnostic reproduces
+  the serial comparison and the IPX copy at exact extent with five differing instructions. hy-actplay (2,793
+  alternatives): no STRICT; processinput's +6 bytes located: in an inlined copy of shoot the oracle shares one
+  eight-byte sector reload across three paths where ours emits it three times (+16 locally) - a source-structure
+  fact, handed back for a second pass. Their +1-block candidates need implausible spelling and stay as branches.
 

@@ -2216,7 +2216,7 @@
      "status": "STRICT"
     },
     "checkhitswitch": {
-     "status": "NEAR_MATCH"
+     "status": "STRICT"
     },
     "checkhitwall": {
      "status": "STRICT"

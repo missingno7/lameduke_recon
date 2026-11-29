@@ -613,15 +613,15 @@ elevator_up:
 /* Fire every activator on channel low: unlock/lock or operate its sector. */
 void operateactivators(short low)
 {
+    long sect;
     short i;
 
     i = headspritestat[STAT_ACTIVATOR];
     while (i >= 0) {
         if (sprite[i].lotag == low) {
         if (sprite[i].picnum == 23) {
-            struct spritetype *activator = &sprite[i];
-
-            sector[activator->sectnum].lotag ^= 0x4000;
+            sect = sprite[i].sectnum;
+            sector[sect].lotag ^= 0x4000;
         } else {
             operatesectors(sprite[i].sectnum, i);
         }
@@ -645,10 +645,10 @@ void operatemasterswitches(short low)
 /* Switch the force fields on channel low (or all) on/off. */
 void operateforcefields(short low)
 {
-    short i, p;
+    short p;
 
     for (p = 0; p < numanimwalls; p++) {
-        i = animwall[p].wallnum;
+        short i = animwall[p].wallnum;
         if (low == wall[i].lotag || low == -1) {
             switch (wall[i].overpicnum) {
             case FORCEFIELD: case FORCEFIELD + 1: case FORCEFIELD + 2:
@@ -796,6 +796,7 @@ void cheatkeys(short snum)
             ps[snum].weapon_pos = 129;
     }
     if (!ud.debug) {
+        unsigned char scuba_flags;
         if (syncbits[snum] & SB_STEROIDS) {
             unsigned char gm = ps[snum].gm;
             current_menu = 20;
@@ -807,7 +808,7 @@ void cheatkeys(short snum)
             ps[snum].gm = gm | MODE_MENU;
         }
         if (syncbits[snum] & SB_SCUBA) {
-            unsigned char scuba_flags = ps[snum].gm;
+            scuba_flags = ps[snum].gm;
             current_menu = 10;
             ps[snum].gm = scuba_flags | MODE_MENU;
         }
@@ -833,10 +834,7 @@ void checkhitswitch(long w)
 {
 {
     /* COMPILER_STEERED: keep the wall displacement live across the toggle switch. */
-    short i;
-    long displacement;
-    short lotag;
-    short j;
+    short i, lotag;
 
     switch (wall[w].picnum) {
     case 395: case 396: case 405: case 406:
@@ -846,6 +844,8 @@ void checkhitswitch(long w)
     }
     lotag = wall[w].lotag;
     for (i = 0; i < numanimwalls; i++) {
+        short j;
+        long displacement;
         j = animwall[i].wallnum;
         /* Build v5 stores each wall in 35 bytes. */
         displacement = (long)j * 8;
