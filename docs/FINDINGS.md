@@ -1803,4 +1803,14 @@ Each entry names the command or artefact that supports it.
   fallbacks lose blocks). NEGATIVE: the memory-pressure sort fallback exists but is not what separates our large
   functions from the original (+29 blocks of 398 missing on natural source at best, and not physically reachable
   in the tested configurations). Build factors are closed as an explanation.
+- hy-game (overnight hybrid pass on GAME, 5 h 27 min: 198 hypothesis spaces, 71,500 NT compiles;
+  build/workers/hy-game/{REPORT,LEDGER}.md): 0 new STRICT; all 38 STRICT kept. displayhighscores 10 -> 8 B,
+  operatefta stays 4 B, update_menu_cursor stays 2 B. Block-only candidates at exact extents, NOT integrated
+  (steered spellings, a changed strget formal type, and dobonus declaration changes next to the behavioural pct
+  fix): dobonus 158/159 (a 159/159 variant keeps the behaviour on all 321 audit cases but raises operatefta to
+  7 B; the variants that keep operatefta read the wrong percentage), strget 62/65, main 305/308 (differing bytes
+  586 -> 968), moveeffectors 451/492, sync 120/125, lotsofglass 228 -> 198 B. waitforeverybody 94/94 with 2 B left
+  only as a trade against wait_for_players. The GAME small residues are exhausted for trace-directed spaces as
+  well: the remaining ties (font-helper homes in operatefta/displayhighscores, the late scratch choice in
+  update_menu_cursor) have no source lever found in 198 spaces.
 
