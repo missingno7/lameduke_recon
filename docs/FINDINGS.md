@@ -1929,4 +1929,14 @@ Each entry names the command or artefact that supports it.
   boundary as elsewhere. Two milder COMPILER_STEERED forms integrated (all STRICT kept): raytrace uses one short
   `test` local for the loop and winner tests instead of a cast; neton uses a short `index` with its long counters
   instead of casts in subscripts. "Necessary" is bounded by the tested spaces, not an impossibility proof.
+- audit-rerun2 (gpt-6-luna, 2 h 29 min; build/workers/audit-rerun2/{AUDIT,BEHAVIOUR_EXE_DELTA,REPORT}.md): the
+  behavioural comparisons re-run on revision dade8af. Complete executable: 685,121 B, 0 undefined symbols,
+  SHA-256 7da9572b...e4a057. Function level: all 43,185 indexed original entry states of the five priority
+  functions agree; the six functions matched overnight are byte-identical and show no difference as controls.
+  Whole program: 84/84 controlled recordings, 46,299 paired steps, six network pairings; no new differing field or
+  recording; 31 recordings keep the known stale-stack sprite differences, with 14 byte counters shifted slightly
+  (e.g. 758 -> 757) because code and frames moved. Coverage of the original 7,878 / 20,004 blocks in this run
+  (39.4 %; the published 46.35 % included sessions this re-run's generic reader could not decode: 45 sessions).
+  Incomplete in this run: the static proof step for checksectors was refused by its allocator model (closed
+  separately by audit-open2, docs/BEHAVIOUR_OPEN.md).
 
