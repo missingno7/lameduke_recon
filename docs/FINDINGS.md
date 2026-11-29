@@ -1918,4 +1918,15 @@ Each entry names the command or artefact that supports it.
   scopes and sharing could not be enumerated: such changes alter the upstream population the home model assumes.
   VERDICT: stack-dependent behaviour adds real, discrete constraints (useful as hard rejection tests), but they do
   not select a C declaration structure; the inversion boundary is the map from source to the allocator's input.
+- denat (build/workers/denat/REPORT.md; 27,165 NT variants): natural C behind the synthetic exact matches -
+  NEGATIVE for NATURAL restorations: no artificial construct in scansector, raytrace, wallfront, sendpacket,
+  getpacket or neton could be replaced by ordinary 1994 C with every byte kept. Each construct's compiler property
+  is now measured (e.g. scansector's packed address gives the scaled ordinal one named full-width owner with
+  conflict savings 2,000 where a natural named ordinal has 800; raytrace's unused `nearer` word occupies home
+  input 82 and removing it exchanges two homes; wallfront needs y-direction, first product, x-direction created in
+  that order; in the packet functions a typed pointer swaps two 80/80 or 800/800 tied identities). The natural
+  spellings reach the same record counts and frame sizes but a different ORDER of tied values - the same
+  boundary as elsewhere. Two milder COMPILER_STEERED forms integrated (all STRICT kept): raytrace uses one short
+  `test` local for the loop and winner tests instead of a cast; neton uses a short `index` with its long counters
+  instead of casts in subscripts. "Necessary" is bounded by the tested spaces, not an impossibility proof.
 

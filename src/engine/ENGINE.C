@@ -5962,8 +5962,9 @@ void keepaway(long *x, long *y, short clipwall)
 
 raytrace (long x, long y, long xvect, long yvect, long *intx, long *inty)
 {
-	short z, hitwall, nearer;
-	/* COMPILER_STEERED. Keep the endpoint stack homes and stage the side products. */
+	short z, hitwall, test;
+	/* COMPILER_STEERED. Reuse a short control result for the loop and winner tests.
+	 * The endpoint homes and staged side products remain compiler-steered. */
 	long side, x2, y1, x3, x4, x1, y2, y3, y4, bot, topu, nintx, ninty;
 	long dx, dy, product;
 	long templong2, templong1, templong3, templong4, cnt;
@@ -5973,7 +5974,7 @@ raytrace (long x, long y, long xvect, long yvect, long *intx, long *inty)
 	*intx = x4; *inty = y4;
 	z = 0; hitwall = -1;
 
-	for (z=0; (short)(z < clipnum); z++)
+	for (z=0; (test = z < clipnum); z++)
 	{
 		x1 = clipx1[z]; y1 = clipy1[z];
 		x2 = clipx2[z]; y2 = clipy2[z];
@@ -6011,9 +6012,9 @@ raytrace (long x, long y, long xvect, long yvect, long *intx, long *inty)
 							return(z);
 						}
 					} while (side <= 0);
-					nearer = (klabs(x3-nintx)+klabs(y3-ninty) <
+					test = (klabs(x3-nintx)+klabs(y3-ninty) <
 					          klabs(x3 - *intx)+klabs(y3 - *inty));
-					if (nearer)
+					if (test)
 					{
 						*intx = nintx;
 						*inty = ninty;
