@@ -1855,4 +1855,17 @@ Each entry names the command or artefact that supports it.
   from +0x1f8, execute 3 bytes long) and PREMAP (all five standalone stack slots of spawn and three of five inline
   slots; the two remaining inline words exchange ESP+4 and ESP+16) - diagnostics without block gains at exact
   extents.
+- REGRESSION FOUND AND REVERTED (integrator, 2026-11-29): the processinput change integrated in 0a610ce (exact
+  15,692-byte extent, 394/422) altered behaviour while the player rides a crane. processinput jumps to its move
+  step past `xvect = yvect = 0` when `on_crane >= 0`, so clipmove receives a STALE STACK WORD as the X movement; the
+  original reads 1,695,772 there on the N2 crane recording, the 0a610ce build read 2,255,501 (29 of 96 entry states
+  of that recording differ; Y agrees). Replaying the same 96 original entry states through the build before
+  0a610ce gives 96/96 equal, so the edit moved xvect's stack home. player.c is back at its 4210d18 text
+  (processinput 15,698 B, 392/422; shoot STRICT; 625/666 unchanged). LESSONS: (1) the synthetic fixtures of
+  build/workers/semaudit/audit.py did not cover the crane path - before integrating an edit to an audited function,
+  replay the ORIGINAL entry states (build/workers/exeval/entries; run_audit.py native) through the new build;
+  (2) this is a third instance of behaviour that depends on an unwritten stack word (after dobonus' pct and the
+  pistol-ray coordinates): frame layout of processinput is behaviourally significant on the crane path;
+  (3) a fresh gpt-6.2-sol session for the audit was stopped by the provider's content filter after 3.5 minutes -
+  after it had reported this divergence - so the check was completed by the integrator with the harness on disk.
 

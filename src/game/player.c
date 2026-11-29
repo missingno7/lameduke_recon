@@ -60,12 +60,11 @@ void spawn_pistol_tracer(short snum)
     long hity;
     long hitz;
 
+    weapon_pos = ps[snum].weapon_pos & 127;
+    sa = ps[snum].ang - 16;
     sx = ps[snum].posx;
     sy = ps[snum].posy;
-    weapon_pos = ps[snum].weapon_pos;
-    weapon_pos &= 127;
     sz = (ps[snum].posz + 5376) - (weapon_pos << 10);
-    sa = ps[snum].ang - 16;
     hitscan(sx + (sintable[(TRACER_AIM_ANGLE(sa, weapon_pos) + 512) & 2047] >> 8),
         sy + (sintable[TRACER_AIM_ANGLE(sa, weapon_pos) & 2047] >> 8),
         sz, ps[snum].cursectnum,
@@ -109,12 +108,9 @@ void shoot(short i, short atwith, unsigned char impact)
         hitscan(sprite[i].x, sprite[i].y, sprite[i].z, sprite[i].sectnum,
             sintable[(sprite[i].ang + 512) & 2047], sintable[sprite[i].ang & 2047], 0,
             &sect, &hitwall, &j, &sx, &sy, &sz);
-        {
-            long squared = (sprite[i].x - sx) * (sprite[i].x - sx)
-                + (sprite[i].y - sy) * (sprite[i].y - sy);
-            if (ksqrt(squared) > 512)
-                return;
-        }
+        if (ksqrt((sprite[i].x - sx) * (sprite[i].x - sx)
+            + (sprite[i].y - sy) * (sprite[i].y - sy)) > 512)
+            return;
         if (sector[sprite[i].sectnum].ceilingz + 2560 <= sprite[i].z
             || checkhitceiling(sprite[i].sectnum) == 0) {
             setsprite(i, sx, sy, sz);
@@ -171,10 +167,14 @@ void shoot(short i, short atwith, unsigned char impact)
 
         switch (atwith & 0xffff) {
         case CLUB: {
+            long old_sz;
+
             sx += sintable[(sa + 544) & 2047] >> 7;
             sy += sintable[(sa + 32) & 2047] >> 7;
+            /* EGS receives the height before this decrement. */
+            old_sz = sz;
             sz -= 2048;
-            j = EGS(sect, sx, sy, sz + 2048, 0, 46, -16, 0, 0, sa, 32, 0, i, 4);
+            j = EGS(sect, sx, sy, old_sz, 0, 46, -16, 0, 0, sa, 32, 0, i, 4);
             if (actorscrptr[CLUB])
                 sprite[i].extra = *actorscrptr[CLUB];
             break;
@@ -752,9 +752,10 @@ doturn:
         ps[snum].ang = (ps[snum].ang + 2048) & 2047;
     }
     if (klabs(cz - fz) < 7168) {
-        psectlotag = sector[ps[snum].cursectnum].lotag & 0x7fff;
+        struct sectortype *sec = &sector[ps[snum].cursectnum];
+        psectlotag = sec->lotag & 0x7FFF;
         if (psectlotag > 2 && psectlotag != 23) {
-            sector[ps[snum].cursectnum].ceilingz -= 1024;
+            sec->ceilingz -= 1024;
             if (ud.debug == 0 && ps[snum].shield_amount > 0)
                 ps[snum].shield_amount -= 4;
             else if (ps[snum].health > 0)
@@ -802,12 +803,8 @@ doturn:
     }
 
 domove:
-    {
-        short *sect = &ps[snum].cursectnum;
-
-        updatesector(ps[snum].posx, ps[snum].posy, sect);
-        clipmove(&ps[snum].posx, &ps[snum].posy, &ps[snum].posz, sect, xvect, yvect, 144, 1024, 1024, 0);
-    }
+    updatesector(ps[snum].posx, ps[snum].posy, &ps[snum].cursectnum);
+    clipmove(&ps[snum].posx, &ps[snum].posy, &ps[snum].posz, &ps[snum].cursectnum, xvect, yvect, 144, 1024, 1024, 0);
     setsprite(ps[snum].i, ps[snum].posx, ps[snum].posy, ps[snum].posz);
     if ((syncbits[snum] & SB_CENTER_VIEW) || ps[snum].jetpack_on || ps[snum].current_weapon == RPG || ps[snum].hard_landing) {
         ps[snum].horiz += 32 - ps[snum].horiz / 3;
