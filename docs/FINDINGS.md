@@ -1868,4 +1868,9 @@ Each entry names the command or artefact that supports it.
   pistol-ray coordinates): frame layout of processinput is behaviourally significant on the crane path;
   (3) a fresh gpt-6.2-sol session for the audit was stopped by the provider's content filter after 3.5 minutes -
   after it had reported this divergence - so the check was completed by the integrator with the harness on disk.
+- Entry-state replay of the current tree (integrator, 2026-11-29, bcdd211; build/workers/audit-check-all/): every
+  captured ORIGINAL entry state of 175 recorded sessions replayed through the original's and our machine code for
+  the functions edited overnight: processinput 10,572 equal, checksectors 10,572 equal, moveactors 10,572 equal,
+  cheatkeys 10,621 equal, operatesectors 848 equal; 0 different, 0 incomplete. The ACTORS and SECTOR integrations
+  of 0a610ce / 34fdd5f hold on all real states, and the reverted processinput agrees on the crane recordings again.
 
