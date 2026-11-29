@@ -291,9 +291,9 @@ void operatesectors(short sn, short ii)
     case 9: {
         /* The sliding-door geometry follows Ken's September 1994 routine. */
         /* COMPILER_STEERED: initialize both center coordinates here for the inlined door scans. */
-        long cx = 0, cy = 0, last, first, sp, dx, dy, displacement;
+        long cy = 0, cx = 0, last, first, sp, dx, dy, displacement;
         short w, prev;
-        long door[2], door_index;
+        long door[2];
 
         first = sector[sn].wallptr;
         last = first + sector[sn].wallnum - 1;
@@ -314,43 +314,43 @@ void operatesectors(short sn, short ii)
                     door[1] = w;
             }
 
-        for (door_index = 0; door_index < 2; door_index++) {
-            if (wall[door[door_index]].x == cx && wall[door[door_index]].y == cy) {
-                prev = door[door_index] - 1;
+        for (daz = 0; daz < 2; daz++) {
+            if (wall[door[daz]].x == cx && wall[door[daz]].y == cy) {
+                prev = door[daz] - 1;
                 if (prev < first)
                     prev = last;
-                dx = ((wall[prev].x + wall[wall[door[door_index]].point2].x) >> 1) - wall[door[door_index]].x;
-                dy = ((wall[prev].y + wall[wall[door[door_index]].point2].y) >> 1) - wall[door[door_index]].y;
+                dx = ((wall[prev].x + wall[wall[door[daz]].point2].x) >> 1) - wall[door[daz]].x;
+                dy = ((wall[prev].y + wall[wall[door[daz]].point2].y) >> 1) - wall[door[daz]].y;
                 if (dx != 0) {
-                    displacement = wall[wall[wall[door[door_index]].point2].point2].x;
-                    displacement -= wall[wall[door[door_index]].point2].x;
-                    setanimation(sn, &wall[door[door_index]].x, wall[door[door_index]].x + displacement, sp);
+                    displacement = wall[wall[wall[door[daz]].point2].point2].x;
+                    displacement -= wall[wall[door[daz]].point2].x;
+                    setanimation(sn, &wall[door[daz]].x, wall[door[daz]].x + displacement, sp);
                     setanimation(sn, &wall[prev].x, wall[prev].x + displacement, sp);
-                    setanimation(sn, &wall[wall[door[door_index]].point2].x, wall[wall[door[door_index]].point2].x + displacement, sp);
+                    setanimation(sn, &wall[wall[door[daz]].point2].x, wall[wall[door[daz]].point2].x + displacement, sp);
                     spritesound(6, ii);
                 } else if (dy != 0) {
-                    displacement = wall[wall[wall[door[door_index]].point2].point2].y;
-                    displacement -= wall[wall[door[door_index]].point2].y;
-                    setanimation(sn, &wall[door[door_index]].y, wall[door[door_index]].y + displacement, sp);
+                    displacement = wall[wall[wall[door[daz]].point2].point2].y;
+                    displacement -= wall[wall[door[daz]].point2].y;
+                    setanimation(sn, &wall[door[daz]].y, wall[door[daz]].y + displacement, sp);
                     setanimation(sn, &wall[prev].y, wall[prev].y + displacement, sp);
-                    setanimation(sn, &wall[wall[door[door_index]].point2].y, wall[wall[door[door_index]].point2].y + displacement, sp);
+                    setanimation(sn, &wall[wall[door[daz]].point2].y, wall[wall[door[daz]].point2].y + displacement, sp);
                     spritesound(6, ii);
                 }
             } else {
-                prev = door[door_index] - 1;
+                prev = door[daz] - 1;
                 if (prev < first)
                     prev = last;
-                dx = ((wall[prev].x + wall[wall[door[door_index]].point2].x) >> 1) - wall[door[door_index]].x;
-                dy = ((wall[prev].y + wall[wall[door[door_index]].point2].y) >> 1) - wall[door[door_index]].y;
+                dx = ((wall[prev].x + wall[wall[door[daz]].point2].x) >> 1) - wall[door[daz]].x;
+                dy = ((wall[prev].y + wall[wall[door[daz]].point2].y) >> 1) - wall[door[daz]].y;
                 if (dx != 0) {
-                    setanimation(sn, &wall[door[door_index]].x, cx, sp);
+                    setanimation(sn, &wall[door[daz]].x, cx, sp);
                     setanimation(sn, &wall[prev].x, cx + dx, sp);
-                    setanimation(sn, &wall[wall[door[door_index]].point2].x, cx + dx, sp);
+                    setanimation(sn, &wall[wall[door[daz]].point2].x, cx + dx, sp);
                     spritesound(6, ii);
                 } else if (dy != 0) {
-                    setanimation(sn, &wall[door[door_index]].y, cy, sp);
+                    setanimation(sn, &wall[door[daz]].y, cy, sp);
                     setanimation(sn, &wall[prev].y, cy + dy, sp);
-                    setanimation(sn, &wall[wall[door[door_index]].point2].y, cy + dy, sp);
+                    setanimation(sn, &wall[wall[door[daz]].point2].y, cy + dy, sp);
                     spritesound(6, ii);
                 }
             }
@@ -377,8 +377,7 @@ void operatesectors(short sn, short ii)
                 activatewarpelevators(a, 1);
         }
         break;
-    case 16: {
-        long *floor;
+    case 16:
 
 lift_down:
         a = nextsectorneighborz(sn, sector[sn].floorz, 1, 1);
@@ -386,11 +385,10 @@ lift_down:
             sector[sn].lotag ^= 1;
             goto lift_up;
         }
-        floor = &sector[sn].floorz;
-        setanimation(sn, floor, sector[a].floorz, sector[sn].extra);
+        daz = sector[a].floorz;
+        setanimation(sn, &sector[sn].floorz, daz, sector[sn].extra);
         spritesound(SOUND_LIFT_START, ii);
-        break;
-    }
+        return;
     case 17:
 lift_up:
         a = nextsectorneighborz(sn, sector[sn].floorz, 1, -1);
@@ -398,9 +396,10 @@ lift_up:
             sector[sn].lotag ^= 1;
             goto lift_down;
         }
-        setanimation(sn, &sector[sn].floorz, sector[a].floorz, sector[sn].extra);
+        daz = sector[a].floorz;
+        setanimation(sn, &sector[sn].floorz, daz, sector[sn].extra);
         spritesound(SOUND_LIFT_START, ii);
-        break;
+        return;
     case 18:
 elevator_down:
         a = nextsectorneighborz(sn, sector[sn].floorz, 1, 1);
@@ -410,8 +409,8 @@ elevator_down:
         }
         daz = sector[a].floorz;
         setanimation(sn, &sector[sn].floorz, daz, 256);
-        j = sector[sn].ceilingz - sector[sn].floorz;
         p = sector[sn].extra;
+        j = sector[sn].ceilingz - sector[sn].floorz;
         setanimation(sn, &sector[sn].ceilingz, daz + j, p);
         spritesound(SOUND_LIFT_START, ii);
         break;
@@ -468,7 +467,8 @@ elevator_up:
         setanimation(sn, &sector[sn].ceilingz, daz, sector[sn].extra);
         spritesound(6, ii);
         break;
-    case 21:
+    case 21: {
+        long speed;
         a = getanimationgoal(&sector[sn].floorz);
         if (a >= 0) {
             if (animategoal[sn] == sector[sn].ceilingz)
@@ -482,10 +482,12 @@ elevator_up:
             else
                 daz = sector[sn].ceilingz;
             sector[sn].lotag ^= 0x8000;
-            if (setanimation(sn, &sector[sn].floorz, daz, sector[sn].extra) >= 0)
+            speed = sector[sn].extra;
+            if (setanimation(sn, &sector[sn].floorz, daz, speed) >= 0)
                 spritesound(6, ii);
         }
         break;
+    }
     case 22:
         middle = (sector[sn].ceilingz + sector[sn].floorz) >> 1;
         a = getanimationgoal(&sector[sn].ceilingz);
@@ -553,57 +555,59 @@ elevator_up:
             i = nextspritestat[i];
         }
         break;
-    case 25:
-        j = headspritestat[STAT_EFFECTOR];
-        while (j >= 0) {
-            if (sprite[j].lotag == 15 && sprite[j].sectnum == sn) {
+    case 25: {
+        short second;
+        daz = headspritestat[STAT_EFFECTOR];
+        while (daz >= 0) {
+            if (sprite[daz].lotag == 15 && sprite[daz].sectnum == sn) {
                 spritesound(6, ii);
                 break;
             }
-            j = nextspritestat[j];
+            daz = nextspritestat[daz];
         }
-        i = headspritestat[STAT_EFFECTOR];
-        while (i >= 0) {
-            if (sprite[i].hitag == sprite[j].hitag) {
-                if (sprite[i].lotag == 18)
-                    hittype[i][0] ^= 1;
-                if (sprite[i].lotag == 15) {
-                    sector[sprite[i].sectnum].lotag ^= 0x8000;
-                    sprite[i].ang += 1024;
-                    if (sector[sprite[i].sectnum].lotag & 0x8000)
-                        hittype[i][4] = 1;
+        second = headspritestat[STAT_EFFECTOR];
+        while (second >= 0) {
+            if (sprite[second].hitag == sprite[daz].hitag) {
+                if (sprite[second].lotag == 18)
+                    hittype[second][0] ^= 1;
+                if (sprite[second].lotag == 15) {
+                    sector[sprite[second].sectnum].lotag ^= 0x8000;
+                    sprite[second].ang += 1024;
+                    if (sector[sprite[second].sectnum].lotag & 0x8000)
+                        hittype[second][4] = 1;
                     else
-                        hittype[i][4] = 2;
+                        hittype[second][4] = 2;
                 }
             }
-            i = nextspritestat[i];
+            second = nextspritestat[second];
         }
         break;
+    }
     case 27:
-        j = headspritestat[STAT_EFFECTOR];
-        while (j >= 0) {
-            if ((sprite[j].lotag & 255) == 20 && sprite[j].sectnum == sn) {
-                sector[sprite[j].sectnum].lotag ^= 0x8000;
-                hittype[j][0] = (sector[sprite[j].sectnum].lotag & 0x8000) ? 1 : 2;
+        daz = headspritestat[STAT_EFFECTOR];
+        while (daz >= 0) {
+            if ((sprite[daz].lotag & 255) == 20 && sprite[daz].sectnum == sn) {
+                sector[sprite[daz].sectnum].lotag ^= 0x8000;
+                hittype[daz][0] = (sector[sprite[daz].sectnum].lotag & 0x8000) ? 1 : 2;
                 spritesound(6, ii);
                 break;
             }
-            j = nextspritestat[j];
+            daz = nextspritestat[daz];
         }
         break;
     case 28:
-        j = headspritesect[sn];
-        while (j >= 0) {
-            if (sprite[j].statnum == STAT_EFFECTOR && (sprite[j].lotag & 32767) == 21)
+        daz = headspritesect[sn];
+        while (daz >= 0) {
+            if (sprite[daz].statnum == STAT_EFFECTOR && (sprite[daz].lotag & 32767) == 21)
                 break;
-            j = nextspritesect[j];
+            daz = nextspritesect[daz];
         }
-        daz = sprite[j].hitag;
-        j = headspritestat[STAT_EFFECTOR];
-        while (j >= 0) {
-            if ((sprite[j].lotag & 32767) == 21 && hittype[j][0] == 0 && sprite[j].hitag == daz)
-                hittype[j][0] = 1;
-            j = nextspritestat[j];
+        j = sprite[daz].hitag;
+        daz = headspritestat[STAT_EFFECTOR];
+        while (daz >= 0) {
+            if ((sprite[daz].lotag & 32767) == 21 && hittype[daz][0] == 0 && sprite[daz].hitag == j)
+                hittype[daz][0] = 1;
+            daz = nextspritestat[daz];
         }
         break;
     }
@@ -710,14 +714,16 @@ void cheatkeys(short snum)
     if (ud.gamepaused)
         return;
     if ((syncbits[snum] & SB_ESCAPE) && !(ps[snum].gm & MODE_DEMO) && ps[snum].newowner == -1) {
+        struct player_struct *player;
         unsigned char escape_flags;
 
         keystatus[1] = 0;
         /* COMPILER_STEERED: read gm before changing current_menu. */
-        escape_flags = ps[snum].gm;
+        player = &ps[snum];
+        escape_flags = player->gm;
         current_menu = 0;
-        ps[snum].gm = escape_flags | MODE_MENU;
-        if (ps[snum].dimensionmode == 2) {
+        player->gm = escape_flags | MODE_MENU;
+        if (player->dimensionmode == 2) {
             ps[snum].dimensionmode = 3;
             if (snum == screenpeek)
                 setgamemode();
@@ -796,33 +802,36 @@ void cheatkeys(short snum)
             ps[snum].weapon_pos = 129;
     }
     if (!ud.debug) {
-        unsigned char scuba_flags;
+        long steroid_mode, shield_mode, scuba_mode;
         if (syncbits[snum] & SB_STEROIDS) {
-            unsigned char gm = ps[snum].gm;
+            steroid_mode = ps[snum].gm;
             current_menu = 20;
-            ps[snum].gm = gm | MODE_MENU;
+            ps[snum].gm = steroid_mode | MODE_MENU;
         }
         if (syncbits[snum] & SB_SHIELD) {
-            unsigned char gm = ps[snum].gm;
+            shield_mode = ps[snum].gm;
             current_menu = 50;
-            ps[snum].gm = gm | MODE_MENU;
+            ps[snum].gm = shield_mode | MODE_MENU;
         }
         if (syncbits[snum] & SB_SCUBA) {
-            scuba_flags = ps[snum].gm;
+            scuba_mode = ps[snum].gm;
             current_menu = 10;
-            ps[snum].gm = scuba_flags | MODE_MENU;
+            ps[snum].gm = scuba_mode | MODE_MENU;
         }
     } else if (syncbits[snum] & SB_DEBUG_DOORS) {
         FTA(11);
-        for (i = 0; i < numsectors; i++) {
-            switch ((short)(sector[i].lotag & 0xfff)) {
-            case 15: case 16: case 17: case 18: case 19:
-            case 20: case 21: case 22: case 23:
-            case 25: case 26: case 27: case 28: case 29:
-                if (sector[i].lotag & 0xbfff)
-                    sector[i].lotag &= ~0x4000;
-                operatesectors(i, ps[snum].i);
-                break;
+        {
+            short sect;
+            for (sect = 0; sect < numsectors; sect++) {
+                switch ((short)(sector[sect].lotag & 0xfff)) {
+                case 15: case 16: case 17: case 18: case 19:
+                case 20: case 21: case 22: case 23:
+                case 25: case 26: case 27: case 28: case 29:
+                    if (sector[sect].lotag & 0xbfff)
+                        sector[sect].lotag &= ~0x4000;
+                    operatesectors(sect, ps[snum].i);
+                    break;
+                }
             }
         }
         operateforcefields(-1);
@@ -1064,11 +1073,14 @@ char checkhitceiling(short sn)
 /* Sector specials and the use key for player snum. */
 void checksectors(short snum)
 {
-    long i = -1;
-    short w;
-    short target;
+    short target, under_tag;
+    long i;
+    short source, w, current_sector;
 
-    switch (sector[ps[snum].cursectnum].lotag) {
+    i = -1;
+
+    under_tag = sector[ps[snum].cursectnum].lotag;
+    switch (under_tag) {
     case 32767:
         sector[ps[snum].cursectnum].lotag = 0;
         FTA(9);
@@ -1090,16 +1102,16 @@ void checksectors(short snum)
     ps[snum].toggle_key_flag = 1;
     neartag(ps[snum].posx, ps[snum].posy, ps[snum].posz + 5120, ps[snum].cursectnum, ps[snum].ang,
         &neartagsector, &neartagwall, &neartagsprite, &neartaghitdist, 1024);
-    w = neartagwall;
-    if (wall[w].picnum == 180 || ps[snum].newowner >= 0) {
+    if (wall[neartagwall].picnum == 180 || ps[snum].newowner >= 0) {
         if (syncbits[snum] & SB_ESCAPE)
             i = -1;
         else {
             i = headspritestat[STAT_ACTOR];
             while (i >= 0) {
-                if (sprite[i].picnum == 265 && sprite[i].yvel == 0) {
-                    sprite[i].yvel = 1;
-                    ps[snum].newowner = i;
+                short camera = i;
+                if (sprite[camera].picnum == 265 && sprite[camera].yvel == 0) {
+                    sprite[camera].yvel = 1;
+                    ps[snum].newowner = camera;
                     return;
                 }
                 i = nextspritestat[i];
@@ -1125,24 +1137,20 @@ void checksectors(short snum)
     case 9:
     case 15: case 16: case 17: case 18: case 19: case 20: case 21: case 22: case 23:
     case 25: case 26: case 27: case 29: {
-        short sector_number = neartagsector;
-        short owner = ps[snum].i;
-        operatesectors(sector_number, owner);
+        target = neartagsector;
+        w = ps[snum].i;
+        operatesectors(target, w);
         return;
     }
     }
+    under_tag = sector[ps[snum].cursectnum].lotag & 32767;
+    if ((unsigned short)under_tag < 15 || ((unsigned short)under_tag > 19 && ((unsigned short)under_tag < 26 || (unsigned short)under_tag > 28)))
+        goto wall_switch;
     {
-        short under_tag = sector[ps[snum].cursectnum].lotag;
-
-        under_tag &= 32767;
-        if ((unsigned short)under_tag < 15 || ((unsigned short)under_tag > 19 && ((unsigned short)under_tag < 26 || (unsigned short)under_tag > 28)))
-            goto wall_switch;
-        {
-            short current_sector = ps[snum].cursectnum;
-            short owner = ps[snum].i;
-            operatesectors(current_sector, owner);
-            return;
-        }
+        current_sector = ps[snum].cursectnum;
+        source = ps[snum].i;
+        operatesectors(current_sector, source);
+        return;
     }
 wall_switch:
     target = neartagwall;

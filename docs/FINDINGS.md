@@ -1842,4 +1842,17 @@ Each entry names the command or artefact that supports it.
   qualified (the known reads before stack initialisation) - unchanged from the audit. Not integrated: movestandables
   151/155 five bytes long, displayweapon 84/101 sixteen bytes short, a steered PLAYER branch with all six tracer
   output addresses. moveexplosions stays 166/167, 74 B.
+- RESULT (hy-secpre second pass, 6 h 35 min; build/workers/hy-secpre/{REPORT,LEDGER}.md): SECTOR callers recovered
+  with checkhitswitch still STRICT: both lift arms of operatesectors assign the destination floor to `daz` and
+  return, so Watcom emits their common success path ONCE (the duplicated path was why operateactivators was 96
+  bytes long); the sliding-door loop reuses `daz` as its index. operateactivators 132 -> 156/171 (4,992 B, 5,096
+  before), cheatkeys 260 -> 266/290, checksectors 326 -> 343/387; all 30 blocks lost at the checkhitswitch
+  integration are back and the three callers are above their state before it. operatesectors 383 -> 380/447 and
+  72 bytes longer in its standalone copy (cost accepted for +47 blocks net and the right shared-path structure).
+  Behaviour re-checked on the new build with the audit harness: operateactivators 861/861, cheatkeys 506/506,
+  checksectors 776/776, operatesectors 776/776 runs equal. SECTOR 14/18 STRICT unchanged. Not integrated:
+  GAMEDEF (both dispatch offsets, continuation assignments and all 58 parser table entries reproduced; parse 140 B
+  from +0x1f8, execute 3 bytes long) and PREMAP (all five standalone stack slots of spawn and three of five inline
+  slots; the two remaining inline words exchange ESP+4 and ESP+16) - diagnostics without block gains at exact
+  extents.
 
