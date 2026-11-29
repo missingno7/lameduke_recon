@@ -1873,4 +1873,13 @@ Each entry names the command or artefact that supports it.
   the functions edited overnight: processinput 10,572 equal, checksectors 10,572 equal, moveactors 10,572 equal,
   cheatkeys 10,621 equal, operatesectors 848 equal; 0 different, 0 incomplete. The ACTORS and SECTOR integrations
   of 0a610ce / 34fdd5f hold on all real states, and the reverted processinput agrees on the crane recordings again.
+- audit-open2 (gpt-6.1-sol, 15 min; docs/BEHAVIOUR_OPEN.md; tree efd1b95): the two undecided functions are closed -
+  all 824 original blocks classified, 0 open. checksectors: EQUIVALENT-TESTED (16,064 runs, 15,856 equal, 208
+  budget-limited lift cycles, 0 different; 258 blocks executed equal, 70 static with paired successors, 61 without
+  a feasible path). processinput: NOT equivalent in one documented respect - after a pistol ray that hits nothing,
+  `sprite[EGS(...)].yvel = hitwall` stores an unwritten stack word: the original reads its hitwall at entry-ESP-72
+  (128 in the reproducer), ours at ESP-128 (0). Everything else agrees: 16,253 runs, 16,155 equal, 69 incomplete,
+  29 different (all 29 in the conditional ray-output test); all 10,572 captured entries equal incl. the crane
+  recordings; 331 blocks executed equal, 65 static, 39 without a feasible path. Same class as the laser-sight
+  difference: it needs the original's frame layout in processinput, i.e. the byte match.
 
