@@ -1895,4 +1895,16 @@ Each entry names the command or artefact that supports it.
   specified. It would make the 14 functions eligible for STRICT (625 -> 639, +3,084 B); CONST stays MISMATCH.
 - Binding added: __OpenStreams at 2:1c8930 (Watcom CLIB stinit public; 11 agreeing references from six
   byte-matched library members): the library iob _DATA (529 B) verifies. Library identity, no reconstruction credit.
+- multictx (build/workers/multictx/REPORT.md; docs/SECTOR_COPY_CONSTRAINTS.md): all five oracle copies of
+  operatesectors aligned by their relocated 21-entry switch tables (15 active case regions each; 130 case-bounded
+  copy-to-copy comparisons) and their facts intersected. RESULT: inlined copies DO carry information the
+  standalone copy lacks - e.g. the fifth inline copy of shoot in processinput separates two helper spellings whose
+  standalone output is identically STRICT; in SECTOR the closing-Y ordinate spill (activator copy), goal reloads
+  present only in the activator/debug copies, a single store in the near case-21 copy, exact centre and iterator
+  homes, and caller-specific lift-path sharing. Known-answer checks pass (checkhitswitch's inlined copy agrees with
+  its STRICT source; the lift-path fix of 34fdd5f is predicted from the pre-fix source). BUT the extra information
+  is a joint constraint on emitted code, not an inverse to C: it does not determine declaration order or local
+  identity from home/register permutations, and the one new candidate it suggested (centre order) passed 22,041
+  entry replays yet lost blocks and was rejected. 0 new STRICT. Use: a discrete REJECTION test for proposed
+  repairs (a fix must hold in every copy), not a generator.
 
