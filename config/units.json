@@ -87,10 +87,10 @@
      "status": "STRICT"
     },
     "scansector": {
-     "status": "NEAR_MATCH"
+     "status": "STRICT"
     },
     "wallfront": {
-     "status": "NEAR_MATCH"
+     "status": "STRICT"
     },
     "spritewallfront": {
      "status": "STRICT"
@@ -300,7 +300,7 @@
      "status": "STRICT"
     },
     "raytrace": {
-     "status": "NEAR_MATCH"
+     "status": "STRICT"
     },
     "updatesector": {
      "status": "STRICT"
@@ -2072,10 +2072,10 @@
      "status": "STRICT"
     },
     "sendpacket": {
-     "status": "NEAR_MATCH"
+     "status": "STRICT"
     },
     "getpacket": {
-     "status": "NEAR_MATCH"
+     "status": "STRICT"
     },
     "initcrc": {
      "status": "STRICT"

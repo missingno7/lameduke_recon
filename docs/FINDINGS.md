@@ -1771,4 +1771,26 @@ Each entry names the command or artefact that supports it.
   GAME units changes main but not moveeffectors. Environment variables read by the compiler: FORCE, INC386,
   INCLUDE, WCC386, WCGMEMORY, WCGBLIPON - none matters. Open (bounded follow-up running): the fallback is a
   threshold mechanism and only thresholds 512 and 1,024 were tried.
+- RESULT (hy-enginemulti, overnight hybrid pass, second run 2 h 22 min; build/workers/hy-enginemulti/{REPORT,LEDGER}.md):
+  five functions STRICT, +4,401 bytes, all 122 protected functions kept. ENGINE 102/103 (78,826 B): scansector,
+  raytrace, wallfront. MULTI 25/25 (8,619 B): sendpacket, getpacket. Total 625/666.
+  SOURCE QUALITY: these matches are COMPILER_STEERED to SYNTHETIC, not natural 1994 C - e.g. scansector reads
+  point2 through `*(short *)((char *)&wall[0].point2 + walloff)`, raytrace's loop test is `(short)(z < clipnum)`
+  and products are staged in dx/dy/product, wallfront embeds assignments in its determinant and needs a specific
+  order of four equal-credit coordinate declarators, the packet functions stage payload stores through
+  volatile-pointer sums. They are verified witnesses of the compiler's inputs (which value owns which register,
+  which temporary exists), found by trace-directed hypothesis spaces; the natural spellings behind them are not
+  known. Mechanisms recorded per function in the worker's DECISIONS.md (equal-credit ties, creation order of
+  products, a late scratch rotation).
+- grouvline: 448 -> 313 differing bytes at exact extent, 85/89 blocks (not integrated yet). Its two ksgn sites need a
+  fixed instruction sequence that November-1994 Blood binaries share over 59 bytes; all 50 EAX-returning SBB/ADC
+  definitions in the held sources (7,506 texts) have a different body, so under the pragma rule an authenticated
+  Ken definition of that helper is required - open historical lead.
+- TOOL GAPS logged by the worker, each with an implementation under build/workers/hy-enginemulti/tools_proposed/:
+  one C value bound across distinct live ranges (role_bindings), coupled product/operand ownership
+  (bind_expression), tied scalar declarators across declaration lists (order_slots, order_typed_declarators),
+  reuse of a local after its last use (recycle_temporaries), a narrow value held during a disjoint interval of a
+  wide local (narrow_lifetime), combining measured witnesses of separate experiments (join_witnesses), scalar
+  transfer through a record's first member, routing a terminal block, guard/continue forms. To be packaged into
+  tools/msearch and measured (user instruction: improve the permuter when a wrong search space is found).
 

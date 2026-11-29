@@ -417,6 +417,7 @@ scansector (short sectnum)
 	long xs, ys, xp, yp;
 	long screenright;
 	short point2;
+	long walloff, linkoff, next;
 
 	if (sectnum == -1) return;
 
@@ -430,7 +431,7 @@ scansector (short sectnum)
 		{
 			xs = sprite[z].x-globalposx;
 			ys = sprite[z].y-globalposy;
-			yp = ((xs*cosglobalang+ys*singlobalang)>>6);
+			yp = ((ys*singlobalang + xs*cosglobalang) >> 6);
 			if ((yp > (4<<8)) || ((sprite[z].cstat&48) > 0))
 			{
 				xp = ((ys*cosglobalang-xs*singlobalang)>>6);
@@ -466,8 +467,14 @@ scansector (short sectnum)
 		bunchfrst = numbunches;
 		for(z=numscansbefore;z<numscans;z++)
 		{
-			point2 = wall[thewall[z]].point2;
-			if ((point2 != thewall[p2[z]]) || (screenright = xb2[z], screenright >= xb1[p2[z]]))
+			walloff = thewall[z];
+			walloff *= sizeof(struct walltype);
+			next = p2[z];
+			linkoff = next * (long)sizeof(short);
+			point2 = *(short *)((char *)&wall[0].point2 + walloff);
+			if ((point2 != *(short *)((char *)thewall + linkoff)) ||
+			    (xs = next, screenright = xb2[z],
+			     screenright >= xb1[xs]))
 				bunchfirst[numbunches++] = p2[z], p2[z] = -1;
 		}
 
@@ -482,8 +489,8 @@ scansector (short sectnum)
 wallfront (short l1, short l2)
 {
 	long i;
-	long x1l1, y1l1, x2l1, y2l1, x1l2, y1l2, x2l2, y2l2;
-	long templong0, templong1, templong2;
+	long x1l1, y1l1, x2l1, x2l2, x1l2, y2l1, y1l2, y2l2;
+	long templong0, templong1, templong2, templong3, templong4;
 
 	/* COMPILER_STEERED. Give point2 a separate temporary while loading the first endpoint. */
 	i = thewall[l1];
@@ -500,8 +507,9 @@ wallfront (short l1, short l2)
 	y2l2 = wall[templong0].y;
 
 	/* COMPILER_STEERED. Keep the operand order in the wall side tests. */
-	templong1 = (x1l2-x1l1)*(y2l1-y1l1) - (y1l2-y1l1)*(x2l1-x1l1); //p1(l2) vs. l1
-	templong2 = (x2l2-x1l1)*(y2l1-y1l1) - (y2l2-y1l1)*(x2l1-x1l1); //p2(l2) vs. l1
+	templong1 = (x1l2-x1l1)*(templong3 = y2l1-y1l1) - (y1l2-y1l1)*(templong4 = x2l1-x1l1); //p1(l2) vs. l1
+	i = (x2l2-x1l1)*templong3;
+	templong2 = i - templong4*(y2l2-y1l1); //p2(l2) vs. l1
 	if ((templong1|templong2) == 0) return(-1);
 	if (templong1 == 0) templong1 = templong2;
 	if (templong2 == 0) templong2 = templong1;
@@ -515,13 +523,13 @@ wallfront (short l1, short l2)
 	}
 
 	templong1 = (x1l1-x1l2)*(y2l2-y1l2) - (x2l2-x1l2)*(y1l1-y1l2); //p1(l1) vs. l2
-	templong2 = (x2l1-x1l2)*(y2l2-y1l2) - (x2l2-x1l2)*(y2l1-y1l2); //p2(l1) vs. l2
+	templong2 = (y2l2-y1l2)*(x2l1-x1l2) - (x2l2-x1l2)*(y2l1-y1l2); //p2(l1) vs. l2
 	if ((templong1|templong2) == 0) return(-1);
 	if (templong1 == 0) templong1 = templong2;
 	if (templong2 == 0) templong2 = templong1;
 	if ((templong1 < 0) == (templong2 < 0))
 	{
-		templong0 = (globalposx-x1l2)*(y2l2-y1l2) - (globalposy-y1l2)*(x2l2-x1l2);  //pos vs. l2
+		templong0 = (globalposx-x1l2)*(y2l2-y1l2) - (x2l2-x1l2)*(globalposy-y1l2);  //pos vs. l2
 		if ((templong1<0) == (templong0<0))
 			return(l1);
 		else
@@ -4696,10 +4704,12 @@ grouvline (long xscr, long d1, long d2, short sectnum)
 {
 	char *ptr;
 	signed char shade;
-	short dir[2], index;
-	/* COMPILER_STEERED. This declaration order puts dist, dinc, incr and grid
-	   at ESP+08h, +10h, +18h and +20h in the traversal loops. */
-	long pinc, dist[2], dinc[2], grid[2], p, lastdist;
+	/* COMPILER_STEERED. Preserve the indexed array homes in both traversals. */
+	long dist[2];
+	short index;
+	long pinc;
+	short dir[2];
+	long dinc[2], grid[2], p, lastdist;
 	long gx, gy, incr[2], tempx, tempy, x1, y1, y2, x2, sty, stx, cnt, dend;
 	long zoffs, heibufoffs, tilebufoffs, they, um, dm, zx, dat, col;
 
@@ -4739,8 +4749,8 @@ grouvline (long xscr, long d1, long d2, short sectnum)
 
 	zx = xscr-(xdimen>>1);
 	tempy = (d1*zx)/(xdimen<<1); tempx = (d1>>2);
-	x1 = (cosglobalang*tempx-singlobalang*tempy)>>12;
-	x1 += (globalposx<<6);
+	sty = (cosglobalang*tempx-singlobalang*tempy)>>12;
+	x1 = (globalposx<<6) + sty;
 	y1 = (cosglobalang*tempy+singlobalang*tempx)>>12;
 	y1 += (globalposy<<6);
 	tempy = (d2*zx)/(xdimen<<1); tempx = (d2>>2);
@@ -4811,9 +4821,12 @@ grouvline (long xscr, long d1, long d2, short sectnum)
 			p = drawslab(p,dm-tempy+1,col,pinc);
 			dm = tempy-1;
 		}
-		grid[index] = ((grid[index]+dir[index])&63);
+		gx = grid[index];
+		gx += dir[index];
+		grid[index] = gx & 63;
 		lastdist = dist[index];
-		dist[index] += dinc[index];
+		gy = dinc[index];
+		dist[index] = lastdist + gy;
 		cnt += incr[index];
 		index = (cnt >= 0);
 	}
@@ -5949,9 +5962,10 @@ void keepaway(long *x, long *y, short clipwall)
 
 raytrace (long x, long y, long xvect, long yvect, long *intx, long *inty)
 {
-	short z, hitwall;
+	short z, hitwall, nearer;
 	/* COMPILER_STEERED. Keep the endpoint stack homes and stage the side products. */
-	long side, x2, x1, x3, x4, y1, y2, y3, y4, bot, topu, nintx, ninty;
+	long side, x2, y1, x3, x4, x1, y2, y3, y4, bot, topu, nintx, ninty;
+	long dx, dy, product;
 	long templong2, templong1, templong3, templong4, cnt;
 
 	x3 = x; y3 = y;
@@ -5959,17 +5973,20 @@ raytrace (long x, long y, long xvect, long yvect, long *intx, long *inty)
 	*intx = x4; *inty = y4;
 	z = 0; hitwall = -1;
 
-	for (z=0;z<clipnum;z++)
+	for (z=0; (short)(z < clipnum); z++)
 	{
 		x1 = clipx1[z]; y1 = clipy1[z];
 		x2 = clipx2[z]; y2 = clipy2[z];
 
-		templong1 = (x2-x1)*(y3-y1) - (x3-x1)*(y2-y1);
+		templong1 = (x2-x1)*(y3-y1);
+		dx = x3-x1; dy = y2-y1;
+		templong1 -= dx*dy;
 		templong2 = (x2-x1)*(y4-y1);
 		templong2 -= (x4-x1)*(y2-y1);
 		if ((templong1 >= 0) && (templong2 < 0))
 		{
-			templong3 = (x4-x3)*(y1-y3) - (x1-x3)*(y4-y3);
+			product = (x4-x3)*(y1-y3);
+			templong3 = product - (x1-x3)*(y4-y3);
 			templong4 = (x4-x3)*(y2-y3) - (x2-x3)*(y4-y3);
 			if ((templong3 <= 0) && (templong4 > 0))
 			{
@@ -5982,7 +5999,10 @@ raytrace (long x, long y, long xvect, long yvect, long *intx, long *inty)
 					{
 						nintx = x3 + scale(x4-x3,topu,bot);
 						ninty = y3 + scale(y4-y3,topu,bot);
-						side = (x2-x1)*(ninty-y1) - (nintx-x1)*(y2-y1);
+						dx = x2-x1; dy = ninty-y1;
+						product = dx*dy;
+						dx = nintx-x1; dy = y2-y1;
+						side = product - dx*dy;
 						cnt--;
 						topu--;
 						if (cnt < 0)
@@ -5991,7 +6011,9 @@ raytrace (long x, long y, long xvect, long yvect, long *intx, long *inty)
 							return(z);
 						}
 					} while (side <= 0);
-					if (klabs(x3-nintx)+klabs(y3-ninty) < klabs(x3 - *intx)+klabs(y3 - *inty))
+					nearer = (klabs(x3-nintx)+klabs(y3-ninty) <
+					          klabs(x3 - *intx)+klabs(y3 - *inty));
+					if (nearer)
 					{
 						*intx = nintx;
 						*inty = ninty;

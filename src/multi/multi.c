@@ -602,7 +602,10 @@ void sendpacket(short otherconnectindex, unsigned char *buffer, short length)
     if (multioption < 5)
     {
         if (buffer[0] == 253 || buffer[0] == 254)
-            outcnt = 0;
+        {
+            i = 0;
+            outcnt = (unsigned char)i;
+        }
         outbufindex[outcnt] = *outbufend;
         /* COMPILER_STEERED. Stage the two serial header fields as bytes. */
         lengthbits = length & 3;
@@ -610,26 +613,30 @@ void sendpacket(short otherconnectindex, unsigned char *buffer, short length)
         comsend(lengthbits + (packetbyte << 2));
         for (i = 0; i < length; i++)
             comsend(buffer[i]);
-        if (comrateoption > 0)
         {
-            i = getcrc(buffer, length);
-            comsend(i & 255);
-            comsend(i >> 8);
-        }
-        outbuf[*outbufend] = ESC2;
-        *outbufend = (*outbufend + 1) & (COMBUFSIZ - 1);
+            volatile short *readcursor;
 
-        _disable();
-        if ((kinp(*comport + 5) & 0x40) > 0 && *outbufplc != *outbufend)
-        {
-            position = *outbufplc;
-            packetbyte = outbuf[position];
-            plc = comport;
-            koutp(*plc, packetbyte);
-            plc = outbufplc;
-            *plc = (*plc + 1) & (COMBUFSIZ - 1);
+            if (comrateoption > 0)
+            {
+                i = getcrc(buffer, length);
+                comsend(i & 255);
+                comsend(i >> 8);
+            }
+            outbuf[*outbufend] = ESC2;
+            *outbufend = (*outbufend + 1) & (COMBUFSIZ - 1);
+
+            _disable();
+            if ((kinp(*comport + 5) & 0x40) > 0 && *(readcursor = outbufplc) != *outbufend)
+            {
+                position = *readcursor;
+                packetbyte = outbuf[position];
+                plc = comport;
+                koutp(*plc, packetbyte);
+                plc = outbufplc;
+                *plc = (*plc + 1) & (COMBUFSIZ - 1);
+            }
+            _enable();
         }
-        _enable();
         outcnt = (outcnt + 1) & 63;
     }
     else if (multioption >= 5)
@@ -649,7 +656,14 @@ void sendpacket(short otherconnectindex, unsigned char *buffer, short length)
             messout[j++] = 254;
             messout[j++] = length & 255;
             messout[j++] = (length >> 8) & 255;
-            for (i = 0; i < length; i++) messout[j++] = buffer[i];
+            /* COMPILER_STEERED. Stage the payload address and the flat IPX destination. */
+            for (i = 0; i < length; i++)
+            {
+                unsigned char *src = buffer + i;
+                long pos = j++;
+                unsigned long base = (unsigned long)messout;
+                *(volatile unsigned char *)(pos + base) = *src;
+            }
         }
         else
         {
@@ -671,11 +685,21 @@ void sendpacket(short otherconnectindex, unsigned char *buffer, short length)
             }
             messout[j++] = length & 255;
             messout[j++] = (length >> 8) & 255;
-            for (i = 0; i < length; i++) messout[j++] = buffer[i];
+            for (i = 0; i < length; i++)
+            {
+                unsigned char *src = buffer + i;
+                long pos = j++;
+                unsigned long base = (unsigned long)messout;
+                *(volatile unsigned char *)(pos + base) = *src;
+            }
 
             if (prevpacketindex == -1)
             {
-                messout[j++] = 255;
+                {
+                    long pos = j++;
+                    unsigned long base = (unsigned long)messout;
+                    *(volatile unsigned char *)(pos + base) = 255;
+                }
                 for (i = connecthead; i >= 0; i = connectpoint2[i])
                     /* COMPILER_STEERED. Step back two in the byte sequence. */
                     if (i != myconnectindex)
@@ -689,7 +713,12 @@ void sendpacket(short otherconnectindex, unsigned char *buffer, short length)
             }
             messout[j++] = prevpacketlength & 255;
             messout[j++] = (prevpacketlength >> 8) & 255;
-            for (i = 0; i < prevpacketlength; i++) messout[j++] = prevpacket[i];
+            for (i = 0; i < prevpacketlength; i++)
+            {
+                long pos = j++;
+                unsigned long base = (unsigned long)messout;
+                *(volatile unsigned char *)(pos + base) = prevpacket[i];
+            }
             prevpacketlength = length;
             prevpacketindex = otherconnectindex;
             for (i = 0; i < length; i++) prevpacket[i] = buffer[i];
@@ -759,13 +788,21 @@ short getpacket(short *otherconnectindex, unsigned char *buffer)
 
             bad = 0;
             length = syncbufleng - 3 + ((comrateoption == 0) << 1);
-            if (*incnt != (syncbuf[0] >> 2))
+            if ((syncbuf[0] >> 2) != *incnt)
             {
                 if (*incnt == 1 && syncbuf[1] == 254)
                     myconnectindex = myconnectnum < otherconnectnum;
                 bad = 1;
             }
-            if ((syncbuf[0] & 3) != (length & 3)) bad = 1;
+            {
+                short bits;
+                long wirebits;
+
+                bits = syncbuf[0] & 3;
+                wirebits = (unsigned char)bits;
+                bits = length & 3;
+                if (wirebits != bits) bad = 1;
+            }
             for (i = 0; i < length; i++) buffer[i] = syncbuf[i + 1];
             if (comrateoption > 0)
             {

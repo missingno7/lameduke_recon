@@ -6,7 +6,7 @@ Run `python tools/gate.py` then `python tools/status.py` for live numbers.
 | Unit | Functions | STRICT | STRICT bytes |
 |---|---:|---:|---:|
 | a_asm | 20 | 20 | 3,520 |
-| engine | 103 | 99 | 76,903 |
+| engine | 103 | 102 | 78,826 |
 | ass_adlibfx | 13 | 12 | 1,473 |
 | ass_al_midi | 26 | 25 | 3,954 |
 | ass_awe32 | 13 | 13 | 2,263 |
@@ -31,7 +31,7 @@ Run `python tools/gate.py` then `python tools/status.py` for live numbers.
 | ass_user | 2 | 2 | 188 |
 | game_sounds | 13 | 13 | 1,931 |
 | game_gamedef | 14 | 12 | 8,360 |
-| multi | 25 | 23 | 6,141 |
+| multi | 25 | 25 | 8,619 |
 | game_menues | 11 | 11 | 9,530 |
 | game_sector | 18 | 14 | 7,342 |
 | game_player | 8 | 5 | 3,724 |
@@ -39,7 +39,7 @@ Run `python tools/gate.py` then `python tools/status.py` for live numbers.
 | game_premap | 12 | 10 | 5,413 |
 | game_actors | 18 | 15 | 6,712 |
 
-Totals: 620 STRICT / 666 functions, 203,810 bytes; LameDuke 260 STRICT (154,612 bytes); Apogee Sound System 360 (49,198 bytes); CODE_BYTES_MATCH 14; verified data 10,630 bytes, verified _BSS layout 1,812,142 bytes.
+Totals: 625 STRICT / 666 functions, 208,211 bytes; LameDuke 265 STRICT (159,013 bytes); Apogee Sound System 360 (49,198 bytes); CODE_BYTES_MATCH 14; verified data 10,630 bytes, verified _BSS layout 1,812,142 bytes.
 
 Identified, not reconstructed: Watcom 9.5 runtime (docs/RUNTIME_CENSUS.md), Creative AWE32 and Gravis GF1 vendor objects (docs/AUDIOLIB.md).
 
