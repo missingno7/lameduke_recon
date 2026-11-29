@@ -1,0 +1,30 @@
+{
+  "unit": "engine",
+  "targets": [
+    "scansector"
+  ],
+  "sites": [
+    {
+      "id": "previous NT/DOS witness in scansector",
+      "function": "scansector",
+      "choices": [
+        {
+          "label": "archived pre-solve input",
+          "edits": [
+            {
+              "old": "\tshort point2;\n",
+              "new": "\tshort point2; long walloff; long linkoff; long next; \n",
+              "occurrence": 0
+            },
+            {
+              "old": "\t\t\tpoint2 = wall[thewall[z]].point2;\n\t\t\tif ((point2 != thewall[p2[z]]) || (screenright = xb2[z], screenright >= xb1[p2[z]]))\n\t\t\t\tbunchfirst[numbunches++] = p2[z], p2[z] = -1;\n",
+              "new": "\t\t\t{ walloff = thewall[z]; walloff *= sizeof(struct walltype); next = p2[z]; linkoff = next * (long)sizeof(short); point2 = *(short *)((char *)&wall[0].point2 + walloff); if ((point2 != *(short *)((char *)thewall + linkoff)) || ((xs = next), (screenright = xb2[z]), screenright >= *(long *)((char *)xb1 + (xs * 4)))) bunchfirst[numbunches++] = p2[z], p2[z] = -1; }\n",
+              "occurrence": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assumptions": "Independent intermediate source before scan-cos-sin-credits"
+}

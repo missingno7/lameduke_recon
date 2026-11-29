@@ -1,0 +1,11 @@
+{
+  "stage": "scan-cos-sin-credits",
+  "original": "build\\workers\\hy-enginemulti\\continuation\\runs\\scan-cos-sin-credits\\input\\ENGINE.C",
+  "source_sha256": "203e5dade1be45259c4ebb5a71cb022886e090203ea4e4c3cebeda6e7a7bf7ed",
+  "projected_bodies": [
+    "scansector"
+  ],
+  "receipt": "build\\workers\\hy-enginemulti\\continuation\\runs\\scan-cos-sin-credits\\result.json",
+  "start_sha256": "9859384637bb3fea19aa997b14df6bfa37cb1ae9dbfe40e94c6248490b8877cc",
+  "witness_sha256": "203e5dade1be45259c4ebb5a71cb022886e090203ea4e4c3cebeda6e7a7bf7ed"
+}

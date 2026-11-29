@@ -1,0 +1,55 @@
+{
+  "unit": "engine",
+  "targets": [
+    "raytrace"
+  ],
+  "sites": [
+    {
+      "id": "previous NT/DOS witness in raytrace",
+      "function": "raytrace",
+      "choices": [
+        {
+          "label": "archived pre-solve input",
+          "edits": [
+            {
+              "old": "\tshort z, hitwall;\n",
+              "new": "\tshort z, hitwall; short test, accepted;\n",
+              "occurrence": 0
+            },
+            {
+              "old": "\tlong side, x2, x1, x3, x4, y1, y2, y3, y4, bot, topu, nintx, ninty;\n",
+              "new": "\tlong side, x2, y1, y3, x4, x1, y2, x3, y4, bot, topu, nintx, ninty;\n\tlong dx, dy, product;\n",
+              "occurrence": 0
+            },
+            {
+              "old": "\tfor (z=0;z<clipnum;z++)\n",
+              "new": "\tfor (z=0;(test = (z<clipnum));z++)\n",
+              "occurrence": 0
+            },
+            {
+              "old": "\t\ttemplong1 = (x2-x1)*(y3-y1) - (x3-x1)*(y2-y1);\n",
+              "new": "\t\ttemplong1 = (x2-x1)*(y3-y1);\n\t\tdx = x3-x1; dy = y2-y1;\n\t\ttemplong1 = templong1 - dx*dy;\n",
+              "occurrence": 0
+            },
+            {
+              "old": "\t\t\ttemplong3 = (x4-x3)*(y1-y3) - (x1-x3)*(y4-y3);\n",
+              "new": "\t\t\tproduct = (x4-x3)*(y1-y3);\n\t\t\ttemplong3 = product - (x1-x3)*(y4-y3);\n",
+              "occurrence": 0
+            },
+            {
+              "old": "\t\t\t\t\t\tside = (x2-x1)*(ninty-y1) - (nintx-x1)*(y2-y1);\n",
+              "new": "\t\t\t\t\t\tdx = x2-x1; dy = ninty-y1;\n\t\t\t\t\t\tproduct = dx*dy;\n\t\t\t\t\t\tdx = nintx-x1; dy = y2-y1;\n\t\t\t\t\t\tside = product - dx*dy;\n",
+              "occurrence": 0
+            },
+            {
+              "old": "\t\t\t\t\tif (klabs(x3-nintx)+klabs(y3-ninty) < klabs(x3 - *intx)+klabs(y3 - *inty))\n",
+              "new": "\t\t\t\t\taccepted = (klabs(x3-nintx)+klabs(y3-ninty) < klabs(x3 - *intx)+klabs(y3 - *inty)); if (accepted)\n",
+              "occurrence": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assumptions": "Independent intermediate source before ray-correct-wall-words-and-final-origin-pair"
+}

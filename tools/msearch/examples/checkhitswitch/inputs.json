@@ -1,0 +1,12 @@
+{
+  "stage": "s11-ties",
+  "original": "build\\workers\\hy-secpre\\s11-ties\\input\\sector.c",
+  "source_sha256": "d26363247d4f8735a2811bc6a0c1ddfac6e80e4fa3c0442e6b28e5f02db52494",
+  "projected_bodies": [
+    "operateactivators",
+    "cheatkeys"
+  ],
+  "receipt": "build\\workers\\hy-secpre\\s11-ties\\result.json",
+  "start_sha256": "cf18527cb4918da9feb2ef4b2733456380a42372e758cc6f7b28df9c0758a15a",
+  "witness_sha256": "d26363247d4f8735a2811bc6a0c1ddfac6e80e4fa3c0442e6b28e5f02db52494"
+}

@@ -1,0 +1,2590 @@
+{
+  "source_sha256": "c8137087d858eecca0b6f2af96d6624dcc42929f0e8d67a49e4b73c2d1b83b92",
+  "target": "main",
+  "base_extent": 7472,
+  "target_extent": 7472,
+  "observations": [
+    {
+      "label": "new #1519 literal 199 -> 199U",
+      "function": "displayrooms",
+      "extent": 7504,
+      "blocks": 293,
+      "bytes": 2852,
+      "footprint": [
+        101,
+        115,
+        118,
+        130,
+        131,
+        134,
+        146,
+        240,
+        275,
+        31,
+        35,
+        38,
+        44,
+        52,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            46678,
+            46681
+          ],
+          "old": "199",
+          "new": "199U"
+        }
+      ]
+    },
+    {
+      "label": "new #1823 literal 25 -> 25U",
+      "function": "displaystatus",
+      "extent": 7456,
+      "blocks": 298,
+      "bytes": 1908,
+      "footprint": [
+        101,
+        115,
+        118,
+        130,
+        131,
+        134,
+        146,
+        150,
+        240,
+        256,
+        294,
+        35,
+        38,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            59816,
+            59818
+          ],
+          "old": "25",
+          "new": "25U"
+        }
+      ]
+    },
+    {
+      "label": "new #1991 literal 25 -> 25U",
+      "function": "displaystatus",
+      "extent": 7488,
+      "blocks": 297,
+      "bytes": 2940,
+      "footprint": [
+        115,
+        118,
+        139,
+        142,
+        145,
+        146,
+        150,
+        240,
+        294,
+        35,
+        38,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            60168,
+            60170
+          ],
+          "old": "25",
+          "new": "25U"
+        }
+      ]
+    },
+    {
+      "label": "new #2007 literal 3 -> 3U",
+      "function": "displaystatus",
+      "extent": 7488,
+      "blocks": 297,
+      "bytes": 3151,
+      "footprint": [
+        101,
+        115,
+        118,
+        130,
+        131,
+        134,
+        139,
+        142,
+        145,
+        146,
+        240,
+        260,
+        275,
+        31,
+        35,
+        38,
+        44,
+        52,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            60274,
+            60275
+          ],
+          "old": "3",
+          "new": "3U"
+        }
+      ]
+    },
+    {
+      "label": "new #2335 literal 3 -> 3U",
+      "function": "displaystatus",
+      "extent": 7456,
+      "blocks": 301,
+      "bytes": 2085,
+      "footprint": [
+        115,
+        118,
+        130,
+        131,
+        134,
+        146,
+        181,
+        240,
+        275,
+        294,
+        31,
+        35,
+        38,
+        44,
+        52,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            60934,
+            60935
+          ],
+          "old": "3",
+          "new": "3U"
+        }
+      ]
+    },
+    {
+      "label": "new #12079 literal 0x180000 -> (short)(1572864)",
+      "function": "playback",
+      "extent": 7456,
+      "blocks": 294,
+      "bytes": 4465,
+      "footprint": [
+        115,
+        118,
+        130,
+        131,
+        134,
+        146,
+        240,
+        260,
+        294,
+        31,
+        44,
+        52
+      ],
+      "edits": [
+        {
+          "span": [
+            63102,
+            63110
+          ],
+          "old": "0x180000",
+          "new": "(short)(1572864)"
+        }
+      ]
+    },
+    {
+      "label": "new #12091 literal -1 -> -1U",
+      "function": "playback",
+      "extent": 7456,
+      "blocks": 297,
+      "bytes": 2028,
+      "footprint": [
+        115,
+        118,
+        130,
+        131,
+        134,
+        146,
+        240,
+        256,
+        260,
+        35,
+        38,
+        52,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            63397,
+            63399
+          ],
+          "old": "-1",
+          "new": "-1U"
+        }
+      ]
+    },
+    {
+      "label": "new #12096 literal -1 -> (unsigned short)(-1)",
+      "function": "playback",
+      "extent": 7456,
+      "blocks": 296,
+      "bytes": 2526,
+      "footprint": [
+        115,
+        118,
+        130,
+        131,
+        134,
+        146,
+        240,
+        256,
+        260,
+        35,
+        38,
+        52,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            63397,
+            63399
+          ],
+          "old": "-1",
+          "new": "(unsigned short)(-1)"
+        }
+      ]
+    },
+    {
+      "label": "new #13244 literal 0xff0000 -> (short)(16711680)",
+      "function": "sync",
+      "extent": 7488,
+      "blocks": 295,
+      "bytes": 2921,
+      "footprint": [
+        115,
+        118,
+        130,
+        131,
+        134,
+        139,
+        142,
+        145,
+        146,
+        180,
+        181,
+        240,
+        260,
+        294
+      ],
+      "edits": [
+        {
+          "span": [
+            23940,
+            23948
+          ],
+          "old": "0xff0000",
+          "new": "(short)(16711680)"
+        }
+      ]
+    },
+    {
+      "label": "new #13259 literal 0xff0000 -> (short)(16711680)",
+      "function": "sync",
+      "extent": 7488,
+      "blocks": 296,
+      "bytes": 2904,
+      "footprint": [
+        115,
+        118,
+        130,
+        131,
+        134,
+        139,
+        142,
+        145,
+        146,
+        180,
+        181,
+        240,
+        260,
+        294
+      ],
+      "edits": [
+        {
+          "span": [
+            23970,
+            23978
+          ],
+          "old": "0xff0000",
+          "new": "(short)(16711680)"
+        }
+      ]
+    },
+    {
+      "label": "old #997 merge j into k",
+      "function": "sync",
+      "extent": 7536,
+      "blocks": 271,
+      "bytes": 3871,
+      "footprint": [
+        115,
+        118,
+        130,
+        131,
+        134,
+        139,
+        142,
+        145,
+        146,
+        180,
+        181,
+        240,
+        31,
+        35,
+        38,
+        44,
+        52,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            20819,
+            20832
+          ],
+          "old": "long i, j, k;",
+          "new": "long i, k;"
+        },
+        {
+          "span": [
+            21086,
+            21087
+          ],
+          "old": "j",
+          "new": "k"
+        },
+        {
+          "span": [
+            21148,
+            21149
+          ],
+          "old": "j",
+          "new": "k"
+        },
+        {
+          "span": [
+            21362,
+            21363
+          ],
+          "old": "j",
+          "new": "k"
+        },
+        {
+          "span": [
+            21584,
+            21585
+          ],
+          "old": "j",
+          "new": "k"
+        },
+        {
+          "span": [
+            21813,
+            21814
+          ],
+          "old": "j",
+          "new": "k"
+        },
+        {
+          "span": [
+            22044,
+            22045
+          ],
+          "old": "j",
+          "new": "k"
+        },
+        {
+          "span": [
+            22101,
+            22102
+          ],
+          "old": "j",
+          "new": "k"
+        },
+        {
+          "span": [
+            22165,
+            22166
+          ],
+          "old": "j",
+          "new": "k"
+        },
+        {
+          "span": [
+            22230,
+            22231
+          ],
+          "old": "j",
+          "new": "k"
+        },
+        {
+          "span": [
+            22598,
+            22599
+          ],
+          "old": "j",
+          "new": "k"
+        },
+        {
+          "span": [
+            22793,
+            22794
+          ],
+          "old": "j",
+          "new": "k"
+        },
+        {
+          "span": [
+            22873,
+            22874
+          ],
+          "old": "j",
+          "new": "k"
+        },
+        {
+          "span": [
+            23062,
+            23063
+          ],
+          "old": "j",
+          "new": "k"
+        },
+        {
+          "span": [
+            23258,
+            23259
+          ],
+          "old": "j",
+          "new": "k"
+        },
+        {
+          "span": [
+            23474,
+            23475
+          ],
+          "old": "j",
+          "new": "k"
+        },
+        {
+          "span": [
+            23637,
+            23638
+          ],
+          "old": "j",
+          "new": "k"
+        },
+        {
+          "span": [
+            23822,
+            23823
+          ],
+          "old": "j",
+          "new": "k"
+        },
+        {
+          "span": [
+            24008,
+            24009
+          ],
+          "old": "j",
+          "new": "k"
+        },
+        {
+          "span": [
+            24199,
+            24200
+          ],
+          "old": "j",
+          "new": "k"
+        }
+      ]
+    },
+    {
+      "label": "old #1054 stage syncbits[i]",
+      "function": "sync",
+      "extent": 7440,
+      "blocks": 297,
+      "bytes": 2675,
+      "footprint": [
+        115,
+        118,
+        130,
+        131,
+        134,
+        240,
+        31,
+        44
+      ],
+      "edits": [
+        {
+          "span": [
+            22014,
+            22014
+          ],
+          "old": "",
+          "new": "\r\n                    int permute_value0;"
+        },
+        {
+          "span": [
+            22036,
+            22036
+          ],
+          "old": "",
+          "new": "permute_value0 = syncbits[i];\r\n                    "
+        },
+        {
+          "span": [
+            22052,
+            22063
+          ],
+          "old": "syncbits[i]",
+          "new": "permute_value0"
+        }
+      ]
+    },
+    {
+      "label": "old #1062 stage (syncbits[i] >> 16)",
+      "function": "sync",
+      "extent": 7456,
+      "blocks": 298,
+      "bytes": 2010,
+      "footprint": [
+        115,
+        118,
+        130,
+        131,
+        134,
+        139,
+        142,
+        145,
+        146,
+        240
+      ],
+      "edits": [
+        {
+          "span": [
+            22014,
+            22014
+          ],
+          "old": "",
+          "new": "\r\n                    int permute_value0;"
+        },
+        {
+          "span": [
+            22157,
+            22157
+          ],
+          "old": "",
+          "new": "permute_value0 = (syncbits[i] >> 16);\r\n                    "
+        },
+        {
+          "span": [
+            22173,
+            22192
+          ],
+          "old": "(syncbits[i] >> 16)",
+          "new": "permute_value0"
+        }
+      ]
+    },
+    {
+      "label": "old #1067 stage (syncbits[i] >> 24)",
+      "function": "sync",
+      "extent": 7456,
+      "blocks": 298,
+      "bytes": 2000,
+      "footprint": [
+        101,
+        115,
+        118,
+        130,
+        131,
+        134,
+        139,
+        142,
+        145,
+        146,
+        240
+      ],
+      "edits": [
+        {
+          "span": [
+            22014,
+            22014
+          ],
+          "old": "",
+          "new": "\r\n                    int permute_value0;"
+        },
+        {
+          "span": [
+            22222,
+            22222
+          ],
+          "old": "",
+          "new": "permute_value0 = (syncbits[i] >> 24);\r\n                    "
+        },
+        {
+          "span": [
+            22238,
+            22257
+          ],
+          "old": "(syncbits[i] >> 24)",
+          "new": "permute_value0"
+        }
+      ]
+    },
+    {
+      "label": "old #1127 stage (syncbits[16] >> 16) & 255",
+      "function": "sync",
+      "extent": 7456,
+      "blocks": 299,
+      "bytes": 1996,
+      "footprint": [
+        115,
+        118,
+        130,
+        131,
+        134,
+        139,
+        142,
+        145,
+        146,
+        240,
+        260
+      ],
+      "edits": [
+        {
+          "span": [
+            23796,
+            23796
+          ],
+          "old": "",
+          "new": "\r\n                int permute_value0;"
+        },
+        {
+          "span": [
+            23814,
+            23814
+          ],
+          "old": "",
+          "new": "permute_value0 = (syncbits[16] >> 16) & 255;\r\n                "
+        },
+        {
+          "span": [
+            23829,
+            23855
+          ],
+          "old": "(syncbits[16] >> 16) & 255",
+          "new": "permute_value0"
+        }
+      ]
+    },
+    {
+      "label": "old #1139 stage (syncbits[16] >> 24) & 255",
+      "function": "sync",
+      "extent": 7456,
+      "blocks": 299,
+      "bytes": 1997,
+      "footprint": [
+        115,
+        118,
+        130,
+        131,
+        134,
+        139,
+        142,
+        145,
+        146,
+        240
+      ],
+      "edits": [
+        {
+          "span": [
+            23982,
+            23982
+          ],
+          "old": "",
+          "new": "\r\n                int permute_value0;"
+        },
+        {
+          "span": [
+            24000,
+            24000
+          ],
+          "old": "",
+          "new": "permute_value0 = (syncbits[16] >> 24) & 255;\r\n                "
+        },
+        {
+          "span": [
+            24015,
+            24041
+          ],
+          "old": "(syncbits[16] >> 24) & 255",
+          "new": "permute_value0"
+        }
+      ]
+    },
+    {
+      "label": "old #1615 hoist-init advance",
+      "function": "gametext",
+      "extent": 7440,
+      "blocks": 289,
+      "bytes": 3349,
+      "footprint": [
+        101,
+        115,
+        118,
+        130,
+        131,
+        134,
+        139,
+        142,
+        145,
+        146,
+        240,
+        256,
+        260,
+        31,
+        35,
+        38,
+        44,
+        52,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            26135,
+            26135
+          ],
+          "old": "",
+          "new": " = tilesizx[ac]"
+        },
+        {
+          "span": [
+            26712,
+            26735
+          ],
+          "old": "advance = tilesizx[ac];",
+          "new": ""
+        }
+      ]
+    },
+    {
+      "label": "old #1618 inline descender",
+      "function": "gametext",
+      "extent": 7440,
+      "blocks": 285,
+      "bytes": 3364,
+      "footprint": [
+        101,
+        115,
+        118,
+        130,
+        131,
+        134,
+        139,
+        142,
+        145,
+        146,
+        240,
+        260,
+        275,
+        31,
+        35,
+        38,
+        44,
+        52,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            26620,
+            26634
+          ],
+          "old": "descender = 0;",
+          "new": ""
+        },
+        {
+          "span": [
+            26678,
+            26687
+          ],
+          "old": "descender",
+          "new": "(0)"
+        }
+      ]
+    },
+    {
+      "label": "old #1620 reuse ac for ps[screenpeek].dimensionmode == 2",
+      "function": "gametext",
+      "extent": 7488,
+      "blocks": 301,
+      "bytes": 3337,
+      "footprint": [
+        115,
+        118,
+        130,
+        131,
+        134,
+        146,
+        180,
+        181,
+        240,
+        256,
+        260,
+        275,
+        294,
+        35,
+        38,
+        52,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            26038,
+            26038
+          ],
+          "old": "",
+          "new": "ac = ps[screenpeek].dimensionmode == 2;\r\n    "
+        },
+        {
+          "span": [
+            26042,
+            26075
+          ],
+          "old": "ps[screenpeek].dimensionmode == 2",
+          "new": "ac"
+        }
+      ]
+    },
+    {
+      "label": "old #1695 save copy parameter y within its body",
+      "function": "gametext",
+      "extent": 7488,
+      "blocks": 300,
+      "bytes": 2781,
+      "footprint": [
+        115,
+        118,
+        131,
+        134,
+        146,
+        180,
+        181,
+        240
+      ],
+      "edits": [
+        {
+          "span": [
+            26007,
+            26007
+          ],
+          "old": "",
+          "new": "\r\n    long permute_saved0 = y;"
+        },
+        {
+          "span": [
+            26252,
+            26253
+          ],
+          "old": "y",
+          "new": "permute_saved0"
+        },
+        {
+          "span": [
+            26674,
+            26675
+          ],
+          "old": "y",
+          "new": "permute_saved0"
+        }
+      ]
+    },
+    {
+      "label": "old #1889 stage (keystatus[KEY_ACCEPT] | keystatus[KEY_EXTENDED_ACCEPT]) != ",
+      "function": "strget",
+      "extent": 7504,
+      "blocks": 298,
+      "bytes": 3657,
+      "footprint": [
+        101,
+        115,
+        118,
+        130,
+        131,
+        134,
+        146,
+        240,
+        256,
+        275,
+        35,
+        38,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            28321,
+            28321
+          ],
+          "old": "",
+          "new": "\r\n    int permute_value0;"
+        },
+        {
+          "span": [
+            30581,
+            30581
+          ],
+          "old": "",
+          "new": "permute_value0 = (keystatus[KEY_ACCEPT] | keystatus[KEY_EXTENDED_ACCEPT]) != 0;\r\n    "
+        },
+        {
+          "span": [
+            30588,
+            30649
+          ],
+          "old": "(keystatus[KEY_ACCEPT] | keystatus[KEY_EXTENDED_ACCEPT]) != 0",
+          "new": "permute_value0"
+        }
+      ]
+    },
+    {
+      "label": "old #1906 reuse dalen for keystatus[KEY_ACCEPT]",
+      "function": "strget",
+      "extent": 7456,
+      "blocks": 300,
+      "bytes": 2262,
+      "footprint": [
+        115,
+        118,
+        130,
+        131,
+        134,
+        139,
+        142,
+        145,
+        146,
+        240,
+        256,
+        260,
+        31,
+        35,
+        38,
+        44,
+        52,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            30581,
+            30581
+          ],
+          "old": "",
+          "new": "dalen = keystatus[KEY_ACCEPT];\r\n    "
+        },
+        {
+          "span": [
+            30589,
+            30610
+          ],
+          "old": "keystatus[KEY_ACCEPT]",
+          "new": "dalen"
+        }
+      ]
+    },
+    {
+      "label": "old #1911 reuse dalen for keystatus[KEY_EXTENDED_ACCEPT]",
+      "function": "strget",
+      "extent": 7456,
+      "blocks": 300,
+      "bytes": 2246,
+      "footprint": [
+        115,
+        118,
+        130,
+        131,
+        134,
+        139,
+        142,
+        145,
+        146,
+        240,
+        256,
+        260,
+        31,
+        35,
+        38,
+        44,
+        52,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            30581,
+            30581
+          ],
+          "old": "",
+          "new": "dalen = keystatus[KEY_EXTENDED_ACCEPT];\r\n    "
+        },
+        {
+          "span": [
+            30613,
+            30643
+          ],
+          "old": "keystatus[KEY_EXTENDED_ACCEPT]",
+          "new": "dalen"
+        }
+      ]
+    },
+    {
+      "label": "old #1922 save copy parameter x within its body",
+      "function": "strget",
+      "extent": 7488,
+      "blocks": 301,
+      "bytes": 2660,
+      "footprint": [
+        180,
+        181,
+        240
+      ],
+      "edits": [
+        {
+          "span": [
+            28321,
+            28321
+          ],
+          "old": "",
+          "new": "\r\n    short permute_saved0 = x;"
+        },
+        {
+          "span": [
+            30388,
+            30389
+          ],
+          "old": "x",
+          "new": "permute_saved0"
+        },
+        {
+          "span": [
+            30401,
+            30402
+          ],
+          "old": "x",
+          "new": "permute_saved0"
+        },
+        {
+          "span": [
+            30440,
+            30441
+          ],
+          "old": "x",
+          "new": "permute_saved0"
+        },
+        {
+          "span": [
+            30486,
+            30487
+          ],
+          "old": "x",
+          "new": "permute_saved0"
+        },
+        {
+          "span": [
+            30499,
+            30500
+          ],
+          "old": "x",
+          "new": "permute_saved0"
+        },
+        {
+          "span": [
+            30546,
+            30547
+          ],
+          "old": "x",
+          "new": "permute_saved0"
+        }
+      ]
+    },
+    {
+      "label": "old #1928 save copy parameter y within its body",
+      "function": "strget",
+      "extent": 7488,
+      "blocks": 302,
+      "bytes": 2657,
+      "footprint": [
+        180,
+        181,
+        240,
+        256
+      ],
+      "edits": [
+        {
+          "span": [
+            28321,
+            28321
+          ],
+          "old": "",
+          "new": "\r\n    short permute_saved0 = y;"
+        },
+        {
+          "span": [
+            30404,
+            30405
+          ],
+          "old": "y",
+          "new": "permute_saved0"
+        },
+        {
+          "span": [
+            30443,
+            30444
+          ],
+          "old": "y",
+          "new": "permute_saved0"
+        },
+        {
+          "span": [
+            30502,
+            30503
+          ],
+          "old": "y",
+          "new": "permute_saved0"
+        },
+        {
+          "span": [
+            30549,
+            30550
+          ],
+          "old": "y",
+          "new": "permute_saved0"
+        }
+      ]
+    },
+    {
+      "label": "old #4828 reuse s for ps[snum].dimensionmode == 2",
+      "function": "displayrooms",
+      "extent": 7520,
+      "blocks": 292,
+      "bytes": 4193,
+      "footprint": [
+        101,
+        115,
+        118,
+        130,
+        131,
+        134,
+        139,
+        142,
+        145,
+        146,
+        240,
+        275,
+        294,
+        31,
+        35,
+        38,
+        44,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            46126,
+            46126
+          ],
+          "old": "",
+          "new": "s = ps[snum].dimensionmode == 2;\r\n    "
+        },
+        {
+          "span": [
+            46130,
+            46157
+          ],
+          "old": "ps[snum].dimensionmode == 2",
+          "new": "s"
+        }
+      ]
+    },
+    {
+      "label": "old #4845 reuse s for (syncbits[snum] & SB_SHRINK_VIEW)",
+      "function": "displayrooms",
+      "extent": 7536,
+      "blocks": 288,
+      "bytes": 4221,
+      "footprint": [
+        101,
+        115,
+        118,
+        131,
+        134,
+        139,
+        142,
+        145,
+        146,
+        180,
+        181,
+        240,
+        256,
+        275,
+        31,
+        35,
+        38,
+        44,
+        52,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            46295,
+            46295
+          ],
+          "old": "",
+          "new": "s = (syncbits[snum] & SB_SHRINK_VIEW);\r\n    "
+        },
+        {
+          "span": [
+            46337,
+            46370
+          ],
+          "old": "(syncbits[snum] & SB_SHRINK_VIEW)",
+          "new": "s"
+        }
+      ]
+    },
+    {
+      "label": "old #4851 reuse s for (syncbits[snum] & SB_MAP)",
+      "function": "displayrooms",
+      "extent": 7536,
+      "blocks": 288,
+      "bytes": 4221,
+      "footprint": [
+        101,
+        115,
+        118,
+        131,
+        134,
+        139,
+        142,
+        145,
+        146,
+        180,
+        181,
+        240,
+        256,
+        275,
+        31,
+        35,
+        38,
+        44,
+        52,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            46295,
+            46295
+          ],
+          "old": "",
+          "new": "s = (syncbits[snum] & SB_MAP);\r\n    "
+        },
+        {
+          "span": [
+            46374,
+            46399
+          ],
+          "old": "(syncbits[snum] & SB_MAP)",
+          "new": "s"
+        }
+      ]
+    },
+    {
+      "label": "old #4892 reuse s for (gotpic[572 >> 3] & (1 << (572 & 7))) > 0",
+      "function": "displayrooms",
+      "extent": 7520,
+      "blocks": 293,
+      "bytes": 3059,
+      "footprint": [
+        101,
+        115,
+        118,
+        130,
+        131,
+        134,
+        139,
+        142,
+        145,
+        146,
+        180,
+        181,
+        240,
+        275,
+        294,
+        31,
+        35,
+        38,
+        44,
+        52,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            47144,
+            47144
+          ],
+          "old": "",
+          "new": "s = (gotpic[572 >> 3] & (1 << (572 & 7))) > 0;\r\n    "
+        },
+        {
+          "span": [
+            47148,
+            47189
+          ],
+          "old": "(gotpic[572 >> 3] & (1 << (572 & 7))) > 0",
+          "new": "s"
+        }
+      ]
+    },
+    {
+      "label": "old #4909 stage waloff[572] != -1",
+      "function": "displayrooms",
+      "extent": 7520,
+      "blocks": 294,
+      "bytes": 3990,
+      "footprint": [
+        101,
+        115,
+        118,
+        130,
+        131,
+        134,
+        146,
+        240,
+        275,
+        31,
+        35,
+        38,
+        44,
+        52,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            46104,
+            46104
+          ],
+          "old": "",
+          "new": "\r\n    int permute_value0;"
+        },
+        {
+          "span": [
+            47144,
+            47144
+          ],
+          "old": "",
+          "new": "permute_value0 = waloff[572] != -1;\r\n    "
+        },
+        {
+          "span": [
+            47193,
+            47210
+          ],
+          "old": "waloff[572] != -1",
+          "new": "permute_value0"
+        }
+      ]
+    },
+    {
+      "label": "old #4934 narrow stage 1 use(s) at token 312 as unsigned short",
+      "function": "displayrooms",
+      "extent": 7536,
+      "blocks": 296,
+      "bytes": 3988,
+      "footprint": [
+        101,
+        115,
+        118,
+        130,
+        131,
+        134,
+        139,
+        142,
+        145,
+        146,
+        240,
+        260,
+        275,
+        294,
+        31,
+        35,
+        38,
+        44,
+        52,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            46104,
+            46104
+          ],
+          "old": "",
+          "new": "\r\n    unsigned short permute_tmp0;"
+        },
+        {
+          "span": [
+            47144,
+            47144
+          ],
+          "old": "",
+          "new": "permute_tmp0 = (gotpic[572 >> 3] & (1 << (572 & 7))) > 0 && waloff[572] != -1;\r\n    "
+        },
+        {
+          "span": [
+            47148,
+            47210
+          ],
+          "old": "(gotpic[572 >> 3] & (1 << (572 & 7))) > 0 && waloff[572] != -1",
+          "new": "((int)permute_tmp0)"
+        }
+      ]
+    },
+    {
+      "label": "old #5249 inline waitplayers",
+      "function": "wait_for_players",
+      "extent": 7440,
+      "blocks": 292,
+      "bytes": 4617,
+      "footprint": [
+        115,
+        118,
+        130,
+        131,
+        134,
+        139,
+        142,
+        145,
+        146,
+        240,
+        256,
+        294,
+        31,
+        44,
+        52
+      ],
+      "edits": [
+        {
+          "span": [
+            53852,
+            53880
+          ],
+          "old": "waitplayers = option[4] - 3;",
+          "new": ""
+        },
+        {
+          "span": [
+            53924,
+            53935
+          ],
+          "old": "waitplayers",
+          "new": "(option[4] - 3)"
+        }
+      ]
+    },
+    {
+      "label": "old #5288 merge i into offset",
+      "function": "main",
+      "extent": 7488,
+      "blocks": 303,
+      "bytes": 2656,
+      "footprint": [
+        180,
+        181
+      ],
+      "edits": [
+        {
+          "span": [
+            54190,
+            54201
+          ],
+          "old": "short i, k;",
+          "new": "short k;"
+        },
+        {
+          "span": [
+            56285,
+            56286
+          ],
+          "old": "i",
+          "new": "offset"
+        },
+        {
+          "span": [
+            56323,
+            56324
+          ],
+          "old": "i",
+          "new": "offset"
+        },
+        {
+          "span": [
+            57862,
+            57863
+          ],
+          "old": "i",
+          "new": "offset"
+        },
+        {
+          "span": [
+            57909,
+            57910
+          ],
+          "old": "i",
+          "new": "offset"
+        },
+        {
+          "span": [
+            57930,
+            57931
+          ],
+          "old": "i",
+          "new": "offset"
+        },
+        {
+          "span": [
+            57974,
+            57975
+          ],
+          "old": "i",
+          "new": "offset"
+        },
+        {
+          "span": [
+            58802,
+            58803
+          ],
+          "old": "i",
+          "new": "offset"
+        },
+        {
+          "span": [
+            58848,
+            58849
+          ],
+          "old": "i",
+          "new": "offset"
+        },
+        {
+          "span": [
+            58997,
+            58998
+          ],
+          "old": "i",
+          "new": "offset"
+        },
+        {
+          "span": [
+            59039,
+            59040
+          ],
+          "old": "i",
+          "new": "offset"
+        }
+      ]
+    },
+    {
+      "label": "old #5297 inline view",
+      "function": "main",
+      "extent": 7456,
+      "blocks": 304,
+      "bytes": 2012,
+      "footprint": [
+        101,
+        115,
+        118,
+        130,
+        131,
+        134,
+        139,
+        142,
+        145,
+        146,
+        147,
+        150,
+        180,
+        181,
+        240,
+        260,
+        294,
+        31,
+        44
+      ],
+      "edits": [
+        {
+          "span": [
+            57717,
+            57741
+          ],
+          "old": "short view = screenpeek;",
+          "new": ""
+        },
+        {
+          "span": [
+            57838,
+            57842
+          ],
+          "old": "view",
+          "new": "(screenpeek)"
+        }
+      ]
+    },
+    {
+      "label": "old #5428 reuse which for _dos_getvect(8)",
+      "function": "main",
+      "extent": 7440,
+      "blocks": 276,
+      "bytes": 3402,
+      "footprint": [
+        101,
+        115,
+        118,
+        130,
+        131,
+        134,
+        139,
+        142,
+        145,
+        146,
+        180,
+        181,
+        240,
+        31,
+        35,
+        38,
+        44,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            54849,
+            54849
+          ],
+          "old": "",
+          "new": "which = _dos_getvect(8);\r\n    "
+        },
+        {
+          "span": [
+            54867,
+            54882
+          ],
+          "old": "_dos_getvect(8)",
+          "new": "which"
+        }
+      ]
+    },
+    {
+      "label": "old #5429 reuse status for _dos_getvect(8)",
+      "function": "main",
+      "extent": 7440,
+      "blocks": 281,
+      "bytes": 2491,
+      "footprint": [
+        115,
+        118,
+        130,
+        131,
+        134,
+        139,
+        142,
+        145,
+        146,
+        180,
+        181,
+        240,
+        31,
+        35,
+        38,
+        44,
+        52,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            54849,
+            54849
+          ],
+          "old": "",
+          "new": "status = _dos_getvect(8);\r\n    "
+        },
+        {
+          "span": [
+            54867,
+            54882
+          ],
+          "old": "_dos_getvect(8)",
+          "new": "status"
+        }
+      ]
+    },
+    {
+      "label": "old #5435 reuse i for _dos_getvect(8)",
+      "function": "main",
+      "extent": 7440,
+      "blocks": 278,
+      "bytes": 2574,
+      "footprint": [
+        101,
+        115,
+        118,
+        130,
+        131,
+        134,
+        139,
+        142,
+        145,
+        146,
+        180,
+        181,
+        240,
+        260,
+        31,
+        35,
+        38,
+        44,
+        52,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            54849,
+            54849
+          ],
+          "old": "",
+          "new": "i = _dos_getvect(8);\r\n    "
+        },
+        {
+          "span": [
+            54867,
+            54882
+          ],
+          "old": "_dos_getvect(8)",
+          "new": "i"
+        }
+      ]
+    },
+    {
+      "label": "old #5480 reuse i for option[5]",
+      "function": "main",
+      "extent": 7520,
+      "blocks": 297,
+      "bytes": 4811,
+      "footprint": [
+        101,
+        115,
+        118,
+        130,
+        131,
+        134,
+        146,
+        150,
+        180,
+        181,
+        240,
+        260,
+        275,
+        294,
+        31,
+        35,
+        38,
+        44,
+        52,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            54987,
+            54987
+          ],
+          "old": "",
+          "new": "i = option[5];\r\n    "
+        },
+        {
+          "span": [
+            55015,
+            55024
+          ],
+          "old": "option[5]",
+          "new": "i"
+        }
+      ]
+    },
+    {
+      "label": "old #5604 stage ps[myconnectindex].gm",
+      "function": "main",
+      "extent": 7440,
+      "blocks": 292,
+      "bytes": 3468,
+      "footprint": [
+        101,
+        115,
+        118,
+        130,
+        131,
+        134,
+        139,
+        142,
+        145,
+        146,
+        260
+      ],
+      "edits": [
+        {
+          "span": [
+            56249,
+            56249
+          ],
+          "old": "",
+          "new": "\r\n        int permute_value0;"
+        },
+        {
+          "span": [
+            57114,
+            57114
+          ],
+          "old": "",
+          "new": "permute_value0 = ps[myconnectindex].gm;\r\n        "
+        },
+        {
+          "span": [
+            57251,
+            57272
+          ],
+          "old": "ps[myconnectindex].gm",
+          "new": "permute_value0"
+        }
+      ]
+    },
+    {
+      "label": "old #5826 narrow stage 1 use(s) at token 660 as short",
+      "function": "main",
+      "extent": 7520,
+      "blocks": 297,
+      "bytes": 3504,
+      "footprint": [
+        101,
+        115,
+        118,
+        130,
+        131,
+        134,
+        146,
+        180,
+        181,
+        240,
+        275,
+        294,
+        31,
+        35,
+        38,
+        44,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            57376,
+            57376
+          ],
+          "old": "",
+          "new": "\r\n                short permute_tmp0;"
+        },
+        {
+          "span": [
+            57394,
+            57394
+          ],
+          "old": "",
+          "new": "permute_tmp0 = myconnectindex == connecthead;\r\n                "
+        },
+        {
+          "span": [
+            57398,
+            57427
+          ],
+          "old": "myconnectindex == connecthead",
+          "new": "((int)permute_tmp0)"
+        }
+      ]
+    },
+    {
+      "label": "old #5834 narrow stage 1 use(s) at token 660 as unsigned short",
+      "function": "main",
+      "extent": 7520,
+      "blocks": 297,
+      "bytes": 3502,
+      "footprint": [
+        101,
+        115,
+        118,
+        130,
+        131,
+        134,
+        146,
+        180,
+        181,
+        240,
+        275,
+        294,
+        31,
+        35,
+        38,
+        44,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            57376,
+            57376
+          ],
+          "old": "",
+          "new": "\r\n                unsigned short permute_tmp0;"
+        },
+        {
+          "span": [
+            57394,
+            57394
+          ],
+          "old": "",
+          "new": "permute_tmp0 = myconnectindex == connecthead;\r\n                "
+        },
+        {
+          "span": [
+            57398,
+            57427
+          ],
+          "old": "myconnectindex == connecthead",
+          "new": "((int)permute_tmp0)"
+        }
+      ]
+    },
+    {
+      "label": "old #5842 narrow stage 1 use(s) at token 660 as signed char",
+      "function": "main",
+      "extent": 7520,
+      "blocks": 297,
+      "bytes": 3504,
+      "footprint": [
+        101,
+        115,
+        118,
+        130,
+        131,
+        134,
+        146,
+        180,
+        181,
+        240,
+        275,
+        294,
+        31,
+        35,
+        38,
+        44,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            57376,
+            57376
+          ],
+          "old": "",
+          "new": "\r\n                signed char permute_tmp0;"
+        },
+        {
+          "span": [
+            57394,
+            57394
+          ],
+          "old": "",
+          "new": "permute_tmp0 = myconnectindex == connecthead;\r\n                "
+        },
+        {
+          "span": [
+            57398,
+            57427
+          ],
+          "old": "myconnectindex == connecthead",
+          "new": "((int)permute_tmp0)"
+        }
+      ]
+    },
+    {
+      "label": "old #5850 narrow stage 1 use(s) at token 660 as unsigned char",
+      "function": "main",
+      "extent": 7520,
+      "blocks": 297,
+      "bytes": 3503,
+      "footprint": [
+        101,
+        115,
+        118,
+        130,
+        131,
+        134,
+        146,
+        180,
+        181,
+        240,
+        275,
+        294,
+        31,
+        35,
+        38,
+        44,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            57376,
+            57376
+          ],
+          "old": "",
+          "new": "\r\n                unsigned char permute_tmp0;"
+        },
+        {
+          "span": [
+            57394,
+            57394
+          ],
+          "old": "",
+          "new": "permute_tmp0 = myconnectindex == connecthead;\r\n                "
+        },
+        {
+          "span": [
+            57398,
+            57427
+          ],
+          "old": "myconnectindex == connecthead",
+          "new": "((int)permute_tmp0)"
+        }
+      ]
+    },
+    {
+      "label": "old #6037 loops for to while with init and step",
+      "function": "displaystatus",
+      "extent": 7488,
+      "blocks": 302,
+      "bytes": 2688,
+      "footprint": [
+        180,
+        181
+      ],
+      "edits": [
+        {
+          "span": [
+            60814,
+            60963
+          ],
+          "old": "for (i = 0; i < 25; i++)\r\n                if (i < ps[snum].ammo_h_amount >> 2)\r\n                    overwritesprite(i * 3 + 216, 186, 1392, 0, 0, 0);",
+          "new": "{ i = 0; while (i < 25) { if (i < ps[snum].ammo_h_amount >> 2)\r\n                    overwritesprite(i * 3 + 216, 186, 1392, 0, 0, 0); i++; } }"
+        }
+      ]
+    },
+    {
+      "label": "old #6042 narrow stage 1 use(s) at token 12 as short",
+      "function": "displaystatus",
+      "extent": 7504,
+      "blocks": 301,
+      "bytes": 3181,
+      "footprint": [
+        101,
+        115,
+        118,
+        130,
+        131,
+        134,
+        139,
+        142,
+        145,
+        146,
+        150,
+        180,
+        181,
+        240,
+        275,
+        31,
+        35,
+        38,
+        44,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            59381,
+            59381
+          ],
+          "old": "",
+          "new": "\r\n    short permute_tmp0;"
+        },
+        {
+          "span": [
+            59403,
+            59403
+          ],
+          "old": "",
+          "new": "permute_tmp0 = ps[snum].dimensionmode != 3;\r\n    "
+        },
+        {
+          "span": [
+            59407,
+            59434
+          ],
+          "old": "ps[snum].dimensionmode != 3",
+          "new": "((int)permute_tmp0)"
+        }
+      ]
+    },
+    {
+      "label": "old #6049 narrow stage 1 use(s) at token 12 as unsigned short",
+      "function": "displaystatus",
+      "extent": 7504,
+      "blocks": 301,
+      "bytes": 3180,
+      "footprint": [
+        101,
+        115,
+        118,
+        130,
+        131,
+        134,
+        139,
+        142,
+        145,
+        146,
+        150,
+        180,
+        181,
+        240,
+        275,
+        31,
+        35,
+        38,
+        44,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            59381,
+            59381
+          ],
+          "old": "",
+          "new": "\r\n    unsigned short permute_tmp0;"
+        },
+        {
+          "span": [
+            59403,
+            59403
+          ],
+          "old": "",
+          "new": "permute_tmp0 = ps[snum].dimensionmode != 3;\r\n    "
+        },
+        {
+          "span": [
+            59407,
+            59434
+          ],
+          "old": "ps[snum].dimensionmode != 3",
+          "new": "((int)permute_tmp0)"
+        }
+      ]
+    },
+    {
+      "label": "old #6055 narrow stage 1 use(s) at token 12 as signed char",
+      "function": "displaystatus",
+      "extent": 7504,
+      "blocks": 301,
+      "bytes": 3182,
+      "footprint": [
+        101,
+        115,
+        118,
+        130,
+        131,
+        134,
+        139,
+        142,
+        145,
+        146,
+        150,
+        180,
+        181,
+        240,
+        275,
+        31,
+        35,
+        38,
+        44,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            59381,
+            59381
+          ],
+          "old": "",
+          "new": "\r\n    signed char permute_tmp0;"
+        },
+        {
+          "span": [
+            59403,
+            59403
+          ],
+          "old": "",
+          "new": "permute_tmp0 = ps[snum].dimensionmode != 3;\r\n    "
+        },
+        {
+          "span": [
+            59407,
+            59434
+          ],
+          "old": "ps[snum].dimensionmode != 3",
+          "new": "((int)permute_tmp0)"
+        }
+      ]
+    },
+    {
+      "label": "old #6061 narrow stage 1 use(s) at token 12 as unsigned char",
+      "function": "displaystatus",
+      "extent": 7504,
+      "blocks": 301,
+      "bytes": 3183,
+      "footprint": [
+        101,
+        115,
+        118,
+        130,
+        131,
+        134,
+        139,
+        142,
+        145,
+        146,
+        150,
+        180,
+        181,
+        240,
+        275,
+        31,
+        35,
+        38,
+        44,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            59381,
+            59381
+          ],
+          "old": "",
+          "new": "\r\n    unsigned char permute_tmp0;"
+        },
+        {
+          "span": [
+            59403,
+            59403
+          ],
+          "old": "",
+          "new": "permute_tmp0 = ps[snum].dimensionmode != 3;\r\n    "
+        },
+        {
+          "span": [
+            59407,
+            59434
+          ],
+          "old": "ps[snum].dimensionmode != 3",
+          "new": "((int)permute_tmp0)"
+        }
+      ]
+    },
+    {
+      "label": "old #6091 temp stage overwritesprite argument at token 496",
+      "function": "displaystatus",
+      "extent": 7488,
+      "blocks": 303,
+      "bytes": 2656,
+      "footprint": [
+        130,
+        131,
+        134,
+        180,
+        181,
+        240,
+        294
+      ],
+      "edits": [
+        {
+          "span": [
+            59381,
+            59381
+          ],
+          "old": "",
+          "new": "\r\n    int permute_arg0;"
+        },
+        {
+          "span": [
+            61252,
+            61263
+          ],
+          "old": "i * 3 + 216",
+          "new": "((permute_arg0 = (i * 3 + 216)), permute_arg0)"
+        }
+      ]
+    },
+    {
+      "label": "old #6092 narrow stage 1 use(s) at token 58 as short",
+      "function": "displaystatus",
+      "extent": 7504,
+      "blocks": 300,
+      "bytes": 3178,
+      "footprint": [
+        101,
+        115,
+        118,
+        130,
+        131,
+        134,
+        139,
+        142,
+        145,
+        146,
+        180,
+        181,
+        240,
+        256,
+        275,
+        31,
+        35,
+        38,
+        44,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            59381,
+            59381
+          ],
+          "old": "",
+          "new": "\r\n    short permute_tmp0;"
+        },
+        {
+          "span": [
+            59556,
+            59556
+          ],
+          "old": "",
+          "new": "permute_tmp0 = ps[snum].screen_size >= 0;\r\n    "
+        },
+        {
+          "span": [
+            59560,
+            59585
+          ],
+          "old": "ps[snum].screen_size >= 0",
+          "new": "((int)permute_tmp0)"
+        }
+      ]
+    },
+    {
+      "label": "old #6095 narrow stage 1 use(s) at token 58 as unsigned short",
+      "function": "displaystatus",
+      "extent": 7504,
+      "blocks": 300,
+      "bytes": 3180,
+      "footprint": [
+        101,
+        115,
+        118,
+        130,
+        131,
+        134,
+        139,
+        142,
+        145,
+        146,
+        180,
+        181,
+        240,
+        256,
+        275,
+        31,
+        35,
+        38,
+        44,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            59381,
+            59381
+          ],
+          "old": "",
+          "new": "\r\n    unsigned short permute_tmp0;"
+        },
+        {
+          "span": [
+            59556,
+            59556
+          ],
+          "old": "",
+          "new": "permute_tmp0 = ps[snum].screen_size >= 0;\r\n    "
+        },
+        {
+          "span": [
+            59560,
+            59585
+          ],
+          "old": "ps[snum].screen_size >= 0",
+          "new": "((int)permute_tmp0)"
+        }
+      ]
+    },
+    {
+      "label": "old #6098 narrow stage 1 use(s) at token 58 as signed char",
+      "function": "displaystatus",
+      "extent": 7504,
+      "blocks": 300,
+      "bytes": 3178,
+      "footprint": [
+        101,
+        115,
+        118,
+        130,
+        131,
+        134,
+        139,
+        142,
+        145,
+        146,
+        180,
+        181,
+        240,
+        256,
+        275,
+        31,
+        35,
+        38,
+        44,
+        57,
+        58
+      ],
+      "edits": [
+        {
+          "span": [
+            59381,
+            59381
+          ],
+          "old": "",
+          "new": "\r\n    signed char permute_tmp0;"
+        },
+        {
+          "span": [
+            59556,
+            59556
+          ],
+          "old": "",
+          "new": "permute_tmp0 = ps[snum].screen_size >= 0;\r\n    "
+        },
+        {
+          "span": [
+            59560,
+            59585
+          ],
+          "old": "ps[snum].screen_size >= 0",
+          "new": "((int)permute_tmp0)"
+        }
+      ]
+    }
+  ]
+}

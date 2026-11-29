@@ -1813,4 +1813,19 @@ Each entry names the command or artefact that supports it.
   only as a trade against wait_for_players. The GAME small residues are exhausted for trace-directed spaces as
   well: the remaining ties (font-helper homes in operatefta/displayhighscores, the late scratch choice in
   update_menu_cursor) have no source lever found in 198 spaces.
+- permfix pass 2 (build/workers/permfix/{REPORT2,MEASUREMENTS2}.md; tools/msearch replaced by the measured package,
+  docs/MSEARCH_HYPOTHESES.md updated): the transformations the overnight worker had to build were measured on all
+  ELEVEN recent fixes from their pre-fix sources (all reach DOS STRICT with every protected function kept; three
+  replay an earlier witness as a stage) and on the benchmark. KEEP: `role-bindings` (one identity bound across
+  non-contiguous statements; wallfront at proposal 87 of a 480-state space, sendpacket at 3), `value-schedule`
+  (which local owns a product/sum, accumulate or inline, reuse after last read; scansector at 3, raytrace at 739,
+  getpacket at 25), `order-slots` (selected declarator positions incl. typed/array declarators; wallfront, MENUES,
+  raytrace; grouvline 81 -> 85/89), `tie-order` (a named equal-priority pair from a trace; dev e023 in 1 proposal
+  instead of 173; automatic only when exactly one simple scalar pair fits). DROP: scalar transfer through a record
+  (288 variants, no finalist), terminal-block routing (286), guard/continue (1,110), a separate witness-join
+  operator (independent `choices` sites already form the product), extent-compensating pairs for exact solving
+  (175 dev pair builds, 0 exact; kept as an opt-in block diagnostic). Automatic benchmark unchanged in solves
+  (dev 17 / 25 of 64, test 13 / 18 of 28 at 48 / 500) and 166 NT builds cheaper on dev. Every operator's README
+  entry states whether its output is NATURAL, COMPILER_STEERED or SYNTHETIC (invented aggregates, forced
+  object-word aliases and introduced volatile accesses are SYNTHETIC).
 

@@ -1,0 +1,91 @@
+{
+  "unit": "engine",
+  "targets": [
+    "wallfront"
+  ],
+  "sites": [
+    {
+      "id": "four equal-credit coordinate positions",
+      "function": "wallfront",
+      "operator": "order-slots",
+      "anchor": "long x1l1, y1l1, x2l1, y2l1, x1l2, y1l2, x2l2, y2l2;",
+      "names": [
+        "y1l1",
+        "y2l1",
+        "y1l2",
+        "x2l2"
+      ]
+    },
+    {
+      "id": "keep two directions across both side tests",
+      "function": "wallfront",
+      "operator": "role-bindings",
+      "parameters": {
+        "yd": [
+          "templong3",
+          "templong4"
+        ],
+        "xd": [
+          "templong4",
+          "templong3"
+        ],
+        "lead": [
+          "i",
+          "templong2"
+        ]
+      },
+      "regions": [
+        {
+          "old": "long templong0, templong1, templong2;",
+          "template": "long templong0, templong1, templong2, templong3, templong4;"
+        },
+        {
+          "old": "templong1 = (x1l2-x1l1)*(y2l1-y1l1) - (y1l2-y1l1)*(x2l1-x1l1);",
+          "template": "templong1 = (x1l2-x1l1)*($yd = y2l1-y1l1) - (y1l2-y1l1)*($xd = x2l1-x1l1);"
+        },
+        {
+          "old": "templong2 = (x2l2-x1l1)*(y2l1-y1l1) - (y2l2-y1l1)*(x2l1-x1l1);",
+          "template": "$lead = (x2l2-x1l1)*$yd; templong2 = $lead - $xd*(y2l2-y1l1);"
+        }
+      ],
+      "distinct": [
+        [
+          "yd",
+          "xd"
+        ]
+      ]
+    },
+    {
+      "id": "opposite endpoint",
+      "function": "wallfront",
+      "choices": [
+        {
+          "label": "exchange factors",
+          "edits": [
+            {
+              "old": "(x2l1-x1l2)*(y2l2-y1l2)",
+              "new": "(y2l2-y1l2)*(x2l1-x1l2)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "camera direction",
+      "function": "wallfront",
+      "choices": [
+        {
+          "label": "exchange factors",
+          "edits": [
+            {
+              "old": "(globalposy-y1l2)*(x2l2-x1l2)",
+              "new": "(x2l2-x1l2)*(globalposy-y1l2)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assumptions": "April determinant directions, the pre-match first-determinant and opposite-endpoint witnesses, and the four equal-credit homes localize the alternatives. Try every selected slot permutation and both direction owners.",
+  "exhaustive_limit": 200000
+}

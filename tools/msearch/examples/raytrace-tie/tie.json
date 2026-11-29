@@ -1,0 +1,24 @@
+{
+  "function": "raytrace",
+  "source_sha256": "44f57b6e2a4d082c4db8135ddaae49aae854e323d7eee51f651dba48f2879e91",
+  "ties": [
+    {
+      "names": [
+        "x3",
+        "y3"
+      ],
+      "kind": "equal home priority",
+      "savings": [
+        272,
+        272
+      ],
+      "offsets": [
+        36,
+        40
+      ],
+      "mismatch_pcs": [
+        9
+      ]
+    }
+  ]
+}

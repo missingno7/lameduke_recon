@@ -6,27 +6,13 @@
   "protect": [],
   "sites": [
     {
-      "id": "word declaration order",
+      "id": "order of two 16-bit locals",
       "function": "menutext",
-      "choices": [
-        {
-          "label": "shade first",
-          "edits": [
-            {
-              "old": "short ac;\n    short base_shade;\n    short start_x;",
-              "new": "short base_shade;\n    short ac;\n    short start_x;"
-            }
-          ]
-        },
-        {
-          "label": "start first",
-          "edits": [
-            {
-              "old": "short ac;\n    short base_shade;\n    short start_x;",
-              "new": "short start_x;\n    short ac;\n    short base_shade;"
-            }
-          ]
-        }
+      "operator": "order-slots",
+      "anchor": "short ac;\n    short base_shade;",
+      "names": [
+        "ac",
+        "base_shade"
       ]
     },
     {

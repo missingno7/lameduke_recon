@@ -18,7 +18,7 @@ from live2 import LiveMetric
 from ops2 import Splice
 from aimed import Aimed
 from search import dominates
-from spaces import Space
+from spaces import Space, read_space, editable_names
 import blockdiff as bd
 import compat2
 import nt_stage3
@@ -84,9 +84,15 @@ def confirmed(unit,text,path,az,names):
     return dict(seconds=seconds,scores=scores,strict=sorted(r["function"] for r in results if r["status"]=="STRICT"))
 
 
+def allowed_extent(spec, name, extent, base):
+    if name in spec.get("exact_extent", {}):
+        return extent == spec["exact_extent"][name]
+    return extent <= spec.get("max_extent", {}).get(name, base["scores"][name]["extent"])
+
+
 def passes(spec, row, base):
     if spec.get("minimum_blocks"):
-        return all(row["scores"][n]["blocks"]>=k and row["scores"][n]["extent"]<=spec.get("max_extent",{}).get(n,base["scores"][n]["extent"])
+        return all(row["scores"][n]["blocks"]>=k and allowed_extent(spec,n,row["scores"][n]["extent"],base)
                    for n,k in spec["minimum_blocks"].items())
     return all(row["scores"][n]["status"]=="STRICT" for n in spec["targets"])
 
@@ -103,8 +109,11 @@ def execute(spec,source,out,mode,slots,budget,complete=False,ledger=None):
         raise ValueError("minimum_blocks must set a goal for every target")
     if set(spec.get("max_extent",{}))-set(names):
         raise ValueError("max_extent must name a target")
+    for n,size in spec.get("exact_extent",{}).items():
+        if n not in spec.get("minimum_blocks",{}) or type(size) is not int or size <= 0 or size > spec.get("max_extent",{}).get(n,size):
+            raise ValueError("exact_extent requires a compatible size and a block goal for this target")
     canonical=source is None or raw==unit.source.read_bytes().decode("latin1")
-    editable=list(names) if mode=="auto" else list(dict.fromkeys([*names,*(s["function"] for s in spec["sites"])]))
+    editable=list(names) if mode=="auto" else editable_names(spec)
     hints=[]
     if mode=="auto":
         # Languages/identifiers are re-parsed on the provided source. Old offsets are never applied.
@@ -164,7 +173,21 @@ def execute(spec,source,out,mode,slots,budget,complete=False,ledger=None):
                 raise ValueError(log)
             metric=LiveMetric(az,names,data,out)
             initial=projection(data,metric)
+            for site in spec.get("sites",[]):
+                if mode == "hybrid" and site.get("operator") == "extent-pairs":
+                    witness=site["witness"]
+                    row=next((r for r in initial if r["name"] == witness["target"]),None)
+                    if row is None or (row["extent"], row["extent_expected"]) != (witness["base_extent"],witness["target_extent"]):
+                        raise ValueError("measured extents disagree with the current baseline or oracle")
             if mode=="auto":
+                # The fixture analogue already carries aligned frame and fixup observations.
+                for pair in az.object_pairs(out/"base"/"x.obj",set(names),all_funcs=True):
+                    score=base["scores"][pair.name]
+                    if score["bytes"] and score["fixups"]==0 and pair.cand_size==pair.orig_size and score["blocks"]==score["total"]:
+                        aligned=bd.pair_blocks(pair.orig,pair.cand)
+                        row=next(r for r in initial if r["name"]==pair.name)
+                        row.update(mapping=bd.renaming(pair.orig,pair.cand,aligned),fixes=0,
+                                   frame_diff=abs(bd.frame(pair.orig)["size"]-bd.frame(pair.cand)["size"]))
                 def auto():
                     singles=ops.lanes(splice,initial,hints)
                     prefix=min(96,max(8,budget//2))
@@ -268,8 +291,8 @@ def execute(spec,source,out,mode,slots,budget,complete=False,ledger=None):
                     better=order(rows)>order(initial)
                     exact=all(r["positional"]==0 and r["extent_equal"] for r in rows)
                     threshold=spec.get("minimum_blocks")
-                    hit=exact or (threshold and all(r["extent"]<=spec.get("max_extent",{}).get(r["name"],base["scores"][r["name"]]["extent"]) and len(r["matched"])>=threshold.get(r["name"],0)
-                                                      for r in rows))
+                    hit=exact or (threshold and all(allowed_extent(spec,r["name"],r["extent"],base) and len(r["matched"])>=threshold.get(r["name"],0)
+                                                    for r in rows))
                     if better and not any(score==order(rows) for score,_,_ in finalists):
                         finalists=sorted([*finalists,(order(rows),ev["attempt"],text)],reverse=True)[:2]
                     if hit and (not proofs or not any(p["success"] for p in proofs)):
@@ -337,9 +360,29 @@ def main():
     p.add_argument("--jobs",type=int,choices=range(1,17),default=4)
     p.add_argument("--attempts",type=int,default=500)
     p.add_argument("--complete",action="store_true")
+    p.add_argument("--render", metavar="I,J,...", help="write one source coordinate under --out for a later stage")
     a=p.parse_args()
+    spec=read_space(a.space)
+    if a.render is not None:
+        if a.mode != "hybrid":
+            p.error("--render requires a hypothesis space")
+        unit=Unit.live(spec["unit"])
+        source=a.source or unit.source
+        splice=Splice(source.read_bytes().decode("latin1"),editable_names(spec))
+        if splice.missing:
+            p.error(f"unparsed functions {splice.missing}")
+        space=Space(spec,splice,Aimed(replace(unit,source=source)))
+        text=space.render(tuple(int(k) for k in a.render.split(",")))
+        if text is None:
+            p.error("coordinates select overlapping source edits")
+        a.out.mkdir(parents=True,exist_ok=True)
+        dest=a.out/unit.source.name
+        with dest.open("xb") as stream:
+            stream.write(text.encode("latin1"))
+        print(dest)
+        return
     nt_stage3.install();compat2.install()
-    r=execute(load_json(a.space),a.source,a.out,a.mode,a.jobs,a.attempts,a.complete,
+    r=execute(spec,a.source,a.out,a.mode,a.jobs,a.attempts,a.complete,
               load_json(a.ledger) if a.ledger else None)
     print(r["attempts"],[(p["attempt"],p["success"],p["lost"]) for p in r["proofs"]])
 

@@ -1,0 +1,11 @@
+{
+  "stage": "send-first-low-counter-alias-position",
+  "original": "build\\workers\\hy-enginemulti\\continuation\\runs\\send-first-low-counter-alias-position\\input\\multi.c",
+  "source_sha256": "6edfe20ba4b57f66752ef359de38ae3ebe8cd57a1e3c11733524dab34f91eb50",
+  "projected_bodies": [
+    "sendpacket"
+  ],
+  "receipt": "build\\workers\\hy-enginemulti\\continuation\\runs\\send-first-low-counter-alias-position\\result.json",
+  "start_sha256": "81616f6de453a8ee627a081dc6d00a0d8015da1e23509ccdb415e6176684b6c2",
+  "witness_sha256": "e29b72a7c7a042be0603e6be7d73e4cdd8e37a0f2ea75b9cb505fc3ebd867b83"
+}

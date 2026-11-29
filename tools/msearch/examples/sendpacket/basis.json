@@ -1,0 +1,60 @@
+{
+  "unit": "multi",
+  "targets": [
+    "sendpacket"
+  ],
+  "sites": [
+    {
+      "id": "previous NT/DOS witness in sendpacket",
+      "function": "sendpacket",
+      "choices": [
+        {
+          "label": "archived pre-solve input",
+          "edits": [
+            {
+              "old": "        if (comrateoption > 0)\n",
+              "new": "        { volatile short *readcursor; if (comrateoption > 0)\n",
+              "occurrence": 0
+            },
+            {
+              "old": "        if ((kinp(*comport + 5) & 0x40) > 0 && *outbufplc != *outbufend)\n",
+              "new": "        if ((kinp(*comport + 5) & 0x40) > 0 && *(readcursor = outbufplc) != *outbufend)\n",
+              "occurrence": 0
+            },
+            {
+              "old": "            position = *outbufplc;\n",
+              "new": "            position = *readcursor;\n",
+              "occurrence": 0
+            },
+            {
+              "old": "        _enable();\n",
+              "new": "        _enable(); }\n",
+              "occurrence": 0
+            },
+            {
+              "old": "            for (i = 0; i < length; i++) messout[j++] = buffer[i];\n",
+              "new": "            /* COMPILER_STEERED. Stage the payload address and the flat IPX destination. */\n            for (i = 0; i < length; i++)\n            {\n                unsigned char *src = buffer + i;\n                long pos = j++;\n                unsigned long base = (unsigned long)messout;\n                *(volatile unsigned char *)(pos + base) = *src;\n            }\n",
+              "occurrence": 0
+            },
+            {
+              "old": "            for (i = 0; i < length; i++) messout[j++] = buffer[i];\n",
+              "new": "            for (i = 0; i < length; i++)\n            {\n                unsigned char *src = buffer + i;\n                long pos = j++;\n                unsigned long base = (unsigned long)messout;\n                *(volatile unsigned char *)(pos + base) = *src;\n            }\n",
+              "occurrence": 1
+            },
+            {
+              "old": "                messout[j++] = 255;\n",
+              "new": "                {\n                    long pos = j++;\n                    unsigned long base = (unsigned long)messout;\n                    *(volatile unsigned char *)(pos + base) = 255;\n                }\n",
+              "occurrence": 1
+            },
+            {
+              "old": "            for (i = 0; i < prevpacketlength; i++) messout[j++] = prevpacket[i];\n",
+              "new": "            for (i = 0; i < prevpacketlength; i++)\n            {\n                long pos = j++;\n                unsigned long base = (unsigned long)messout;\n                *(volatile unsigned char *)(pos + base) = prevpacket[i];\n            }\n",
+              "occurrence": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assumptions": "Independent intermediate source before send-first-low-counter-alias-position"
+}

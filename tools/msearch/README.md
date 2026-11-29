@@ -1,11 +1,11 @@
-# msearch permuter proposal
+# msearch permuter
 
 Place this directory at `tools/msearch/` in the LameDuke checkout. Run Python 3.11 or newer with the project's Capstone and pycparser installed. Keep `tools/permute/` alongside it because msearch imports its C parser, object model and guarded edits. The public commands are `run.py` for executable matching and `benchmark.py` for source/object fixtures.
 
 ```powershell
 $env:PERMUTE_WORK = (Resolve-Path build/workers/permfix).Path
-python -B tools/msearch/run.py build/workers/permfix/examples/net.json --source build/workers/permfix/history/net/start.c --out build/workers/permfix/try-net
-python -B tools/msearch/run.py build/workers/permfix/live_specs/getpacket.json --mode auto --ledger build/workers/ledger/LEDGER.json --out build/workers/permfix/try-getpacket --attempts 48 --jobs 4
+python -B tools/msearch/run.py tools/msearch/examples/net.json --source build/workers/permfix/history/net/start.c --out build/workers/permfix/try-net
+python -B tools/msearch/run.py tools/msearch/examples/getpacket.json --mode auto --ledger build/workers/ledger/LEDGER.json --out build/workers/permfix/try-getpacket --attempts 48 --jobs 4
 ```
 
 Without `PERMUTE_WORK`, scratch goes under `build/permute/msearch/`. Give concurrent invocations the same scratch root to share the DOS lock. Give each invocation its own output directory. Each NT thread has private compiler staging and TMP. The pinned project compiler wrapper supplies the toolchain and flags. An alternate source keeps the registered unit's original filename, compiler options and include directories. Use the case adapter when headers differ. It uses the fixture's own include tree.
@@ -37,3 +37,21 @@ python -B tools/msearch/benchmark.py build/workers/bench/cases test --out build/
 
 Both tiers belong to one trajectory. A fixture stops on a full-unit DOS exact result or exhaustion of retained parents. `source_prefix` is the number of first-neighbour proposals, and each tier charges distinct target extents. A prospective install must generate its own freeze before its test run. The historical run's freeze, data and case-level outcomes are under the worker's `benchmark/` directory.
 
+### Coupled operators and source review
+
+Install this full directory in place of `tools/msearch/` and the accompanying `docs/MSEARCH_HYPOTHESES.md` at the same path in the checkout. The package reads caller-supplied JSON for allocator ties and measured single edits. It uses the existing msearch compiler pool, source cache, search strategy and DOS checks. It has no worker-module dependency.
+
+| Family | Usual quality and review |
+| --- | --- |
+| `role-bindings` | NATURAL for a historically supported local holding a value across consumers. COMPILER_STEERED for forced identities, early aliases, narrowed views and assignment expressions chosen for register creation. SYNTHETIC for invented volatile-pointer stores or byte arithmetic replacing indexing of struct arrays. |
+| `value-schedule` | NATURAL for named subexpressions or ordinary accumulation. COMPILER_STEERED for overwrite/reuse or promotion choices supported solely by compiler effects. Check raw inputs, aliasing, conversions, signed overflow and purity at each use. |
+| `order-slots`, `tie-order` | NATURAL when dated declarations corroborate the ordering. Trace-directed home swaps and mixed scalar/array permutations are COMPILER_STEERED. An array travels with its full declarator and type. |
+| `extent-pairs` | Optional diagnostic for explicit block goals, including source changes in a helper. Classify each input edit. Report SYNTHETIC when the pair uses synthetic source. Full-unit verification measures the joint extent and any collateral changes. |
+| Inherited `literal`, counter/latch/subscript grids | Literal type changes and forced casts in loop tests are COMPILER_STEERED. A donor-backed ordinary loop may be NATURAL. |
+| Inherited `choices`, local materialization, declaration order and body mutators | Quality follows the supplied or selected C. Straightforward donor spellings can be NATURAL. Record the evidence for a compiler-specific staging or layout as COMPILER_STEERED. |
+
+Use the most restrictive quality of any fragment in the complete candidate, including its starting witness. Output bytes confirm code generation. They do not establish original spelling or justify changing hardware access semantics.
+
+Automatic mode adds one narrowly selected first-neighbour declaration exchange. It requires an aligned two-home residual and exactly one source-compatible scalar pair. A named trace witness supports wider searches in hybrid mode. The broad automatic variant displaced a known dev solve. Scoped arithmetic, role binding, typed layouts and witness pairing add no automatic proposal cost.
+
+See the [format reference](../../docs/MSEARCH_HYPOTHESES.md) for portable examples and staged source rendering with `--render`.

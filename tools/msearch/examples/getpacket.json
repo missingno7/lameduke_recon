@@ -1,0 +1,67 @@
+{
+  "unit": "multi",
+  "targets": [
+    "getpacket"
+  ],
+  "sites": [
+    {
+      "id": "header comparison direction",
+      "function": "getpacket",
+      "choices": [
+        {
+          "label": "read header first",
+          "edits": [
+            {
+              "old": "if (*incnt != (syncbuf[0] >> 2))",
+              "new": "if ((syncbuf[0] >> 2) != *incnt)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "successive masked fields",
+      "function": "getpacket",
+      "operator": "value-schedule",
+      "anchor": "if ((syncbuf[0] & 3) != (length & 3)) bad = 1;",
+      "definitions": [
+        {
+          "name": "wire",
+          "expression": "syncbuf[0] & 3",
+          "owners": [
+            "bits",
+            null
+          ]
+        },
+        {
+          "name": "held",
+          "expression": "$wire",
+          "owners": [
+            "wirebits",
+            null
+          ],
+          "forms": [
+            "$wire",
+            "(unsigned char)$wire",
+            "(short)$wire"
+          ]
+        },
+        {
+          "name": "local",
+          "expression": "length & 3",
+          "owners": [
+            "bits",
+            null
+          ]
+        }
+      ],
+      "sinks": [
+        "if ($held != $local) bad = 1;"
+      ],
+      "before": "{ short bits; long wirebits; ",
+      "after": " }"
+    }
+  ],
+  "assumptions": "The earlier wire and length loads have a low-word/byte promotion disagreement; compare upper-header direction, separate owners, one recycled short and three widening forms.",
+  "exhaustive_limit": 200000
+}

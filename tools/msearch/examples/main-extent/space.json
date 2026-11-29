@@ -1,0 +1,25 @@
+{
+  "unit": "game_game",
+  "targets": [
+    "main"
+  ],
+  "minimum_blocks": {
+    "main": 304
+  },
+  "max_extent": {
+    "main": 7472
+  },
+  "sites": [
+    {
+      "id": "offsetting measured sizes",
+      "function": "main",
+      "operator": "extent-pairs",
+      "witness": "singles.json",
+      "limit": 96
+    }
+  ],
+  "assumptions": "All archived singles in this translation unit with a relevant residual footprint and nonzero target-size change.",
+  "exact_extent": {
+    "main": 7472
+  }
+}

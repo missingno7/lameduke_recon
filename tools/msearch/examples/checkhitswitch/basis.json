@@ -1,0 +1,66 @@
+{
+  "unit": "game_sector",
+  "targets": [
+    "checkhitswitch"
+  ],
+  "sites": [
+    {
+      "id": "previous NT/DOS witness in operateactivators",
+      "function": "operateactivators",
+      "choices": [
+        {
+          "label": "archived pre-solve input",
+          "edits": [
+            {
+              "old": "            struct spritetype *activator = &sprite[i];\n",
+              "new": "            long sect = sprite[i].sectnum;\n",
+              "occurrence": 0
+            },
+            {
+              "old": "            sector[activator->sectnum].lotag ^= 0x4000;\n",
+              "new": "            sector[sect].lotag ^= 0x4000;\n",
+              "occurrence": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "previous NT/DOS witness in cheatkeys",
+      "function": "cheatkeys",
+      "choices": [
+        {
+          "label": "archived pre-solve input",
+          "edits": [
+            {
+              "old": "        if (syncbits[snum] & SB_STEROIDS) {\n",
+              "new": "        unsigned char gm;\n        if (syncbits[snum] & SB_STEROIDS) {\n",
+              "occurrence": 0
+            },
+            {
+              "old": "            unsigned char gm = ps[snum].gm;\n",
+              "new": "            gm = ps[snum].gm;\n",
+              "occurrence": 0
+            },
+            {
+              "old": "            unsigned char gm = ps[snum].gm;\n",
+              "new": "            gm = ps[snum].gm;\n",
+              "occurrence": 1
+            },
+            {
+              "old": "            unsigned char scuba_flags = ps[snum].gm;\n",
+              "new": "            gm = ps[snum].gm;\n",
+              "occurrence": 0
+            },
+            {
+              "old": "            ps[snum].gm = scuba_flags | MODE_MENU;\n",
+              "new": "            ps[snum].gm = gm | MODE_MENU;\n",
+              "occurrence": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assumptions": "Independent intermediate source before s11-ties"
+}

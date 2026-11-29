@@ -1,13 +1,44 @@
 """Evidence-driven additions to msearch's existing body catalogue."""
 from collections import defaultdict
-from itertools import product, zip_longest
+from itertools import combinations, product, zip_longest
 import re
 
 from body_parser import Source, within_body
 from c_subset import Unsupported
 from mutate import op
 from ops2 import Operators
-from transforms import replacement
+from transforms import decl_runs, replacement
+
+
+def two_home_residual(row):
+    mapping = row.get("mapping", {})
+    return (mapping.get("slot_moves") == 2 and not mapping.get("slot_conflicts")
+            and not mapping.get("reg_conflicts") and not mapping.get("reg_map")
+            and row.get("frame_diff") == 0 and row.get("fixes") == 0
+            and len(row.get("matched", ())) == row.get("blocks") and row.get("diff", 0) > 0)
+
+
+def home_swaps(fun):
+    """Two uninitialized scalar slots of the same type in one declaration run."""
+    source = fun.src
+    candidates = []
+    for run in decl_runs(fun):
+        groups = defaultdict(list)
+        for decl in run:
+            if not re.fullmatch(r"(?:(?:unsigned|signed) )?(?:char|short|int|long)", decl.spec):
+                continue
+            names = [source.values[i] for i in decl.names]
+            if not names or "".join(source.values[decl.stmt.a:decl.stmt.b]) != decl.spec.replace(" ", "") + ",".join(names) + ";":
+                continue
+            groups[decl.spec].extend((i, decl.stmt.a) for i in decl.names)
+        for entries in groups.values():
+            for (a, ga), (b, gb) in combinations(entries, 2):
+                left, right = source.values[a], source.values[b]
+                edit = op("home-exchange", left+" / "+right, replacement(source,a,a+1,right),
+                          replacement(source,b,b+1,left))
+                candidates.append(((len(entries), ga!=gb, b-a, a), edit))
+    for _, edit in sorted(candidates, key=lambda item:item[0])[:8]:
+        yield edit
 
 
 def literal_forms(spelling):
@@ -104,7 +135,18 @@ class Aimed(Operators):
         home = any(r.get("mapping", {}).get("slot_moves", 0) for r in grade)
         preferred = ("merge", "inline", "decl-order", "split") if home else ("inline", "merge", "loop", "operand")
         groups = defaultdict(list)
+        suspect = {row["name"] for row in grade if two_home_residual(row)}
         for i, (name, body) in enumerate(zip(splice.names, splice.initial)):
+            if name in suspect:
+                try:
+                    fun = Source(body, *self.context[:4], typedefs=self.context[4]).function(name)
+                    # An unexplained home exchange identifies no particular two
+                    # locals if several type-compatible swaps fit the source.
+                    swaps=list(home_swaps(fun))
+                    if len(swaps)==1:
+                        yield i, swaps[0]
+                except Unsupported:
+                    pass
             for e in self.extra(name, body):
                 groups[0, name, e.kind].append((i,e))
             for e in self.variations(name, body):

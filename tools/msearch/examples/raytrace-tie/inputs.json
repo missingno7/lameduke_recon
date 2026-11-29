@@ -1,0 +1,11 @@
+{
+  "stage": "ray-correct-wall-words-and-final-origin-pair",
+  "original": "build\\workers\\hy-enginemulti\\continuation\\runs\\ray-correct-wall-words-and-final-origin-pair\\input\\ENGINE.C",
+  "source_sha256": "89526f2a4730756c62f767bc805bd4a1171ef2162c5788bf1e68621118f5268c",
+  "projected_bodies": [
+    "raytrace"
+  ],
+  "receipt": "build\\workers\\hy-enginemulti\\continuation\\runs\\ray-correct-wall-words-and-final-origin-pair\\result.json",
+  "start_sha256": "9859384637bb3fea19aa997b14df6bfa37cb1ae9dbfe40e94c6248490b8877cc",
+  "witness_sha256": "44f57b6e2a4d082c4db8135ddaae49aae854e323d7eee51f651dba48f2879e91"
+}

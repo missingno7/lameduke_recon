@@ -1,0 +1,288 @@
+{
+  "unit": "game_sector",
+  "targets": [
+    "checkhitswitch"
+  ],
+  "sites": [
+    {
+      "id": "wall-only declarations in checkhitswitch",
+      "function": "checkhitswitch",
+      "choices": [
+        {
+          "label": "wall index in loop",
+          "edits": [
+            {
+              "old": "short i;\n    long displacement;\n    short lotag;\n    short j;",
+              "new": "short i;\n    long displacement;\n    short lotag;"
+            },
+            {
+              "old": "j = animwall[i].wallnum;",
+              "new": "short j;\n        j = animwall[i].wallnum;"
+            }
+          ]
+        },
+        {
+          "label": "wall index initialized",
+          "edits": [
+            {
+              "old": "short i;\n    long displacement;\n    short lotag;\n    short j;",
+              "new": "short i;\n    long displacement;\n    short lotag;"
+            },
+            {
+              "old": "j = animwall[i].wallnum;",
+              "new": "short j = animwall[i].wallnum;"
+            }
+          ]
+        },
+        {
+          "label": "wall offset in loop",
+          "edits": [
+            {
+              "old": "short i;\n    long displacement;\n    short lotag;\n    short j;",
+              "new": "short i, lotag, j;"
+            },
+            {
+              "old": "j = animwall[i].wallnum;",
+              "new": "long displacement;\n        j = animwall[i].wallnum;"
+            }
+          ]
+        },
+        {
+          "label": "both wall locals inside",
+          "edits": [
+            {
+              "old": "short i;\n    long displacement;\n    short lotag;\n    short j;",
+              "new": "short i, lotag;"
+            },
+            {
+              "old": "j = animwall[i].wallnum;",
+              "new": "long displacement;\n        short j = animwall[i].wallnum;"
+            }
+          ]
+        },
+        {
+          "label": "index before offset inside",
+          "edits": [
+            {
+              "old": "short i;\n    long displacement;\n    short lotag;\n    short j;",
+              "new": "short i, lotag;"
+            },
+            {
+              "old": "j = animwall[i].wallnum;",
+              "new": "short j;\n        long displacement;\n        j = animwall[i].wallnum;"
+            }
+          ]
+        },
+        {
+          "label": "tag before cursor",
+          "edits": [
+            {
+              "old": "short i;\n    long displacement;\n    short lotag;\n    short j;",
+              "new": "short lotag, i;"
+            },
+            {
+              "old": "j = animwall[i].wallnum;",
+              "new": "short j;\n        long displacement;\n        j = animwall[i].wallnum;"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lifetime of bound locked sector",
+      "function": "operateactivators",
+      "choices": [
+        {
+          "label": "long function",
+          "edits": [
+            {
+              "old": "short i;",
+              "new": "long sect;\n    short i;"
+            },
+            {
+              "old": "long sect = sprite[i].sectnum;",
+              "new": "sect = sprite[i].sectnum;"
+            }
+          ]
+        },
+        {
+          "label": "long iteration",
+          "edits": [
+            {
+              "old": "while (i >= 0) {",
+              "new": "while (i >= 0) {\n        long sect;"
+            },
+            {
+              "old": "long sect = sprite[i].sectnum;",
+              "new": "sect = sprite[i].sectnum;"
+            }
+          ]
+        },
+        {
+          "label": "long guard",
+          "edits": [
+            {
+              "old": "if (sprite[i].lotag == low) {",
+              "new": "if (sprite[i].lotag == low) {\n        long sect;"
+            },
+            {
+              "old": "long sect = sprite[i].sectnum;",
+              "new": "sect = sprite[i].sectnum;"
+            }
+          ]
+        },
+        {
+          "label": "int function",
+          "edits": [
+            {
+              "old": "short i;",
+              "new": "int sect;\n    short i;"
+            },
+            {
+              "old": "long sect = sprite[i].sectnum;",
+              "new": "sect = sprite[i].sectnum;"
+            }
+          ]
+        },
+        {
+          "label": "int iteration",
+          "edits": [
+            {
+              "old": "while (i >= 0) {",
+              "new": "while (i >= 0) {\n        int sect;"
+            },
+            {
+              "old": "long sect = sprite[i].sectnum;",
+              "new": "sect = sprite[i].sectnum;"
+            }
+          ]
+        },
+        {
+          "label": "int guard",
+          "edits": [
+            {
+              "old": "if (sprite[i].lotag == low) {",
+              "new": "if (sprite[i].lotag == low) {\n        int sect;"
+            },
+            {
+              "old": "long sect = sprite[i].sectnum;",
+              "new": "sect = sprite[i].sectnum;"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forcefield wall subscript lifetime",
+      "function": "operateforcefields",
+      "choices": [
+        {
+          "label": "wall local initialized",
+          "edits": [
+            {
+              "old": "short i, p;",
+              "new": "short p;"
+            },
+            {
+              "old": "i = animwall[p].wallnum;",
+              "new": "short i = animwall[p].wallnum;"
+            }
+          ]
+        },
+        {
+          "label": "wall local assigned",
+          "edits": [
+            {
+              "old": "short i, p;",
+              "new": "short p;"
+            },
+            {
+              "old": "i = animwall[p].wallnum;",
+              "new": "short i;\n        i = animwall[p].wallnum;"
+            }
+          ]
+        },
+        {
+          "label": "both locals reversed",
+          "edits": [
+            {
+              "old": "short i, p;",
+              "new": "short p, i;"
+            }
+          ]
+        },
+        {
+          "label": "promoted wall local",
+          "edits": [
+            {
+              "old": "short i, p;",
+              "new": "short p;"
+            },
+            {
+              "old": "i = animwall[p].wallnum;",
+              "new": "long i = animwall[p].wallnum;"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "master cursor creation and loop",
+      "function": "operatemasterswitches",
+      "choices": [
+        {
+          "label": "initial value at declaration",
+          "edits": [
+            {
+              "old": "short i;",
+              "new": "short i = headspritestat[STAT_ACTOR];"
+            },
+            {
+              "old": "for (i = headspritestat[STAT_ACTOR]; i >= 0;\n         i = *(short *)((char *)&nextspritestat + ((long)i + i)))",
+              "new": "for (; i >= 0;\n         i = *(short *)((char *)&nextspritestat + ((long)i + i)))"
+            }
+          ]
+        },
+        {
+          "label": "explicit latch",
+          "edits": [
+            {
+              "old": "for (i = headspritestat[STAT_ACTOR]; i >= 0;\n         i = *(short *)((char *)&nextspritestat + ((long)i + i)))",
+              "new": "i = headspritestat[STAT_ACTOR];\n    while (i >= 0) {"
+            },
+            {
+              "old": "            sprite[i].yvel = 1;",
+              "new": "            sprite[i].yvel = 1;\n        i = *(short *)((char *)&nextspritestat + ((long)i + i));\n    }"
+            }
+          ]
+        },
+        {
+          "label": "test channel before texture",
+          "edits": [
+            {
+              "old": "sprite[i].picnum == MASTERSWITCH && sprite[i].lotag == low",
+              "new": "sprite[i].lotag == low && sprite[i].picnum == MASTERSWITCH"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assumptions": "Fresh paired traces show that temp 115 (conversion) and 116 (scale) keep savings 564 and use ECX only if 116 visits first. Try moving the creation of existing live values in three inline helpers and wall-scan locals while leaving the 405/406 expressions intact. The two-byte parent has the correct table layout. Original four scope families from before the first exact candidate.",
+  "exhaustive_limit": 200000,
+  "protect": [
+    "activatewarpelevators",
+    "allignwarpelevators",
+    "animatecamsprite",
+    "animatewalls",
+    "checkcursectnums",
+    "checkhitceiling",
+    "checkhitwall",
+    "doanimations",
+    "findplayer",
+    "getanimationgoal",
+    "operateforcefields",
+    "operatemasterswitches",
+    "setanimation"
+  ]
+}

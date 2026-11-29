@@ -1,0 +1,182 @@
+{
+  "unit": "engine",
+  "targets": [
+    "raytrace"
+  ],
+  "sites": [
+    {
+      "id": "tied origin and endpoint slots",
+      "function": "raytrace",
+      "operator": "order-slots",
+      "anchor": "long side, x2, x1, x3, x4, y1, y2, y3, y4, bot, topu, nintx, ninty;",
+      "names": [
+        "x1",
+        "x3",
+        "y1",
+        "y3"
+      ],
+      "orders": [
+        [
+          "y1",
+          "y3",
+          "x1",
+          "x3"
+        ],
+        [
+          "y1",
+          "x3",
+          "x1",
+          "y3"
+        ]
+      ]
+    },
+    {
+      "id": "names for true crossing and word predicate",
+      "function": "raytrace",
+      "choices": [
+        {
+          "label": "separate scalar owners",
+          "edits": [
+            {
+              "old": "short z, hitwall;",
+              "new": "short z, hitwall, nearer;"
+            },
+            {
+              "old": "long templong2, templong1, templong3, templong4, cnt;",
+              "new": "long dx, dy, product;\n\tlong templong2, templong1, templong3, templong4, cnt;"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "earlier correction owners",
+      "function": "raytrace",
+      "operator": "value-schedule",
+      "anchor": "templong1 = (x2-x1)*(y3-y1) - (x3-x1)*(y2-y1);",
+      "definitions": [
+        {
+          "name": "lead",
+          "expression": "(x2-x1)*(y3-y1)",
+          "owners": [
+            "templong1"
+          ]
+        },
+        {
+          "name": "fx",
+          "expression": "x3-x1",
+          "owners": [
+            "dx",
+            "dy"
+          ]
+        },
+        {
+          "name": "fy",
+          "expression": "y2-y1",
+          "owners": [
+            "dy",
+            "dx"
+          ]
+        }
+      ],
+      "sinks": [
+        "templong1 -= $fx*$fy;"
+      ]
+    },
+    {
+      "id": "third leading product",
+      "function": "raytrace",
+      "operator": "value-schedule",
+      "anchor": "templong3 = (x4-x3)*(y1-y3) - (x1-x3)*(y4-y3);",
+      "definitions": [
+        {
+          "name": "lead",
+          "expression": "(x4-x3)*(y1-y3)",
+          "owners": [
+            "product",
+            "templong3"
+          ]
+        }
+      ],
+      "sinks": [
+        "templong3 = $lead - (x1-x3)*(y4-y3);"
+      ]
+    },
+    {
+      "id": "retry factor lifetimes",
+      "function": "raytrace",
+      "operator": "value-schedule",
+      "anchor": "side = (x2-x1)*(ninty-y1) - (nintx-x1)*(y2-y1);",
+      "definitions": [
+        {
+          "name": "lx",
+          "expression": "x2-x1",
+          "owners": [
+            "dx",
+            "dy"
+          ]
+        },
+        {
+          "name": "ly",
+          "expression": "ninty-y1",
+          "owners": [
+            "dy",
+            "dx"
+          ]
+        },
+        {
+          "name": "left",
+          "expression": "$lx*$ly",
+          "owners": [
+            "product"
+          ]
+        },
+        {
+          "name": "rx",
+          "expression": "nintx-x1",
+          "owners": [
+            "dx",
+            "dy"
+          ]
+        },
+        {
+          "name": "ry",
+          "expression": "y2-y1",
+          "owners": [
+            "dy",
+            "dx"
+          ]
+        }
+      ],
+      "sinks": [
+        "side = $left - $rx*$ry;"
+      ]
+    },
+    {
+      "id": "word-valued comparisons",
+      "function": "raytrace",
+      "operator": "role-bindings",
+      "parameters": {
+        "cast": [
+          "(short)",
+          "(int)"
+        ],
+        "flag": [
+          "nearer"
+        ]
+      },
+      "regions": [
+        {
+          "old": "for (z=0;z<clipnum;z++)",
+          "template": "for (z=0; $cast(z<clipnum);z++)"
+        },
+        {
+          "old": "if (klabs(x3-nintx)+klabs(y3-ninty) < klabs(x3 - *intx)+klabs(y3 - *inty))",
+          "template": "$flag = (klabs(x3-nintx)+klabs(y3-ninty) < klabs(x3 - *intx)+klabs(y3 - *inty)); if ($flag)"
+        }
+      ]
+    }
+  ],
+  "assumptions": "Ray-eight predates the exact result. Keep its temporary creation position, compare its selected four coordinates and the competing x3/y3 map from the native 272-credit pair; start from the commit parent and independently vary every arithmetic and word-flag factor.",
+  "exhaustive_limit": 200000
+}

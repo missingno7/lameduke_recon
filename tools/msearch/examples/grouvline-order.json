@@ -1,0 +1,64 @@
+{
+  "unit": "engine",
+  "targets": [
+    "grouvline"
+  ],
+  "minimum_blocks": {
+    "grouvline": 85
+  },
+  "max_extent": {
+    "grouvline": 2169
+  },
+  "sites": [
+    {
+      "id": "indexed array home orders",
+      "function": "grouvline",
+      "operator": "order-slots",
+      "names": [
+        "dir",
+        "dist",
+        "dinc",
+        "grid"
+      ],
+      "anchor": "short dir[2], index;\n\t/* COMPILER_STEERED. This declaration order puts dist, dinc, incr and grid\n\t   at ESP+08h, +10h, +18h and +20h in the traversal loops. */\n\tlong pinc, dist[2], dinc[2], grid[2], p, lastdist;\n\tlong gx, gy, incr[2], tempx, tempy, x1, y1, y2, x2, sty, stx, cnt, dend;\n\tlong zoffs, heibufoffs, tilebufoffs, they, um, dm, zx, dat, col;",
+      "orders": [
+        [
+          "dist",
+          "dir",
+          "dinc",
+          "grid"
+        ],
+        [
+          "dist",
+          "dinc",
+          "dir",
+          "grid"
+        ],
+        [
+          "dir",
+          "grid",
+          "dist",
+          "dinc"
+        ],
+        [
+          "grid",
+          "dinc",
+          "dir",
+          "dist"
+        ],
+        [
+          "grid",
+          "dinc",
+          "dist",
+          "dir"
+        ],
+        [
+          "grid",
+          "dir",
+          "dist",
+          "dinc"
+        ]
+      ]
+    }
+  ]
+}

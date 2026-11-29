@@ -1,0 +1,57 @@
+{
+  "unit": "multi",
+  "targets": [
+    "sendpacket"
+  ],
+  "sites": [
+    {
+      "id": "first narrow use of a zero counter",
+      "function": "sendpacket",
+      "operator": "role-bindings",
+      "parameters": {
+        "master": [
+          "i",
+          "position"
+        ],
+        "view": [
+          "",
+          "(unsigned char)",
+          "(short)"
+        ]
+      },
+      "regions": [
+        {
+          "old": "outcnt = 0;",
+          "template": "{ $master = 0; outcnt = $view$master; }"
+        }
+      ]
+    }
+  ],
+  "assumptions": "The three-byte pre-match cursor and IPX copy witness places the first byte alias too late. The reset provides a real zero for a candidate scalar and its low view.",
+  "exhaustive_limit": 200000,
+  "protect": [
+    "allocbicom",
+    "comhandler",
+    "comoff",
+    "comon",
+    "comsend",
+    "convalloc32",
+    "getcrc",
+    "getoutputcirclesize",
+    "initcrc",
+    "initmultiplayers",
+    "installbicomhandlers",
+    "nethandler",
+    "netinitconnection",
+    "netoff",
+    "neton",
+    "netsend",
+    "netuninitconnection",
+    "processreservedmessage",
+    "sendlogoff",
+    "sendlogon",
+    "simulateint",
+    "uninitmultiplayers",
+    "uninstallbicomhandlers"
+  ]
+}
