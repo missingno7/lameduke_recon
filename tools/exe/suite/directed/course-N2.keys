@@ -1,0 +1,10 @@
+2900 keydown u
+3100 keyup u
+42900 key f12
+43600 keydown esc
+43850 keyup esc
+44600 keydown q
+45600 keyup q
+46300 keydown enter
+46800 keyup enter
+47800 exit

@@ -1,0 +1,358 @@
+{
+ "0": {
+  "shipped": "MYDEMO_0.DMO",
+  "sha256": "b2f4558dc5de15036703afc6f92c6f5309212f35869155ef0f844836bfa51e33"
+ },
+ "1": {
+  "shipped": "MYDEMO_1.DMO",
+  "sha256": "4a86b3eb57f51bc3d943cdcc5831d0a7cf821c974dc9d8a7f77b8ca03aa5fcf7"
+ },
+ "2": {
+  "shipped": "MYDEMO_2.DMO",
+  "sha256": "11b7aba64d863a29683d71f4be8a98674d4858476bd0fce5381ccdd9b113e4fc"
+ },
+ "3": {
+  "shipped": "MYDEMO_3.DMO",
+  "sha256": "bb64d4d05296c03495c63ee730c521bc119ddb7f5a632c3ff2508323a8573bd7"
+ },
+ "4": {
+  "shipped": "MYDEMO_4.DMO",
+  "sha256": "2e1904d02b4d8adf92664948fb08c2c3e6f01e314f45b349b4e186dfd337aa59"
+ },
+ "5": {
+  "shipped": "MYDEMO_5.DMO",
+  "sha256": "e6abbfb25d362076d5e06a80ca4b333119776975c38d7fde776b4cea87727e07"
+ },
+ "6": {
+  "shipped": "MYDEMO_6.DMO",
+  "sha256": "74a357424bc08da46d886576312a2397f05f24838bf18f9f5de490c59ff0ad3f"
+ },
+ "7": {
+  "shipped": "MYDEMO_7.DMO",
+  "sha256": "dc9dec5ed2187879654519a87f89cc13f8d75199c4593718da797cefe8fb4777"
+ },
+ "L1": {
+  "map": "L1",
+  "keys": "L1.keys",
+  "native_sha256": "8c629776fc9f805aaf435075efeeac7c9f66b2d52ab40ece2f7fcb56930959c5",
+  "args": "/d /v1 /l1 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "L1.items": {
+  "map": "L1",
+  "keys": "L1.items.keys",
+  "native_sha256": "eb613a6bf656e26fec918437352c7e9fc8bbc15acc0217b1c374aa4271191978",
+  "args": "/d /v1 /l1 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "L1.route": {
+  "map": "L1",
+  "keys": "L1.route.keys",
+  "native_sha256": "6f8e89de04062d011039f08fcb2843fb7d287f9c7502b8a6532a042a3b7593e5",
+  "args": "/d /v1 /l1 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "L2": {
+  "map": "L2",
+  "keys": "L2.keys",
+  "native_sha256": "e160bd7a2ae98199402783970742b53aa73a4ad14b6da1b45390bb10ce5fafa0",
+  "args": "/d /v1 /l2 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "L2.route": {
+  "map": "L2",
+  "keys": "L2.route.keys",
+  "native_sha256": "b19577e698bd369319c4f64f2623cb208ecce60bca8e18d38b0b218d81724759",
+  "args": "/d /v1 /l2 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "L3": {
+  "map": "L3",
+  "keys": "L3.keys",
+  "native_sha256": "bfb91e607117a9a5b7cc924da056007e9d45361c893f7ecd4fcc68e43b83791f",
+  "args": "/d /v1 /l3 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "L3.route": {
+  "map": "L3",
+  "keys": "L3.route.keys",
+  "native_sha256": "33629d43d23a2f771443d2348cab0d313c46f12d057d9bef0856d7cdaaecf205",
+  "args": "/d /v1 /l3 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "L4": {
+  "map": "L4",
+  "keys": "L4.keys",
+  "native_sha256": "0052c96a4481eecca7d7acf785c0975e106d8f2540a94e3c9ad2794e1b9616ca",
+  "args": "/d /v1 /l4 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "L5": {
+  "map": "L5",
+  "keys": "L5.keys",
+  "native_sha256": "58bc118fb5cad56b9a2576fb357ffc882f9686cabe9e510eb7cf7cd0257a7c16",
+  "args": "/d /v1 /l5 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "L6": {
+  "map": "L6",
+  "keys": "L6.keys",
+  "native_sha256": "fd144b2fc1b9488d4b9a0051e621ce526e81837ca808983db3552eab91443777",
+  "args": "/d /v1 /l6 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "L7": {
+  "map": "L7",
+  "keys": "L7.keys",
+  "native_sha256": "fed250d405b4fd6f3a679ef061aecff4d4f703243160bb14eb3060b965111ce9",
+  "args": "/d /v1 /l7 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "L7.score": {
+  "map": "L7",
+  "keys": "L7.score.keys",
+  "native_sha256": "34b2a2f6ff9a82927759f61acf61e8463063b9a970d3d5f7293b751bb4881159",
+  "args": "/d /v1 /l7 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "L8": {
+  "map": "L8",
+  "keys": "L8.keys",
+  "native_sha256": "2a6d33331873874ec76ed208dbe16f7a10f752900edb653587c05e71a076cb97",
+  "args": "/d /v1 /l8 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "M1": {
+  "map": "M1",
+  "keys": "M1.keys",
+  "native_sha256": "b215bc3aa89684f0b6644e2ee85bd34ccf62406b1ca794537624593c8715e0cd",
+  "args": "/d /v2 /l1 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "M2": {
+  "map": "M2",
+  "keys": "M2.keys",
+  "native_sha256": "c1c6e369c65570849b3b7eaad4f0e7fbe4fe0926af1ebd88148940d4bc25758d",
+  "args": "/d /v2 /l2 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "M3": {
+  "map": "M3",
+  "keys": "M3.keys",
+  "native_sha256": "c63861797006b1fb82cb3f1d936789c03dd8e1c5dfb69283a777e2aa7800e8f0",
+  "args": "/d /v2 /l3 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "M4": {
+  "map": "M4",
+  "keys": "M4.keys",
+  "native_sha256": "74a893b110f1030589a790ceb93e23985d553cbd1f9129b625efc0facda20504",
+  "args": "/d /v2 /l4 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "M5": {
+  "map": "M5",
+  "keys": "M5.keys",
+  "native_sha256": "dcc2f776e988831ad130ff4d4c848feaa41821d42bfe1a6cb4dfb0ccdee50083",
+  "args": "/d /v2 /l5 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "M6": {
+  "map": "M6",
+  "keys": "M6.keys",
+  "native_sha256": "9d7172b2d810ec7af68f86ef8c97fd6b4b2cde56a2b71321067756e8d0954c8b",
+  "args": "/d /v2 /l6 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "M6.route": {
+  "map": "M6",
+  "keys": "M6.route.keys",
+  "native_sha256": "63524b9dded95cb082cee192b5b222d24a1eac0014c422035b2a9b73d01a063f",
+  "args": "/d /v2 /l6 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "M7": {
+  "map": "M7",
+  "keys": "M7.keys",
+  "native_sha256": "47fbf45417405f8ebd91fc441ceba23d476a32d3661256e4873f75c007fcc2ab",
+  "args": "/d /v2 /l7 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "N1": {
+  "map": "N1",
+  "keys": "N1.keys",
+  "native_sha256": "593f8d7246cd12150ba0ca77fd5832cd3abaeb328f9b5e205c2df334dcf94ef6",
+  "args": "/d /v3 /l1 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "N1.route": {
+  "map": "N1",
+  "keys": "N1.route.keys",
+  "native_sha256": "6bbb92326490915b87ee409f9a9fdef802cc9d783925dd5d4dba788796f37d77",
+  "args": "/d /v3 /l1 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "N2": {
+  "map": "N2",
+  "keys": "N2.keys",
+  "native_sha256": "14f792423399d48e3b312fb1424940ee1ef3dc12035f96cbed92f4cc08861a60",
+  "args": "/d /v3 /l2 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "N2.route": {
+  "map": "N2",
+  "keys": "N2.route.keys",
+  "native_sha256": "2f36f6ca4cb477f882c7dd9755530af4e2797a7747290a942c29dff9cdedec03",
+  "args": "/d /v3 /l2 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "N3": {
+  "map": "N3",
+  "keys": "N3.keys",
+  "native_sha256": "f42f278a153166ee20fcd87c9653b0f274b8cc4694469d7d683eeeae430cb6ae",
+  "args": "/d /v3 /l3 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "N4": {
+  "map": "N4",
+  "keys": "N4.keys",
+  "native_sha256": "291403bffb0103742c7c972af513e573cad84d75197b617b86cc7f1b4dfe0933",
+  "args": "/d /v3 /l4 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "N4.route": {
+  "map": "N4",
+  "keys": "N4.route.keys",
+  "native_sha256": "b0bc05a8307b3703636e6545e3bcd9122778b59773f03ca1b39442a553025a2e",
+  "args": "/d /v3 /l4 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "N5": {
+  "map": "N5",
+  "keys": "N5.keys",
+  "native_sha256": "90bde58776857309e12ab9bc136b34b842af3d4f81dd292c9017d6ff0be3aa75",
+  "args": "/d /v3 /l5 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "N5.route": {
+  "map": "N5",
+  "keys": "N5.route.keys",
+  "native_sha256": "3f9fc6b75dd517e1a56e336952e373bc4e407e0d8e80e86ac7007dfaf82aaca3",
+  "args": "/d /v3 /l5 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "N6": {
+  "map": "N6",
+  "keys": "N6.keys",
+  "native_sha256": "d75f12567f67c97db1ba420ab63ab5dc97c9249673e96b22e3c7b2b81077e9e7",
+  "args": "/d /v3 /l6 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "N7": {
+  "map": "N7",
+  "keys": "N7.keys",
+  "native_sha256": "380bb8e6688c3b039666937a30141476c9ba1fef9e8385d984aeafd7930e6b47",
+  "args": "/d /v3 /l7 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "N8": {
+  "map": "N8",
+  "keys": "N8.keys",
+  "native_sha256": "46d10f278250677dbc7a2d113d75419a6ce95a7f7caad0da240dcaeaa071a496",
+  "args": "/d /v3 /l8 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "O1": {
+  "map": "O1",
+  "keys": "O1.keys",
+  "native_sha256": "1589994b1a5511acf3e598a8efd384b3f2b78d1a29d28c8d50bbd1c147a8c9a7",
+  "args": "/d /v4 /l1 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "O1.route": {
+  "map": "O1",
+  "keys": "O1.route.keys",
+  "native_sha256": "51d2f6a85bb909a90919225b891b0bf5d43b027db319ef4cbae64363a0e6b47f",
+  "args": "/d /v4 /l1 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "O2": {
+  "map": "O2",
+  "keys": "O2.keys",
+  "native_sha256": "8d28588d7b6e2c5257effdf9a1f8668071da417275bfd9bc615783307c470c87",
+  "args": "/d /v4 /l2 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "O3": {
+  "map": "O3",
+  "keys": "O3.keys",
+  "native_sha256": "ecf95056362cf2a7264420fbb1e8bcd84f983fd2ddd489dd169a078ed74dc5e1",
+  "args": "/d /v4 /l3 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "O4": {
+  "map": "O4",
+  "keys": "O4.keys",
+  "native_sha256": "141d070a68df3701e86b2c0b3c872181c7258d0ea7eee8b27e34ff1ad80dc120",
+  "args": "/d /v4 /l4 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {}
+ },
+ "WAR1": {
+  "map": "WAR1",
+  "keys": "WAR1.keys",
+  "native_sha256": "fe414bf9ae0d9647f348523974843296cf0f0fdbb2c3f747c3a92a5297858133",
+  "args": "/d /v1 /l1 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {
+   "L1.MAP": "988b2c94ad9d789fa013be589c6c9090a9a7854c63add6ce317e0fff4c190b8e"
+  }
+ },
+ "WAR2": {
+  "map": "WAR2",
+  "keys": "WAR2.keys",
+  "native_sha256": "45ab374b02c713b81d4b23d0b241f38fbe489ec115d7a211435e057b34e737f1",
+  "args": "/d /v1 /l1 /s2 /r",
+  "setup": "000000010000c8d0cbcd369d1d391e2c4e4a9c1c0d0c0f",
+  "aliases": {
+   "L1.MAP": "3b82ffaedccbaf0f0e042caf6cfc90c71dafdbd7ddd280613b1916b5cf2d1d7f"
+  }
+ }
+}

@@ -1,0 +1,18 @@
+3000 key f12
+3200 keydown up
+3370 keydown lctrl
+3800 key space
+3970 keyup lctrl
+4070 keyup up
+4170 keydown right
+4450 keyup right
+4500 key a
+4850 key esc
+5350 key f12
+5550 keydown q
+7400 keyup q
+7750 keydown enter
+8350 keyup enter
+8650 keydown esc
+9450 keyup esc
+10000 exit

@@ -1,0 +1,213 @@
+{
+ "course-N2": {
+  "map": "N2",
+  "native_sha256": "ca763fa485191b70582b4fd3e7e780c854d956249abc0ecf0bfb284f4591f7a6",
+  "keys": "course-N2.keys",
+  "course": "course-N2.json"
+ },
+ "flight-L2": {
+  "map": "L2",
+  "native_sha256": "7be147aa61c8bdb70182adfa5ba76699c53800357d321e7ff5ac4cab410e6770",
+  "keys": "flight-L2.keys",
+  "course": "flight-L2.json"
+ },
+ "flight-O1": {
+  "map": "O1",
+  "native_sha256": "65b11803f3897f1206d2e8eb04387b269a31bb6b1d8556ea91b417e7629c7fa0",
+  "keys": "flight-O1.keys",
+  "course": "flight-O1.json"
+ },
+ "L2-slime-gate": {
+  "map": "L2",
+  "native_sha256": "64d3cc85d33e61c3df65861a3726eed4754a3b67c0564dea3548b1d53b025141",
+  "keys": "L2-slime-gate.keys",
+  "course": "L2-slime-gate.json"
+ },
+ "L3-DRONE1-1": {
+  "map": "L3",
+  "native_sha256": "36b3d67fd12636958ef17e47deaffe54815aecf4286c87094ec938a937f0a38c",
+  "keys": "L3-DRONE1-1.keys",
+  "course": "L3-DRONE1-1.json"
+ },
+ "L3-DRONE1-2": {
+  "map": "L3",
+  "native_sha256": "fef6fac97a6f2e0af032b2ed70f61cbbc21310508e86af8daa80cf2413e12608",
+  "keys": "L3-DRONE1-2.keys",
+  "course": "L3-DRONE1-2.json"
+ },
+ "L3-DRONE1-3": {
+  "map": "L3",
+  "native_sha256": "0858190a46ded6df0708da0e770e635e4b1dff7dbf828634bd3d2634e76d1000",
+  "keys": "L3-DRONE1-3.keys",
+  "course": "L3-DRONE1-3.json"
+ },
+ "L3-DRONE1-4-early": {
+  "map": "L3",
+  "native_sha256": "3eb3e78032270be7795d7aea7a247f4e26293b51bd7e1400427aefc4dab59425",
+  "keys": "L3-DRONE1-4-early.keys",
+  "course": "L3-DRONE1-4-early.json"
+ },
+ "L3-DRONE1-5": {
+  "map": "L3",
+  "native_sha256": "01db89e3e3f68c01c47249bafc6f3c2f99c08bbd0e4f89218708d02cdc1ee165",
+  "keys": "L3-DRONE1-5.keys",
+  "course": "L3-DRONE1-5.json"
+ },
+ "L4-JELLYFISH-1": {
+  "map": "L4",
+  "native_sha256": "7da5f7cdfd7012f66971e6570da62664555e74b73b429729b965c3a0a775a091",
+  "keys": "L4-JELLYFISH-1.keys",
+  "course": "L4-JELLYFISH-1.json"
+ },
+ "L4-JELLYFISH-2": {
+  "map": "L4",
+  "native_sha256": "78d819889680b14606b186f6d2c9db02e765d4f1c755d490641f0fafb9a3face",
+  "keys": "L4-JELLYFISH-2.keys",
+  "course": "L4-JELLYFISH-2.json"
+ },
+ "L4-JELLYFISH-3": {
+  "map": "L4",
+  "native_sha256": "77b7ae37655aff2e32907f9b4f17e6f1b2116ca63e44f8c5986ef8e53905fdf3",
+  "keys": "L4-JELLYFISH-3.keys",
+  "course": "L4-JELLYFISH-3.json"
+ },
+ "L4-JELLYFISH-4": {
+  "map": "L4",
+  "native_sha256": "aab24c630c729bde5c502a337bdb3a577a045f6516606bbcac019e840336faad",
+  "keys": "L4-JELLYFISH-4.keys",
+  "course": "L4-JELLYFISH-4.json"
+ },
+ "L4-JELLYFISH-5": {
+  "map": "L4",
+  "native_sha256": "41ec8da9af2c689e5e28882aba3b0988acf2a0df57f5ab8feade7d2fe097ed17",
+  "keys": "L4-JELLYFISH-5.keys",
+  "course": "L4-JELLYFISH-5.json"
+ },
+ "L6-CAPTAIN-1": {
+  "map": "L6",
+  "native_sha256": "bfd898215546e7f1d7654413b18bb24e888e216a43da437a620e8021a2d3c276",
+  "keys": "L6-CAPTAIN-1.keys",
+  "course": "L6-CAPTAIN-1.json"
+ },
+ "L6-CAPTAIN-2": {
+  "map": "L6",
+  "native_sha256": "d018bdbbfe41341fb39116adb5ee7ddc1ee6629956325d16ebd8bb4728ad1d9c",
+  "keys": "L6-CAPTAIN-2.keys",
+  "course": "L6-CAPTAIN-2.json"
+ },
+ "L6-CAPTAIN-3": {
+  "map": "L6",
+  "native_sha256": "8938d0ee260d4b96677669dcd40b035686356748298c29e96ab7812a912b4dbc",
+  "keys": "L6-CAPTAIN-3.keys",
+  "course": "L6-CAPTAIN-3.json"
+ },
+ "L6-CAPTAIN-4": {
+  "map": "L6",
+  "native_sha256": "38b5506a8194c9314443e2b61706f35a0183c1c71468f44ccb84ddd03cc244ac",
+  "keys": "L6-CAPTAIN-4.keys",
+  "course": "L6-CAPTAIN-4.json"
+ },
+ "L6-CAPTAIN-5": {
+  "map": "L6",
+  "native_sha256": "4253433572fde80eafe4d3e45a9ea00134303e05a3cf12d0d92a822b41a08c13",
+  "keys": "L6-CAPTAIN-5.keys",
+  "course": "L6-CAPTAIN-5.json"
+ },
+ "N1-TROOP1-1": {
+  "map": "N1",
+  "native_sha256": "e33d8e5a19f31f5de4489dc76774a86bb1df8cbc642c8b5e9e9ec7c3075051e5",
+  "keys": "N1-TROOP1-1.keys",
+  "course": "N1-TROOP1-1.json"
+ },
+ "N1-TROOP1-2": {
+  "map": "N1",
+  "native_sha256": "ae609c973b0543659ef402271542d7c3cc594a5632c258b8caf8eff825b87efd",
+  "keys": "N1-TROOP1-2.keys",
+  "course": "N1-TROOP1-2.json"
+ },
+ "N1-TROOP1-3": {
+  "map": "N1",
+  "native_sha256": "f59832d5438130f036e534f92cbfaa6cd15f69609500c78ae43f13519491f0d3",
+  "keys": "N1-TROOP1-3.keys",
+  "course": "N1-TROOP1-3.json"
+ },
+ "N1-TROOP1-4": {
+  "map": "N1",
+  "native_sha256": "0159dd6f4da2ecde3cfe07db6eeb7d849d667df539af0365acbc0b0912c66363",
+  "keys": "N1-TROOP1-4.keys",
+  "course": "N1-TROOP1-4.json"
+ },
+ "N1-TROOP1-5": {
+  "map": "N1",
+  "native_sha256": "3744522a72b67a5f6393d6b165421d1ac70d12678e6caf195b3c71c1dfdd267f",
+  "keys": "N1-TROOP1-5.keys",
+  "course": "N1-TROOP1-5.json"
+ },
+ "N7-FEMANOID-1": {
+  "map": "N7",
+  "native_sha256": "fba05fffcb4534b05fce4e94b030ba0b93caf413a93a90975dfcc47f44ea4d86",
+  "keys": "N7-FEMANOID-1.keys",
+  "course": "N7-FEMANOID-1.json"
+ },
+ "N7-FEMANOID-2": {
+  "map": "N7",
+  "native_sha256": "092028a0360e11b8501aebe779b9af3a83aa9687d65e3b73f45cc7785ca1995b",
+  "keys": "N7-FEMANOID-2.keys",
+  "course": "N7-FEMANOID-2.json"
+ },
+ "N7-FEMANOID-3": {
+  "map": "N7",
+  "native_sha256": "ac6b98450745d41e7d90c06d033823ed88c56bf00920e0c6c5d2e81691f16a42",
+  "keys": "N7-FEMANOID-3.keys",
+  "course": "N7-FEMANOID-3.json"
+ },
+ "N7-FEMANOID-4": {
+  "map": "N7",
+  "native_sha256": "c76b907d002627c630e70c849995ab28b1f8c057ac353ea7e22a7d2ce7498b9b",
+  "keys": "N7-FEMANOID-4.keys",
+  "course": "N7-FEMANOID-4.json"
+ },
+ "N7-FEMANOID-5": {
+  "map": "N7",
+  "native_sha256": "a00a96bbb0f681c78137f25fccda7bdf90659a4daa4d58f0f83e04fc776310df",
+  "keys": "N7-FEMANOID-5.keys",
+  "course": "N7-FEMANOID-5.json"
+ },
+ "sample": {
+  "map": "N2",
+  "native_sha256": "2f36f6ca4cb477f882c7dd9755530af4e2797a7747290a942c29dff9cdedec03",
+  "keys": "sample.keys"
+ },
+ "toggle-flight": {
+  "map": "N1",
+  "native_sha256": "2e31ad38e21c60c6be6343457902bc0908826ca2feab46f1c36815e02a548202",
+  "keys": "toggle-flight.keys",
+  "course": "toggle-flight.json"
+ },
+ "toggle": {
+  "map": "N1",
+  "native_sha256": "6d25160fc11a26983903b4fb156778a5ec823fc8ecc4c566af77e838def2ec68",
+  "keys": "toggle.keys",
+  "course": "toggle.json"
+ },
+ "navL2": {
+  "map": "L2",
+  "keys": "navL2.keys",
+  "native_sha256": "e94bfb95bd26bcedf6c5f295d1fa4b1956cf09d5f153c8aed8d23b4ca29c6bbe"
+ },
+ "navN2": {
+  "map": "N2",
+  "keys": "navN2.keys",
+  "native_sha256": "3bbbb826207d611c6c33744345db75554f578351e36d433c23059927aa395cd2"
+ },
+ "navO1": {
+  "map": "O1",
+  "keys": "navO1.keys",
+  "native_sha256": "3175cea27216572b989466b7861aa876eadc8ef25eae9c0c9959c9346e085f1d"
+ },
+ "interface": {
+  "map": "L1",
+  "keys": "interface.keys",
+  "native_sha256": "61e744754587f098b5d93da06441300a3f9de34d6d8c7c7b2245fb4399541975"
+ }
+}

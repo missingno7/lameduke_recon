@@ -121,6 +121,11 @@ hide a misunderstanding.
   (targets, protected publics, per site a list of spellings or an operator with a scope: literal, order,
   counter-and-uses, loop-grid, materialize, ...) and the engine enumerates or searches it on whole units with DOS
   confirmation; `--mode auto` runs aimed automatic proposals. Use it instead of compiling variant grids by hand.
+- `tools/exe/` — the complete executable (tools/exe/README.md): `build_exe.py` builds every unit and links it with
+  Watcom 9.5 WLINK (must end with 0 undefined symbols), `play.py --map L1` runs it, `record.py` makes a recording in
+  the ORIGINAL with scripted input, `replay-compare.py` compares original and rebuilt state step by step,
+  `network_test.py`, `coverage.py`. Behavioural evidence only (docs/BEHAVIOUR.md per function, docs/BEHAVIOUR_EXE.md
+  whole program); it never changes a STRICT status.
 - `tools/donors.py FUNC...` — one-stop donor lookup (source donors compiled with our Watcom 9.5, dated binary donors,
   Ken GAME.C ancestry, Duke 1.5 / extras / raynorpat hits). RULE: run it before writing or rewriting any function;
   start from the closest historical text and record which donor you used.

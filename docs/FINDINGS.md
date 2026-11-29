@@ -1735,4 +1735,20 @@ Each entry names the command or artefact that supports it.
   blocks may accept live-in values not observed; equal-entry replay does not cover the linked-game laser-sight
   difference, which comes from different incoming stack histories. The worker's run ended on a provider content
   flag after writing these results; the two open functions are being resumed.
+- exeval pass 2 (docs/BEHAVIOUR_EXE.md updated; tools installed as tools/exe/): `python -B tools/exe/build_exe.py`
+  builds all 36 units and links the complete executable (0 undefined symbols, 666 placements, 685,121 B,
+  SHA-256 215c3bed...b590 at 620 STRICT; reproduced by the integrator from the installed location in 74 s);
+  play.py (interactive, all 29 version-5 maps), record.py (recordings in the original with scripted input),
+  replay-compare.py (paired state comparison; `--controlled` supplies the timer through the emulated PIC so both
+  programs run the same render/timer schedule), network_test.py / network_compare.py, coverage.py.
+  Results: 84 recordings, 46,299 paired simulation steps under matched schedules; the remaining real differences
+  reduce to four short reproducers, all from a pistol ray that hits nothing (values read before being written):
+  the laser-sight sprite, an active projectile's hit-wall value, and unused storage reached through negative
+  indices. Multiplayer now runs: serial and IPX, original+original, rebuilt+rebuilt and mixed, 1,421 common peer
+  steps with both peers agreeing on player positions and simulation clocks (the prototype's network loop only
+  advances in menu mode, which clears movement and firing input - interactive multiplayer combat is unverified).
+  Original block coverage 46.35 % (witnessed: crane ride on N2, slime attachment on L2, mirror on O1, all four
+  wall-switch directions, remote detonation). Open: the enemy-by-weapon and squish matrix; exhaustive detection of
+  stack reads before write (38 original instruction addresses flagged so far); 107,941 original entry snapshots
+  from 182 sessions are on disk for the function audit.
 
