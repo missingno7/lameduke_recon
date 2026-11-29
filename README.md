@@ -46,12 +46,12 @@ size, so it can only grow by proving more of the original.
 | Game code (GAME, PREMAP, SECTOR, PLAYER, ACTORS, SOUNDS, MENUES, GAMEDEF) | `██████████░░░░░░░░░░░░░░░░░░░░`  32.0% | 118 / 143 | 68,048 / 212,556 |
 | Build engine (ENGINE.C + A.ASM) | `█████████████████████████████░`  97.4% | 122 / 123 | 82,346 / 84,515 |
 | Multiplayer (MULTI.C) | `██████████████████████████████`  99.7% | 25 / 25 | 8,619 / 8,645 |
-| Apogee Sound System | `███████████████████████████░░░`  91.4% | 360 / 375 | 49,198 / 53,853 |
-| **Whole program (all non-library code)** | `█████████████████░░░░░░░░░░░░░`  57.9% | 625 / 666 | 208,211 / 359,569 |
+| Apogee Sound System | `█████████████████████████████░`  97.1% | 374 / 375 | 52,282 / 53,853 |
+| **Whole program (all non-library code)** | `██████████████████░░░░░░░░░░░░`  58.8% | 639 / 666 | 211,295 / 359,569 |
 
 - Initialised data proven at its original address (CONST/_DATA): `███████░░░░░░░░░░░░░░░░░░░░░░░`  23.6% (10,630 of 45,056 file-backed bytes).
 - Uninitialised data (_BSS) whose layout is proven: 1,812,142 bytes.
-- Functions whose code bytes match but a referenced target is not yet independently proven: 14.
+- Functions whose code bytes match but a referenced target is not yet independently proven: 0.
 - Identified library code, not counted as reconstruction: Watcom 9.5 C runtime (CLIB3R/MATH387R/EMU387) (35,080 bytes), Creative AWE32 + Gravis GF1 vendor objects (48,812 bytes).
 - Every compiled object of the program already has candidate source; the code object is 443,461 bytes in total.
 

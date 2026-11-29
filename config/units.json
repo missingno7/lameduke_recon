@@ -407,7 +407,7 @@
    "provenance": "THIRD_PARTY_SOURCE: GPL Apogee Sound System (audiolib-reconstructions al_104 @5f2d287) backported to the Dec-1994 library; audio worker 2026-11-26",
    "functions": {
     "ADLIBFX_ErrorString": {
-     "status": "CODE_BYTES_MATCH"
+     "status": "STRICT"
     },
     "ADLIBFX_SendOutput": {
      "status": "STRICT"
@@ -619,7 +619,7 @@
      "status": "STRICT"
     },
     "BLASTER_ErrorString": {
-     "status": "CODE_BYTES_MATCH"
+     "status": "STRICT"
     },
     "BLASTER_EnableInterrupt": {
      "status": "STRICT"
@@ -700,7 +700,7 @@
      "status": "STRICT"
     },
     "BLASTER_GetEnv": {
-     "status": "CODE_BYTES_MATCH"
+     "status": "STRICT"
     },
     "BLASTER_UnlockMemory": {
      "status": "STRICT"
@@ -851,7 +851,7 @@
    "provenance": "THIRD_PARTY_SOURCE: GPL Apogee Sound System (audiolib-reconstructions al_104 @5f2d287) backported to the Dec-1994 library; audio worker 2026-11-26",
    "functions": {
     "FX_ErrorString": {
-     "status": "CODE_BYTES_MATCH"
+     "status": "STRICT"
     },
     "FX_SetupCard": {
      "status": "STRICT"
@@ -960,16 +960,16 @@
    "provenance": "THIRD_PARTY_SOURCE: GPL Apogee Sound System (audiolib-reconstructions al_104 @5f2d287) backported to the Dec-1994 library; audio worker 2026-11-26",
    "functions": {
     "GUS_ErrorString": {
-     "status": "CODE_BYTES_MATCH"
+     "status": "STRICT"
     },
     "GUS_GetPatchMap": {
-     "status": "CODE_BYTES_MATCH"
+     "status": "STRICT"
     },
     "GUSMIDI_UnloadPatch": {
      "status": "STRICT"
     },
     "GUSMIDI_LoadPatch": {
-     "status": "CODE_BYTES_MATCH"
+     "status": "STRICT"
     },
     "GUSMIDI_ProgramChange": {
      "status": "STRICT"
@@ -1030,7 +1030,7 @@
      "status": "STRICT"
     },
     "GUSWAVE_ErrorString": {
-     "status": "CODE_BYTES_MATCH"
+     "status": "STRICT"
     },
     "GUSWAVE_CallBack": {
      "status": "STRICT"
@@ -1444,7 +1444,7 @@
    "provenance": "THIRD_PARTY_SOURCE: GPL Apogee Sound System (audiolib-reconstructions al_104 @5f2d287) backported to the Dec-1994 library; audio worker 2026-11-26",
    "functions": {
     "MUSIC_ErrorString": {
-     "status": "CODE_BYTES_MATCH"
+     "status": "STRICT"
     },
     "MUSIC_Init": {
      "status": "STRICT"
@@ -1529,7 +1529,7 @@
      "status": "STRICT"
     },
     "PAS_ErrorString": {
-     "status": "CODE_BYTES_MATCH"
+     "status": "STRICT"
     },
     "PAS_CheckForDriver": {
      "status": "STRICT"
@@ -1667,7 +1667,7 @@
    "provenance": "THIRD_PARTY_SOURCE: GPL Apogee Sound System (audiolib-reconstructions al_104 @5f2d287) backported to the Dec-1994 library; audio worker 2026-11-26",
    "functions": {
     "PCFX_ErrorString": {
-     "status": "CODE_BYTES_MATCH"
+     "status": "STRICT"
     },
     "PCFX_Stop": {
      "status": "STRICT"
@@ -1757,7 +1757,7 @@
    "provenance": "THIRD_PARTY_SOURCE: GPL Apogee Sound System (audiolib-reconstructions al_104 @5f2d287) backported to the Dec-1994 library; audio worker 2026-11-26",
    "functions": {
     "SS_ErrorString": {
-     "status": "CODE_BYTES_MATCH"
+     "status": "STRICT"
     },
     "SS_ServiceInterrupt": {
      "status": "STRICT"
@@ -1793,10 +1793,10 @@
      "status": "STRICT"
     },
     "SS_DetectSoundSource": {
-     "status": "CODE_BYTES_MATCH"
+     "status": "STRICT"
     },
     "SS_Init": {
-     "status": "CODE_BYTES_MATCH"
+     "status": "STRICT"
     },
     "SS_Shutdown": {
      "status": "STRICT"

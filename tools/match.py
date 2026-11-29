@@ -19,6 +19,11 @@ For every public function of the object's CODE segment (or only FUNC...):
               (b) config/symbols.json game bindings, (c) build/oracles/<o>/libsyms.json library bindings,
               (d) the object's own initialised data segments, located from the first reference and accepted
               only if their entire contents equal the oracle bytes there and every reference agrees.
+              An authenticated pure literal pool may instead prove the complete source objects
+              at one independent physical-data placement. Only correctly typed absolute off32
+              references to object starts qualify. This proves referenced literal addresses and
+              bytes, never the surrounding segment, padding or whole executable; data totals and
+              full segment comparisons remain unchanged.
               An unnamed off32 into a verified BSS contribution uses the independently public-anchored
               base and an in-range offset, checked against the oracle relocation at that site.
               Unplaced data segments can also be located by unanimous off32 relocations in data segments
@@ -26,7 +31,10 @@ For every public function of the object's CODE segment (or only FUNC...):
 Status: STRICT (all of the above), CODE_BYTES_MATCH (bytes + sites equal, some reference unverified),
 NEAR_MATCH (differences, reported), UNPLACED (no binding). Masked equality is never reported as STRICT.
 """
+import hashlib
 import json
+import re
+import tempfile
 import os
 import struct
 import sys
@@ -439,6 +447,299 @@ def code_prefix_problems(img, mod, si, base, binds, seg_base):
     return problems, first
 
 
+_literal_source_cache = {}
+
+
+def decoded_literals(text):
+    """Complete ordinary byte strings from *compiler-preprocessed* C, never a first-NUL scan.
+
+    The deliberately small lexer rejects wide/unknown escapes. Directives (including pragma
+    assembly strings) are not C literal objects. Adjacent tokens concatenate before the one
+    implicit NUL; explicit NULs and their tails remain part of the object.
+    """
+    text = re.sub(r"\\\r?\n", "", text)
+    text = re.sub(r"^\s*#.*$", "", text, flags=re.M)
+    tokens = re.findall(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|[A-Za-z_]\w*|\S',
+                        text, flags=re.S)
+    tokens = [t for t in tokens if not t.startswith(("/*", "//"))]
+    result, i = [], 0
+    escapes = dict(zip("abfnrtv", (7, 8, 12, 10, 13, 9, 11)))
+    while i < len(tokens):
+        if not tokens[i].startswith('"'):
+            if tokens[i] in ("L", "u", "U", "u8") and i + 1 < len(tokens) and tokens[i + 1].startswith('"'):
+                raise ValueError("wide literal")
+            i += 1
+            continue
+        data = bytearray()
+        while i < len(tokens) and tokens[i].startswith('"'):
+            token = tokens[i]
+            if not token.endswith('"') or len(token) < 2:
+                raise ValueError("incomplete string token")
+            s, p = token[1:-1], 0
+            while p < len(s):
+                c = s[p]; p += 1
+                if c != "\\":
+                    if ord(c) > 255 or c in "\r\n":
+                        raise ValueError("non-byte literal")
+                    data.append(ord(c)); continue
+                if p == len(s):
+                    raise ValueError("incomplete escape")
+                c = s[p]; p += 1
+                if c in escapes:
+                    value = escapes[c]
+                elif c in "\\\"'?":
+                    value = ord(c)
+                elif c in "01234567":
+                    digits = c
+                    while p < len(s) and len(digits) < 3 and s[p] in "01234567":
+                        digits += s[p]; p += 1
+                    value = int(digits, 8)
+                elif c == "x":
+                    digits = ""
+                    while p < len(s) and s[p] in "0123456789abcdefABCDEF":
+                        digits += s[p]; p += 1
+                    if not digits:
+                        raise ValueError("empty hex escape")
+                    value = int(digits, 16)
+                else:
+                    raise ValueError("unattested escape")
+                if value > 255:
+                    raise ValueError("escape outside byte range")
+                data.append(value)
+            i += 1
+        value = bytes(data) + b"\0"
+        if value not in result:                 # pinned wc100 exact-string coalescing
+            result.append(value)
+    return result
+
+
+def pooled_literals(text, witness, si):
+    """Exclude only simple source char-array initializers authenticated in another segment.
+
+    Such an array is an object in _DATA, not a pooled C string (GUSMIDI ConfigFileName).
+    No literal is dropped merely because it is missing from CONST or absent in the oracle.
+    Unrecognized initializer syntax makes the complete-pool reconciliation fail closed.
+    """
+    text = re.sub(r"\\\r?\n", "", text)
+    text = re.sub(r"^\s*#.*$", "", text, flags=re.M)
+    pattern = (r'(?m)^[ \t]*(?:static\s+)?(?:const\s+)?(?:unsigned\s+|signed\s+)?char\s+'
+               r'([A-Za-z_]\w*)\s*\[\s*(\d*)\s*\]\s*=\s*'
+               r'((?:"(?:\\.|[^"\\])*"\s*)+);')
+    def array(m):
+        values = decoded_literals(m[3])
+        if len(values) != 1:
+            raise ValueError("ambiguous array initializer")
+        value = values[0]
+        length = int(m[2]) if m[2] else len(value)
+        if length < len(value):
+            raise ValueError("truncated char array")
+        definitions = [(s, off) for name, s, off, _ in witness.publics if name == "_" + m[1]]
+        if len(definitions) != 1:
+            raise ValueError("array has no unique compiler object")
+        s, off = definitions[0]
+        seg = witness.segments[s]
+        if s == si or seg.cls.upper() != "DATA" or not 0 <= off <= seg.size - length or \
+                bytes(seg.covered[off:off + length]) != b"\1" * length or \
+                bytes(seg.data[off:off + length]) != value + b"\0" * (length - len(value)):
+            raise ValueError("named array is not authenticated outside CONST")
+        return "\n" * m[0].count("\n")
+    return decoded_literals(re.sub(pattern, array, text))
+
+
+def literal_schema(mod, si):
+    """Authenticate a complete pool with current registered source and the pinned wc100 compiler.
+
+    A separate -p pass supplies active full literal tokens, and an ordinary full-unit compile
+    authenticates their order/length against actual OMF. The candidate must have that module's
+    structure and exact non-CONST bytes; incoming CONST fixups are checked separately, not used
+    to locate the pool. Unregistered/changed-source objects retain the old whole-segment rule.
+    No oracle bytes, incoming oracle references, padding values or binding enter this schema.
+    """
+    seg = mod.segments[si]
+    if seg.name != "CONST" or seg.cls.upper() != "DATA" or not seg.size:
+        return None
+    from common import ROOT
+    units = load_json(CONFIG / "units.json")["units"]
+    stem = mod.name.replace("\\", "/").rsplit("/", 1)[-1].lower() if mod.name else ""
+    candidates = [u for u in units.values() if u.get("kind", "c") == "c" and
+                  Path(u["source"]).name.lower() == stem]
+    if len(candidates) != 1:
+        return None
+    ent = candidates[0]
+    prof = wcc.profile(ent["profile"])
+    flags = list(ent.get("flags_override", prof["flags"])) + ent.get("extra_flags", [])
+    if prof["install"] != "wc100" or not any(f.startswith("-o") and "t" in f for f in flags) or "-zc" in flags:
+        return None
+    src = ROOT / ent["source"]
+    include = [ROOT / p for p in ent.get("include", [])] + [src.parent]
+    inputs = sorted({p for d in include + [src.parent] for p in d.iterdir()
+                     if p.is_file() and p.suffix.lower() in (".c", ".h", ".inc")})
+    key = (str(src), tuple(flags), prof["install"], tuple(str(d.resolve()) for d in include),
+           tuple((str(p), hashlib.sha256(p.read_bytes()).digest()) for p in inputs),
+           hashlib.sha256((CONFIG / "toolchain.json").read_bytes()).digest())
+    if key not in _literal_source_cache:
+        tmpdir = BUILD / "tmp"
+        tmpdir.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix="lit", dir=tmpdir) as td:
+            pp, obj = Path(td) / "pp.obj", Path(td) / "src.obj"
+            # Both invocations use the pinned, isolated wrapper; -p writes active C to -fo.
+            rc, _log = wcc.compile_c(src, pp, flags + ["-p"], prof["install"], include)
+            if rc:
+                return None
+            active_source = pp.read_text(encoding="latin1")
+            rc, _log = wcc.compile_c(src, obj, flags, prof["install"], include)
+            if rc:
+                return None
+            witnesses = omf.load(obj)
+            if len(witnesses) != 1:
+                return None
+            witness = witnesses[0]
+        target = next((i for i, s in enumerate(witness.segments) if s and s.name == "CONST"), None)
+        strings = pooled_literals(active_source, witness, target)
+        objects, end = [], 0
+        for value in strings:
+            start = (end + 3) & ~3
+            objects.append((start, value))
+            end = start + len(value)
+        if target is None or not objects or end != witness.segments[target].size or any(
+                s == target for _, s, _, _ in witness.publics) or any(f.seg == target for f in witness.fixups):
+            return None
+        ws = witness.segments[target]
+        starts = {start for start, _ in objects}
+        refs = {f.disp + struct.unpack_from("<i", witness.segments[f.seg].data, f.off)[0]
+                for f in witness.fixups if f.size() == 4 and (f.target[0] & 3) == 0 and f.target[1] == target}
+        if refs != starts or any(bytes(ws.data[start:start + len(value)]) != value or
+                                bytes(ws.covered[start:start + len(value)]) != b"\1" * len(value)
+                                for start, value in objects):
+            return None
+        _literal_source_cache[key] = (witness, target, tuple(objects))
+    witness, target, objects = _literal_source_cache[key]
+    if target != si or len(mod.segments) != len(witness.segments):
+        return None
+    # Authentication only; complete literal bytes are checked in literal_pool_proof. There is
+    # no padding mask in the matcher and no change to the function's byte/fixup comparison.
+    for left, right in zip(mod.segments, witness.segments):
+        if left is None or right is None:
+            if left is not right:
+                return None
+            continue
+        if (left.name, left.cls, left.align, left.combine, left.size, left.use32, left.frame, left.covered) != \
+                (right.name, right.cls, right.align, right.combine, right.size, right.use32, right.frame, right.covered):
+            return None
+        if left is not seg and left.data != right.data:
+            return None
+    if any(getattr(mod, name) != getattr(witness, name) for name in
+           ("lnames", "groups", "externs", "publics", "comdefs", "chunks", "dialect", "easy", "unsupported")):
+        return None
+    def other_fixups(m):
+        return [vars(f) for f in m.fixups if not ((f.target[0] & 3) == 0 and f.target[1] == si)]
+    if other_fixups(mod) != other_fixups(witness):
+        return None
+    return objects
+
+
+def literal_pool_proof(img, mod, si, objects, binds):
+    """Full literal-object contents and independent addresses, NOT segment/padding/exe equality.
+
+    Only a complete authenticated source schema may call this. All objects at their compiled
+    offsets must match at one independent physical-data base. Public anchors are mandatory
+    when present, otherwise the full-object conjunction must have one unique placement.
+    Incoming references and padding never select a base. Segment reports remain untouched.
+    """
+    seg = mod.segments[si]
+    fail = lambda reason: {"problem": reason}
+    if seg.name != "CONST" or seg.cls.upper() != "DATA" or not objects:
+        return fail("not a pure literal pool")
+    if any(f.seg == si for f in mod.fixups):
+        return fail("pool has outgoing fixups")
+    end, starts = 0, set()
+    for start, value in objects:
+        if not isinstance(value, bytes) or not value or value[-1] != 0 or start != ((end + 3) & ~3):
+            return fail("source object schema/ordering")
+        end = start + len(value)
+        starts.add(start)
+        if end > seg.size or bytes(seg.covered[start:end]) != b"\1" * len(value):
+            return fail("source object extent/coverage")
+        if bytes(seg.data[start:end]) != value:
+            return fail("source literal bytes differ")
+    if end != seg.size:
+        return fail("pool extent differs from complete schema")
+    pubs = [(n, off) for n, s, off, _ in mod.publics if s == si]
+    if any(off not in starts for _, off in pubs):
+        return fail("public outside a source object start")
+    anchors = [binds.lookup(n)[0] for n, _ in pubs]
+    if any(a is None for a in anchors):
+        return fail("unbound independent literal anchor")
+    bases = {(a[0], a[1] - off) for a, (_, off) in zip(anchors, pubs)}
+    if len(bases) > 1:
+        return fail("conflicting independent literal anchors")
+    # LE logical page bounds include zero-fill. Use only bytes physically in the file.
+    physical = {}
+    for o in img.le.objects:
+        if o.is_code:
+            continue
+        physical[o.index] = min(o.vsize, max((k * img.le.hdr["page_size"] +
+            min(img.le.page_file_range(o.page_index + k)[1],
+                max(0, len(img.le.file) - img.le.page_file_range(o.page_index + k)[0]))
+            for k in range(o.page_count)), default=0))
+    if not bases:
+        for obj, limit in physical.items():
+            possible = None
+            data = img.obj[obj][:limit]
+            for start, value in objects:
+                found, at = set(), data.find(value)
+                while at != -1:
+                    base = at - start
+                    if 0 <= base <= limit - seg.size:
+                        found.add(base)
+                    at = data.find(value, at + 1)
+                possible = found if possible is None else possible & found
+                if not possible:
+                    break
+            bases.update((obj, base) for base in possible or ())
+        if len(bases) != 1:
+            return fail("literal placement is absent or ambiguous")
+    obj, base = next(iter(bases))
+    if obj not in physical or not 0 <= base <= physical[obj] - seg.size or base + seg.size > 0x100000000:
+        return fail("literal extent outside physical data")
+    if any(img.obj[obj][base + start:base + start + len(value)] != value for start, value in objects):
+        return fail("oracle literal bytes differ at independent base")
+    if oracle_sites_in(img, obj, base, base + seg.size):
+        return fail("oracle relocation inside literal pool")
+    return {"base": (obj, base), "objects": {start: len(value) for start, value in objects}}
+
+
+def literal_reference(proof, f, addend, ofx):
+    """Check one absolute reference against a proof independent of this reference."""
+    if f.self_rel or f.kind() not in ("off32", "off32l") or f.size() != 4 or ofx[0] != 7:
+        return "expected absolute off32 literal relocation"
+    if addend not in proof["objects"]:
+        return "literal reference is not an object start"
+    obj, base = proof["base"]
+    target = base + addend
+    if not 0 <= target < 0x100000000 or (obj, target) != ofx[1:]:
+        return "literal reference disagrees with independent address"
+    return None
+
+
+def literal_proofs(img, mod, binds):
+    """No cross-module/ordinal cache: recheck current objects and oracle for every verification."""
+    out = {}
+    for si, seg in enumerate(mod.segments):
+        if not seg or seg.name != "CONST" or not seg.size:
+            continue
+        try:
+            objects = literal_schema(mod, si)
+        except (ValueError, OSError, IndexError, struct.error):
+            objects = None
+        if objects:
+            proof = literal_pool_proof(img, mod, si, objects, binds)
+            if "problem" not in proof:
+                out[si] = proof
+    return out
+
+
+
 def verify_object(img, mod, only=None, seg_report=None):
     binds = Bindings(img)
     code_si = [i for i, s in enumerate(mod.segments) if s and s.cls.upper() == "CODE"]
@@ -447,6 +748,7 @@ def verify_object(img, mod, only=None, seg_report=None):
     seg_votes = {}
     # Only reported (non-debug) BSS contributions are eligible. Keep these bases local to
     # absolute segment references; prefix, data-initialiser and named-target rules are separate.
+    object_proofs = literal_proofs(img, mod, binds)
     bss_bases = {}
     for idx, segment in enumerate(mod.segments):
         if segment and segment.size and segment.cls.upper() == "BSS" and not segment.name.startswith("$$"):
@@ -648,6 +950,29 @@ def verify_object(img, mod, only=None, seg_report=None):
                     else:
                         ref["verified_by"] = tsrc
                 res["references"].append(ref)
+            # Refine only anonymous literal-reference obligations after the stock checks.
+            # Leave seg_base, segment_report, function bytes, sites and extents untouched.
+            for f in fx:
+                if (f.target[0] & 3) != 0 or f.target[1] not in object_proofs:
+                    continue
+                rel = f.off - o
+                ofx = img.fixups.get((pobj, paddr + rel))
+                if ofx is None:
+                    continue
+                addend = f.disp + (struct.unpack_from("<i", seg.data, f.off)[0] if f.size() == 4 else 0)
+                proof = object_proofs[f.target[1]]
+                problem = literal_reference(proof, f, addend, ofx)
+                if problem:
+                    res["problems"].append(f"+{rel:x}: {problem}")
+                    continue
+                pending = (f"+{rel:x} -> segment {mod.segments[f.target[1]].name}+{addend:x} "
+                           f"(oracle {ofx[1]}:{ofx[2]:x}; contents not verified)")
+                res["unverified"] = [u for u in res["unverified"] if u != pending]
+                for ref in res["references"]:
+                    if ref["site"] == rel:
+                        ref["verified_by"] = "literal object (independent address + full bytes)"
+                        ref["literal_size"] = proof["objects"][addend]
+                        ref["literal_base"] = f"{proof['base'][0]}:{proof['base'][1]:05x}"
             orig_sites = {s - paddr for s in oracle_sites_in(img, pobj, paddr, paddr + len(cand))}
             extra = sorted(orig_sites - cand_abs_sites)
             if extra:

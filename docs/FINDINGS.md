@@ -1940,3 +1940,25 @@ Each entry names the command or artefact that supports it.
   Incomplete in this run: the static proof step for checksectors was refused by its allocator model (closed
   separately by audit-open2, docs/BEHAVIOUR_OPEN.md).
 
+## Verifier: references to verified string literals (user-authorised 2026-11-29; build/workers/databind/LITERALREF_REPORT.md)
+- Rule (tools/match.py: decoded_literals, literal_schema, literal_pool_proof, literal_reference): an absolute off32
+  reference to the START of a string literal in a pure literal pool is verified when (1) the pool's complete
+  schema - every literal with its full compiled extent and the alignment gaps between them - is authenticated from
+  the registered source and the pinned compiler, (2) the pool has exactly one base in the original established
+  from all its literals jointly and from independent bindings, never from the reference being certified, (3) every
+  byte of every literal equals the original at that base, with no relocations in the pool, (4) the reference is an
+  absolute off32 at an oracle offset32 site and base+offset equals the oracle target exactly.
+  This refines the GRANULARITY of the proof (object instead of segment); it does not relax matching: the segment
+  stays MISMATCH, padding bytes are not masked, verified_data and verified_bss are unchanged, and the result says
+  nothing about a byte-identical executable.
+- Controls (tests/test_match.py LiteralReferenceControls, 46 tests; suite 72/72): positives DMA pool known answer,
+  PCFX_ErrorString, the sound-source macros, all fourteen; rejected: changed literal byte / terminator / final
+  character, changed unreferenced anchor literal, matching prefix of a longer object, embedded-NUL tail, moved
+  start, bytes hidden as padding, truncated pool, omitted final object, overlapping objects, duplicate valid base,
+  repeated generic literal alone, removed sole binding, conflicting anchors, consistent wrong base, reference into
+  a gap or one past, wrong fixup kind or width, outgoing or oracle fixups in the pool, pointer initialisers, proofs
+  reused across modules or oracles, a reference selecting its own base, real content differences.
+- Result: the 14 Apogee Sound System functions CODE_BYTES_MATCH -> STRICT (+3,084 B): 639/666 STRICT, 211,295 B,
+  0 CODE_BYTES_MATCH. All nine CONST pools still MISMATCH (70 of 126 alignment bytes differ: residue of the 1994
+  library build). verified_data 10,630 and verified_bss 1,812,142 unchanged. Gate OK.
+
