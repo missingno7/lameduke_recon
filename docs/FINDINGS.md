@@ -1710,4 +1710,16 @@ Each entry names the command or artefact that supports it.
   alternatives): no STRICT; processinput's +6 bytes located: in an inlined copy of shoot the oracle shares one
   eight-byte sector reload across three paths where ours emits it three times (+16 locally) - a source-structure
   fact, handed back for a second pass. Their +1-block candidates need implausible spelling and stay as branches.
+- sweep2 (build/workers/sweep2/{RESULTS,REPORT}.md): complete census of the NEW operator families - every integer
+  literal form and every recognised loop in all ten 9.5 units: 51,684 single-edit builds + 3,052 best-single pairs
+  (90,313 NT builds, 83 minutes), 54 DOS finalists: 0 new STRICT. NEGATIVE: the constant-signedness lever that
+  solved nonsharedkeys solves nothing else as a single edit. Block-only COMPILER_STEERED results not integrated
+  (main 302 -> 304/308 at exact extent via a +16/-16-byte compensating pair, positional differences 586 -> 1,709;
+  spawn 262 at the cost of 4-7 prelevel blocks; 45 dobonus gains rejected because they break the zero-secret-room
+  behaviour fix). Additions: tie-aware declaration order KEEP (trace-directed swap solves dev e023 in 1 proposal vs
+  173; 1 of 19 frame-order cases; misses rotatesprite's layout in 96 builds; no live gain), extent-compensating
+  pairs KEEP (the main result above), automatic donor statement groups DROP (reproduces the drawmaskwall control,
+  0 further solves in 333 dev + 17 live proposals). The dev solve set stays 25/64. Both kept additions live in
+  build/workers/sweep2/tools_proposed/ and still import varstruct's replay modules; not installed into
+  tools/msearch until packaged (payoff so far: speed on one case, no new solve).
 
