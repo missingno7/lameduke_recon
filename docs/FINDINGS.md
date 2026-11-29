@@ -1828,4 +1828,18 @@ Each entry names the command or artefact that supports it.
   (dev 17 / 25 of 64, test 13 / 18 of 28 at 48 / 500) and 166 NT builds cheaper on dev. Every operator's README
   entry states whether its output is NATURAL, COMPILER_STEERED or SYNTHETIC (invented aggregates, forced
   object-word aliases and introduced volatile accesses are SYNTHETIC).
+- RESULT (hy-actplay second pass, 6 h 12 min; build/workers/hy-actplay/{REPORT,LEDGER,PROCESSINPUT_SIZE}.md):
+  processinput now has the ORIGINAL extent, 15,692 B (was 15,698), 392 -> 394/422 blocks (9 gained, 7 lost; first
+  difference +0x1e9). The +6 bytes were +16 from two extra sector reloads in the third inlined shoot (Watcom emits
+  the original's shared reload from three separate EGS calls) and -10 elsewhere; exact extent needed coordinated
+  edits in shoot (the club arm passes `sz + 2048` after the decrement, removing the steered old_sz local), in the
+  tracer (statement order of the start coordinates, a named squared distance) and in the caller (plain
+  `sector[...]` access in place of the steered `sec` pointer; a named `&ps[snum].cursectnum`). shoot stays STRICT
+  (1,728 B). moveactors 502 -> 504/521 at exact extent with no block lost: the FALL macro written out as ordinary
+  gravity statements beside the slime flag update, and the kill count incremented before the turret state change
+  (removes a steering comment). Both integrated after re-running the behavioural harness on the new build:
+  moveactors 1,722/1,722 equal, processinput 1,194 equal + 2 qualified and spawn_pistol_tracer 247 equal + 16
+  qualified (the known reads before stack initialisation) - unchanged from the audit. Not integrated: movestandables
+  151/155 five bytes long, displayweapon 84/101 sixteen bytes short, a steered PLAYER branch with all six tracer
+  output addresses. moveexplosions stays 166/167, 74 B.
 

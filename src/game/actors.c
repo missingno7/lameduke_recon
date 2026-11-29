@@ -606,7 +606,14 @@ shark_steer:
                     }
                 } else {
                     sprite[i].cstat |= 8;
-                    FALL(&sprite[i]);
+                    if (sprite[i].z < sector[sprite[i].sectnum].floorz) {
+                        if (sprite[i].zvel < 2048)
+                            sprite[i].zvel += 256;
+                        sprite[i].z += sprite[i].zvel;
+                    } else {
+                        sprite[i].zvel = 0;
+                        sprite[i].z = sector[sprite[i].sectnum].floorz;
+                    }
                 }
                 MOVE_ALONG(i, sprite[i].zvel, 0);
                 if (sprite[i].xvel > 96) {
@@ -706,9 +713,8 @@ shark_steer:
                     for (dist = 0; dist < 30; dist += 3)
                         EGS(sect, sprite[i].x, sprite[i].y, sprite[i].z, 0, (short)(krand() % 11 + 235), -8, 32, 32,
                             krand() & 2047, (krand() & 128) + 64, -(krand() & 511) - 512, i, 5);
-                    /* COMPILER_STEERED: Set the actor state before incrementing the kill count. */
-                    t[0] = 2;
                     ps[p].actors_killed++;
+                    t[0] = 2;
                     sprite[i].xrepeat = sprite[i].yrepeat = 0;
                 }
             }
