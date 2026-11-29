@@ -1722,4 +1722,17 @@ Each entry names the command or artefact that supports it.
   0 further solves in 333 dev + 17 live proposals). The dev solve set stays 25/64. Both kept additions live in
   build/workers/sweep2/tools_proposed/ and still import varstruct's replay modules; not installed into
   tools/msearch until packaged (payoff so far: speed on one case, no new solve).
+- semaudit pass 2 (docs/BEHAVIOUR.md updated; build/workers/semaudit/REPORT.md): 31 of the 33 functions are
+  EQUIVALENT-TESTED under the complete criterion (successors paired; every oracle block accounted for by completed
+  equal execution or by a local proof), 2 UNDECIDED: processinput (327/435 oracle blocks executed equal, 69 proven
+  statically, rest open) and checksectors (259/389 executed, 70 static). Closed since pass 1: cheatkeys, execute,
+  grouvline, main, moveactors, moveeffectors, movestandables, operatesectors, parse, prelevel, spawn. Evidence:
+  59,937 entry states captured in the ORIGINAL (88 sessions: 8 demos, 40 recordings, feature scripts, all maps,
+  network peers; complete data object and caller stack at function entry) replayed through both machine codes -
+  59,851 equal, 86 incomplete, 0 differing; 26,992 directed mutations; 168/168 packet-history trials for the
+  network functions (CRC, escapes, counter wrap, retransmission, out-of-order); static block proofs by symbolic
+  comparison (Z3) with paired successors, and frame proofs for private slots. Limits stated by the audit: executed
+  blocks may accept live-in values not observed; equal-entry replay does not cover the linked-game laser-sight
+  difference, which comes from different incoming stack histories. The worker's run ended on a provider content
+  flag after writing these results; the two open functions are being resumed.
 
