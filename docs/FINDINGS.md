@@ -1751,4 +1751,24 @@ Each entry names the command or artefact that supports it.
   wall-switch directions, remote detonation). Open: the enemy-by-weapon and squish matrix; exhaustive detection of
   stack reads before write (38 original instruction addresses flagged so far); 107,941 original entry snapshots
   from 182 sessions are on disk for the function audit.
+- sysfactor (build/workers/sysfactor/REPORT.md + tables/; 33,398 unit/object results): build factors that the matched
+  functions do not pin down. PROVEN: Watcom 9.5 GA changes the code of a LARGE function under memory pressure while
+  every STRICT neighbour stays identical: when CGAlloc(length*4) for a sort workspace fails (NT 4c289; the allocator
+  grows in 64 KiB chunks, DOS 88375), the compiler falls back to its recursive sort/merge with a different tie
+  order. Real DOS windows: PREMAP at 2,417-2,480 KiB (conflict-savings list of 1,256 entries) gives prelevel
+  9,912 B and 284/320 blocks (normal 9,992 B, 297); PLAYER at 2,609-2,672 KiB gives processinput 15,686 B and
+  382/422 (normal 15,698 B, 392); also with 4 MiB + `DOSX=-MAXPGMMEM 1581056` or a SMARTDrive cache. This corrects
+  the earlier "no degraded mode" result (integer-megabyte steps missed the 64 KiB windows). BUT every physical
+  configuration moves the affected function AWAY from the oracle, and no setting improves the canonical or the
+  best-per-function totals. Forced fallbacks: all three sorts above 1,024 entries: natural (un-steered) source
+  keeps its 182 STRICT and gains 20 blocks; candidate sort above 512: natural source reaches the exact extents of
+  moveactors, displayweapon and spawn (+575 exact-extent blocks) but loses parsecommand; canonical source loses
+  23-24 STRICT under either. WCGMEMORY itself is neutral with the game flags (a 1 KiB request reproduces every
+  object); with `-oo` it changes code massively and establishes EBP frames the oracle does not have (ruled out).
+  Options: every documented option and letter singly and 43,290 pairs: none keeps all STRICT and raises the large
+  functions (`-oe=100` keeps PLAYER's five STRICT but drops its NEAR blocks 479 -> 280, i.e. small functions do leave
+  options undetermined, and the measured -oe plateaus are in tables/threshold-plateaus.csv). Unit shape: merging
+  GAME units changes main but not moveeffectors. Environment variables read by the compiler: FORCE, INC386,
+  INCLUDE, WCC386, WCGMEMORY, WCGBLIPON - none matters. Open (bounded follow-up running): the fallback is a
+  threshold mechanism and only thresholds 512 and 1,024 were tried.
 
