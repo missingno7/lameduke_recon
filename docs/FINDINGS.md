@@ -1681,4 +1681,19 @@ Each entry names the command or artefact that supports it.
   word and could award a different score (26 of 321 runs). Declaring `pct` short puts it in the word the original
   reads: 768/768 replays agree. Integrated although matched blocks fall 157 -> 156/159 (behaviour has priority over
   code-generation similarity; all 38 GAME STRICT functions kept).
+- exeval pass 1 (build/workers/exeval/; docs/BEHAVIOUR_EXE.md): complete executable built twice from all 36 units with
+  Watcom 9.5 WLINK, 0 undefined symbols, identical SHA-256 8623e139...086d (685,121 B, the original's size); it starts
+  all 29 version-5 maps (both programs reject the version-4 L9 and M8), menus, save/load, text entry, high scores,
+  items, AdLib initialisation work in both. Paired replay of 8 shipped and 40 new recordings made in the original:
+  29,981 steps; player records, sectors, scripts, ENGINE RNG and the simulation clock agree at every step.
+  DIVERGENCE (real, reproducible): demo 2, input 63 - the inlined pistol tracer's ray misses, X/Y/Z stay unwritten
+  and both programs pass STALE STACK WORDS to EGS: the laser-sight sprite (tile 214) lands at different
+  coordinates. The stale words are a drawsprite register save and return addresses left by the previous render;
+  our displayrooms reserves 24 bytes where the original reserves 20, and return addresses differ wherever code is
+  displaced. All 2,419 in-step sprite differences of the suite are this sprite's position/size. It can only be
+  reproduced with the original's frame depths AND code addresses (i.e. by the byte match itself); a guard or an
+  initialisation would change the original's behaviour. Other differences between steps are render-schedule timing
+  (one vs two animation passes per step at fixed emulated speed). Original block coverage 8,958 / 20,004 (44.8 %).
+  NOT VERIFIED: multiplayer (six serial/IPX pairings log in but no pairing - not even original with original -
+  advances a simulation step in this setup), enemy-by-kind death matrix, crane transport, mirrors, slime.
 
