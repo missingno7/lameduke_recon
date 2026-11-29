@@ -1793,4 +1793,14 @@ Each entry names the command or artefact that supports it.
   wide local (narrow_lifetime), combining measured witnesses of separate experiments (join_witnesses), scalar
   transfer through a record's first member, routing a terminal block, guard/continue forms. To be packaged into
   tools/msearch and measured (user instruction: improve the permuter when a wrong search space is found).
+- sysfactor threshold sweep (REPORT.md "Threshold sweep"): every distinct list-length boundary for each of the three
+  sorts in all ten units, natural and canonical source: 7,995 threshold intervals. No threshold improves the
+  canonical or the best-per-function STRICT count or block total in any unit. Best on NATURAL source: candidate
+  sort falling back above 850 entries keeps all 182 natural-source STRICT functions (parsecommand included) and
+  raises matched blocks 5,051 -> 5,080 (exact-extent 961 -> 975; seven large functions gain a few blocks; differing
+  bytes +1,538); separate per-unit thresholds recover natural hitradius and checkhitwall (1,952 B). Real DOS
+  reproduces none of the 329 beneficial diagnostic intervals (2,028 program-cap settings, 318 compile; the genuine
+  fallbacks lose blocks). NEGATIVE: the memory-pressure sort fallback exists but is not what separates our large
+  functions from the original (+29 blocks of 398 missing on natural source at best, and not physically reachable
+  in the tested configurations). Build factors are closed as an explanation.
 
