@@ -2029,3 +2029,38 @@ NT-host probe compiles; the one integrated change was confirmed on the DOS host 
   natural source form for it was found here either.
 - Overall: the remaining gap is not one missing global fact. It is a mix of tie outcomes and of early steering
   that froze wrong details into matched helpers. The second kind is findable from evidence, as EGS shows.
+
+## Re-check of the steered helpers that are inlined into NEAR functions (2026-11-30, user request; same day)
+- getpackets: NEGATIVE. 384 forms from Ken Silverman's August-1994 text (uniform bit tests in either operand order,
+  six spellings of the four-byte syncbits sum, for/while, with or without the separate shift) - only the current
+  form and its code-identical spellings keep all 38 STRICT functions. Its text is pinned in this family.
+- animatesprites: the Duke 1.3D declarations (`short i, j, k, sect; long l;`, also with the 1.3D `p`) are byte-exact
+  too, so the block-scoped `short i` is not needed for the helper. Not changed: the copy inlined in displayrooms
+  keeps the same wrong priority either way (loop counter spilled, `sect` in DI; original: counter in EDI, `sect` at
+  [esp+8]) and goes 3,268 -> 3,316 B (original 3,300), 120 -> 119 blocks. No evidence decides between the two.
+- shoot: its three parameters are register parameters, so their types are fixed by its own body; its steering is
+  declaration scoping that also fixes the stale-stack homes of processinput. Not touched (needs the entry-state
+  replay).
+- Sector helpers: the `(short)` cast on the lotag switches is code-neutral (short, unsigned short and no cast give
+  identical objects; unsigned and long lose checkhitceiling). The original's `sub eax,9; cmp ax,0x14; movzx ebp,ax;
+  jmp [ebp*4+T]` against our `sub ax,9; ...; and eax,0xffff; lea ebp,[eax*4]` in the copy inlined in cheatkeys is
+  therefore an allocation outcome, not a type. The natural list walk in operatemasterswitches costs checkhitswitch
+  (79/83 blocks).
+- minitext / gametext: parameter types pinned (30 alternatives); function-scope locals keep minitext exact in 7 of
+  10 forms but make operatefta and displayhighscores worse.
+- NEW TOOL `tools/widthscan.py` (operand-width screen) and `tools/sbs.py` (side-by-side listing with named targets).
+  The screen led straight to a second consequence of the EGS error:
+- PROVEN moveeffectors case 13 carried a hand-written copy of EGS (40 lines, locals sz/drop/pic/a/xv/actor and a
+  `short zv`) written when the real call did not reproduce. The original has an inlined EGS there: it reads
+  sprite[i].x/y directly, takes `sect` from its home and computes `-(krand() & 511) - 512` in 32 bits
+  (`and eax,0x1ff; neg eax; sub eax,0x200` at 1:0d419), which a short can never give. Duke 1.3D has an EGS call at
+  the same place (RANDOMSCRAP). Replaced by `nuke(sprite[i].x, sprite[i].y, x, i);` and one natural EGS call; the
+  krand order is unchanged (z, tile, angle, xvel, zvel), so behaviour is the same. Gate OK, 639/666.
+  Numbers for moveeffectors: matched blocks 441 -> 424 of 492 and 14,015 -> 14,029 B (original 14,016), but the
+  bytes that agree including registers and stack offsets rise from 25.5 % to 35.4 %. The hand-written body had
+  been tuned for block count on a fact that cannot be true; the function now stands on the right source and needs
+  refitting. A variant that reads `sector[sprite[i].sectnum]` scores 444 blocks but contradicts the original's
+  operand (it uses the `sect` local), so it was not taken: block count alone would have chosen the wrong source.
+- Width screen, still to read (may be allocation artefacts): execute (three `and r32,imm` we lack), checksectors
+  (eight `movsx r,word` we lack), displayweapon (the original reloads the byte locals weapon_pos and gun_pos with
+  movzx at seven sites where we keep a widened copy in a dword home), cheatkeys, operateactivators, main, dobonus.

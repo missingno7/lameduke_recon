@@ -126,6 +126,10 @@ hide a misunderstanding.
   the ORIGINAL with scripted input, `replay-compare.py` compares original and rebuilt state step by step,
   `network_test.py`, `coverage.py`. Behavioural evidence only (docs/BEHAVIOUR.md per function, docs/BEHAVIOUR_EXE.md
   whole program); it never changes a STRICT status.
+- `tools/sbs.py build/verify/UNIT.obj FUNC [--diff]` - side-by-side listing of a function against the original with
+  named fixup targets; `tools/widthscan.py` - operand-width screen of every NEAR function (a value the original
+  computes in 32 bits and we narrow is a type fact, e.g. EGS zvel). Diagnostics only. A STRICT helper can be a
+  false fit: check its callers and inline copies in the same unit (docs/FINDINGS.md, 2026-11-30).
 - `tools/donors.py FUNC...` — one-stop donor lookup (source donors compiled with our Watcom 9.5, dated binary donors,
   Ken GAME.C ancestry, Duke 1.5 / extras / raynorpat hits). RULE: run it before writing or rewriting any function;
   start from the closest historical text and record which donor you used.

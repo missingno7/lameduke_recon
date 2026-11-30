@@ -2751,8 +2751,6 @@ void moveeffectors(void)
             break;
         }
         case 13: {
-            long sx, sy;
-
             if (t[2] == 0) {
                 for (j = headspritestat[STAT_STANDABLE]; j >= 0; j = nextspritestat[j])
                     if (sprite[j].picnum == 57 && sprite[j].shade == -32 && sprite[j].hitag == sprite[i].hitag) {
@@ -2797,55 +2795,13 @@ void moveeffectors(void)
             }
             if (t[2] == 4 && sprite[i].ang != 512) {
                 x = sector[sect].floorz - 12288 - ((krand() & 32) << 6);
-                sx = sprite[i].x;
-                sy = sprite[i].y;
-                nuke(sx, sy, x, i);
-                for (x = 0; x < 30; x += 3) {
-                    long sz, drop;
-                    short pic;
-                    short a;
-                    short xv;
-                    long *actor;
-                    short zv;
-
-                    sx = sprite[i].x;
-                    sy = sprite[i].y;
-                    drop = krand() & 0x1000;
-                    sz = sector[sect].floorz - drop;
-                    pic = krand() % 11;
-                    a = krand() & 2047;
-                    xv = (krand() & 0x80) + 64;
-                    zv = -(krand() & 511) - 512;
-                    pic += 235;
-                    k = insertsprite(sect, 5);
-                    sprite[k].x = sx;
-                    sprite[k].y = sy;
-                    sprite[k].z = sz;
-                    sprite[k].picnum = pic;
-                    sprite[k].xrepeat = 24;
-                    sprite[k].yrepeat = 24;
-                    sprite[k].ang = a;
-                    sprite[k].xvel = xv;
-                    sprite[k].zvel = zv;
-                    sprite[k].owner = i;
-                    sprite[k].yvel = 0;
-                    sprite[k].cstat = 0;
-                    hittype[k][3] = 0;
-                    sprite[k].shade = -8;
-                    hittype[k][2] = 0;
-                    actor = actorscrptr[pic];
-                    hittype[k][0] = 0;
-                    if (actor != NULL) {
-                        sprite[k].extra = actor[0];
-                        hittype[k][4] = actor[1];
-                        hittype[k][1] = actor[2];
-                        if (pic != 57)
-                            sprite[k].hitag = actor[3];
-                    } else {
-                        hittype[k][4] = 0;
-                        hittype[k][1] = 0;
-                    }
-                }
+                nuke(sprite[i].x, sprite[i].y, x, i);
+                /* Scrap as an EGS call, as Duke Nukem 3D 1.3D does here (RANDOMSCRAP): the original
+                   computes the vertical speed in 32 bits (and eax,0x1ff at 1:0d419), which only
+                   EGS's long zvel explains. */
+                for (x = 0; x < 30; x += 3)
+                    EGS(sect, sprite[i].x, sprite[i].y, sector[sect].floorz - (krand() & 0x1000), 0, krand() % 11 + 235, -8, 24, 24,
+                        krand() & 2047, (krand() & 0x80) + 64, -(krand() & 511) - 512, i, 5);
             }
             break;
         }
