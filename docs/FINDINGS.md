@@ -1984,3 +1984,48 @@ Each entry names the command or artefact that supports it.
   deletespritesect. These confirm that the remaining behavioural differences of our executable are exactly the
   stale-stack reads tied to processinput's frame.
 
+
+## Single-pass review of the unmatched functions (2026-11-30; supervisor alone, no workers; build/workers/deeplook/)
+Method: full side-by-side listings of the small NEAR functions, the cg95 trace of two of them, and about 2,000
+NT-host probe compiles; the one integrated change was confirmed on the DOS host and through the gate.
+- PROVEN `EGS` was a false fit. moveeffectors calls EGS for the glass shards with real pushes: the original computes
+  `1024 - (krand() & 2047)` in 32 bits and pushes it unnarrowed (`and eax,0x7ff; sub ebx,eax; push ebx` at
+  1:0ef65-0ef6c), and the copy inlined in lotsofglass does the same. So the zvel parameter is `long`, as in Duke
+  Nukem 3D 1.3D (`short s_a, short s_ve, long s_zv, short s_ow`). Our STRICT EGS had `short zvel` and a reordered
+  body (y first, z and x last, three separate zero stores); gamefix4 had seen the lead and dropped it because
+  `long zvel` alone broke the standalone body. The Duke 1.3D text - position first, `hittype[i][0] = hittype[i][2]
+  = hittype[i][3] = 0;`, `else hittype[i][1] = hittype[i][4] = 0;`, long zvel - is ALSO byte-exact standalone
+  (288 B, DOS host). Integrated: EGS is now NATURAL instead of COMPILER_STEERED.
+  Effect: lotsofglass needs no steering (plain call, the comma expression is gone) and goes 8/9 -> 9/9 blocks,
+  228 -> 109 differing bytes, all of them stack homes (x/zvel and i/n/ang order). moveeffectors' glass loop is now
+  equal including registers (it differed before), but the function as a whole goes 448 -> 441 blocks and 14,016 ->
+  14,015 B: its sizes had been balanced around the wrong EGS (gamefix4: "about 1 byte per call"). It needs
+  refitting on this base. With `short zvel` neither function could ever have become STRICT. Gate OK, 639/666.
+- LESSON. A standalone body cannot show (a) the type of a stack-passed parameter that is only stored to a narrower
+  field (short and long both compile to a dword load and a word store), (b) chained versus separate assignments,
+  (c) statement order where the scheduler moves the stores. So a STRICT helper can be wrong, and then every copy
+  inlined from it is wrong with it. The discriminating evidence is in the same unit's callers and inline copies. A
+  caller-side lead that "breaks the helper" needs a joint test of type x donor text, not rejection: 27 statement
+  orders and 8 of 256 type vectors keep EGS exact, only the donor form also repairs the caller.
+- Screen for the same ambiguity (NT host, whole unit): myos - 63 type alternatives, every one loses myos; gametext
+  and minitext x/y/shade types - 30 alternatives, every one loses a STRICT function; spawn_gib - 5 alternatives,
+  every one loses it. These signatures are pinned by their own bodies; EGS was the one ambiguous case among the
+  game functions with stack parameters (the others are menutext, render_camera_tile, checkhitwall, xyzsound, in
+  units without NEAR callers).
+- OPEN, same pattern (STRICT helper that carries steering marks and is inlined into NEAR functions): getpackets
+  (sync, main, waitforeverybody), animatesprites (displayrooms), shoot (processinput), checkhitswitch and
+  operatemasterswitches (sector group), minitext (font group). Rejected leads worth a joint re-test: `hudpulse +=
+  128` (helps update_menu_cursor/dobonus, cost cameratext/main), the strget form that cost minitext/numtext, the
+  staged player index that fixes sync and cost main.
+- NEGATIVE unused and dead locals in a caller (14 forms in operatefta) change nothing. A char or short return type
+  for next_text_shade with natural callers (25 forms): no caller improves without losing playback or cameratext.
+  Local forms of lotsofglass after the EGS fix (22: `a`, `zv`, `sect` locals as in 1.3D, declaration orders, long
+  j): none beats the plain call. Its remaining home order needs two independent changes of the allocator's list
+  (ang after i and n; zvel before x); no single list edit gives both.
+- operatefta, restated from the trace: the locals of an inlined function are ONE temporary across all copies in
+  the first candidate pass (`left` scores 42), the copies are split afterwards (21 + 21), the first copy keeps
+  the name and the second becomes a new anonymous record at the head of the list. The original's homes follow if
+  the two halves enter the home sort in the opposite order. This is the mechanism already in BLOCKER_RULES; no
+  natural source form for it was found here either.
+- Overall: the remaining gap is not one missing global fact. It is a mix of tie outcomes and of early steering
+  that froze wrong details into matched helpers. The second kind is findable from evidence, as EGS shows.

@@ -853,15 +853,20 @@ short LocateTheLocator(short n, short sn)
     return -1;
 }
 
-/* Spawn a sprite with explicit fields (Duke's 'EGS'). Duke Nukem 3D 1.5 keeps the name. */
+/* Spawn a sprite with explicit fields (Duke's 'EGS'). Duke Nukem 3D 1.5 keeps the name.
+   The body follows the Duke Nukem 3D 1.3D text (position first, chained zero assignments). zvel is long as in
+   1.3D: moveeffectors pushes `1024 - (krand() & 2047)` as an unnarrowed 32-bit value (push ebx at 1:0ef6c), and the copy
+   inlined in lotsofglass computes it in 32 bits. */
 short EGS(short sect, long x, long y, long z, unsigned char cstat, short picnum,
           signed char shade, unsigned char xrepeat, unsigned char yrepeat,
-          short ang, short xvel, short zvel, short owner, signed char stat)
+          short ang, short xvel, long zvel, short owner, signed char stat)
 {
     short i;
 
     i = insertsprite(sect, stat);
+    sprite[i].x = x;
     sprite[i].y = y;
+    sprite[i].z = z;
     sprite[i].cstat = cstat;
     sprite[i].picnum = picnum;
     sprite[i].shade = shade;
@@ -872,21 +877,15 @@ short EGS(short sect, long x, long y, long z, unsigned char cstat, short picnum,
     sprite[i].zvel = zvel;
     sprite[i].owner = owner;
     sprite[i].yvel = 0;
-    hittype[i][3] = 0;
-    hittype[i][2] = 0;
-    hittype[i][0] = 0;
-    sprite[i].z = z;
-    sprite[i].x = x;
+    hittype[i][0] = hittype[i][2] = hittype[i][3] = 0;
     if (actorscrptr[picnum]) {
         sprite[i].extra = *actorscrptr[picnum];
         hittype[i][4] = *(actorscrptr[picnum] + 1);
         hittype[i][1] = *(actorscrptr[picnum] + 2);
         if (picnum != 57)
             sprite[i].hitag = *(actorscrptr[picnum] + 3);
-    } else {
-        hittype[i][4] = 0;
-        hittype[i][1] = 0;
-    }
+    } else
+        hittype[i][1] = hittype[i][4] = 0;
     return i;
 }
 
@@ -2124,15 +2123,9 @@ void lotsofglass(short i, short n)
         z = sprite[i].z - (krand() & 4095);
         if (z < sector[sprite[i].sectnum].ceilingz)
             z = sprite[i].z;
-        {
-            short velocity;
-
-            /* COMPILER_STEERED: keep the velocity draw inside the EGS argument. */
-
-            EGS(sprite[i].sectnum, sprite[i].x, sprite[i].y, z, 0, 970 + (j & 3), -32, 18, 18,
-                sprite[i].ang - 256 + (krand() & 511), 64,
-                (velocity = 1024 - (krand() & 2047), velocity), sprite[i].owner, 5);
-        }
+        EGS(sprite[i].sectnum, sprite[i].x, sprite[i].y, z, 0, 970 + (j & 3), -32, 18, 18,
+            sprite[i].ang - 256 + (krand() & 511), 64,
+            1024 - (krand() & 2047), sprite[i].owner, 5);
     }
 }
 

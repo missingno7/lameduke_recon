@@ -21,7 +21,7 @@ void gamenumber(long x, long y, long value, unsigned char shade);
 short LocateTheLocator(short tag, short sector);
 short EGS(short sect, long x, long y, long z, unsigned char cstat, short picnum,
           signed char shade, unsigned char xrepeat, unsigned char yrepeat,
-          short ang, short xvel, short zvel, short owner, signed char stat);
+          short ang, short xvel, long zvel, short owner, signed char stat);
 void cacheit(void);
 void genspriteremaps(void);
 void numtext(long x, long y, long value, unsigned char shade);
