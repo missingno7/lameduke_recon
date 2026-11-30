@@ -232,6 +232,20 @@ void AL_SendOutput
    Programs the specified voice's timbre.
 ---------------------------------------------------------------------*/
 
+// *** VERSIONS RESTORATION ***
+#if (LIBVER_ASSREV < 19950821L)
+// December 1994 form of AL_SetVoiceTimbre. BINARY_DERIVED with two independent witnesses:
+//  - D3D.EXE 1994-12-30 (1:60b24, 1,112 bytes; the same body is in ROTT 1.0 and Boppin' of late 1994);
+//  - the Watcom line records of al_midi.c in the Shadow Warrior prototype SW.EXE 1995-01-15, whose body is
+//    identical: 38 records, lines 171..252. This text reproduces every record (same code offset, same line
+//    number after a constant shift), including the lines that have no record.
+// The store of the voice's timbre and the bank lookup are written at the end of BOTH arms; the compiler
+// merges the two tails, which is why the original has one copy, no records for the first arm's two lines,
+// and schedules the bank address apart from the slot lookup that follows the if. Percussion uses the
+// December library's separate PercussionTable (no +128 bank half, 11-byte TIMBRE).
+// Restoration artefacts kept only because the rest of this file shares one text for all revisions: the
+// second index [ 0 ] of VoiceLevel/VoiceKsl (one port in 1994). docs/FINDINGS.md 2026-12-01.
+#undef AL_SendOutput   // the December helper takes ( reg, data ); the wrapper macro returns below
 static void AL_SetVoiceTimbre
    (
    int voice
@@ -239,58 +253,98 @@ static void AL_SetVoiceTimbre
 
    {
    int    off;
-#if (LIBVER_ASSREV >= 19950821L)
-   int    carrierOffset;
-#endif
    int    slot;
-// *** VERSIONS RESTORATION ***
-// FIXME HACK
-#if (LIBVER_ASSREV < 19950821L)
-#define port 0
-#define voc voice
-#define carrierOffset off
-#define WRITE_TIMBRE_BYTE(reg, byteValue) \
-   do { int value = (byteValue); AL_SendOutput( port, (reg), value ); } while (0)
-#else
-   int    port;
-   int    voc;
-#define WRITE_TIMBRE_BYTE(reg, byteValue) AL_SendOutput( port, (reg), (byteValue) )
-#endif
    int    patch;
    int    channel;
    TIMBRE *timbre;
 
-#if (LIBVER_ASSREV < 19950821L)
-#define CURRENT_VOICE (*(VOICE *)((char *)&Voice + voiceOffset))
-   unsigned voiceOffset = voice * sizeof( VOICE );
-
-   channel = CURRENT_VOICE.channel;
+   channel = Voice[ voice ].channel;
 
    if ( channel == 9 )
       {
-      int drumPatch;
-
-      patch = CURRENT_VOICE.key;
-      drumPatch = PercussionTable[ patch ].Timbre;
-      if ( CURRENT_VOICE.timbre == drumPatch )
+      patch = PercussionTable[ Voice[ voice ].key ].Timbre;
+      if ( Voice[ voice ].timbre == patch )
          {
          return;
          }
-      patch = drumPatch;
+      Voice[ voice ].timbre = patch;
+      timbre = &ADLIB_TimbreBank[ patch ];
       }
    else
       {
       patch = Channel[ channel ].Timbre;
-      if ( CURRENT_VOICE.timbre == patch )
+      if ( Voice[ voice ].timbre == patch )
          {
          return;
          }
+
+      Voice[ voice ].timbre = patch;
+      timbre = &ADLIB_TimbreBank[ patch ];
       }
 
-   CURRENT_VOICE.timbre = patch;
-   timbre = &ADLIB_TimbreBank[ CURRENT_VOICE.timbre ];
-#undef CURRENT_VOICE
+   slot = slotVoice[ voice ][ 0 ];
+   off  = offsetSlot[ slot ];
+
+   VoiceLevel[ slot ][ 0 ] = 63 - ( timbre->Level[ 0 ] & 0x3f );
+   VoiceKsl[ slot ][ 0 ]   = timbre->Level[ 0 ] & 0xc0;
+
+   AL_SendOutput( 0xA0 + voice, 0 );
+   AL_SendOutput( 0xB0 + voice, 0 );
+
+   // Let voice clear the release
+   AL_SendOutput( 0x80 + off, 0xff );
+
+   AL_SendOutput( 0x60 + off, timbre->Env1[ 0 ] );
+   AL_SendOutput( 0x80 + off, timbre->Env2[ 0 ] );
+   AL_SendOutput( 0x20 + off, timbre->SAVEK[ 0 ] );
+   AL_SendOutput( 0xE0 + off, timbre->Wave[ 0 ] );
+
+   AL_SendOutput( 0x40 + off, timbre->Level[ 0 ] );
+   slot = slotVoice[ voice ][ 1 ];
+
+   if ( AL_OPL3 )
+      {
+      AL_SendOutputToPort( AL_LeftPort, 0xC0 + voice,
+         ( timbre->Feedback & 0x0f ) | 0x20 );
+      AL_SendOutputToPort( AL_RightPort, 0xC0 + voice,
+         ( timbre->Feedback & 0x0f ) | 0x10 );
+      }
+   else
+      {
+      AL_SendOutputToPort( ADLIB_PORT, 0xC0 + voice, timbre->Feedback );
+      }
+
+   off = offsetSlot[ slot ];
+
+   VoiceLevel[ slot ][ 0 ] = 63 - ( timbre->Level[ 1 ] & 0x3f );
+   VoiceKsl[ slot ][ 0 ]   = timbre->Level[ 1 ] & 0xc0;
+   AL_SendOutput( 0x40 + off, 63 );
+
+   // Let voice clear the release
+   AL_SendOutput( 0x80 + off, 0xff );
+
+   AL_SendOutput( 0x60 + off, timbre->Env1[ 1 ] );
+   AL_SendOutput( 0x80 + off, timbre->Env2[ 1 ] );
+   AL_SendOutput( 0x20 + off, timbre->SAVEK[ 1 ] );
+   AL_SendOutput( 0xE0 + off, timbre->Wave[ 1 ] );
+   }
+#define AL_SendOutput(voice, reg, data) AL_SendOutput(reg, data)
 #else
+static void AL_SetVoiceTimbre
+   (
+   int voice
+   )
+
+   {
+   int    off;
+   int    carrierOffset;
+   int    slot;
+   int    port;
+   int    voc;
+   int    patch;
+   int    channel;
+   TIMBRE *timbre;
+
    channel = Voice[ voice ].channel;
 
    if ( channel == 9 )
@@ -309,26 +363,17 @@ static void AL_SetVoiceTimbre
 
    Voice[ voice ].timbre = patch;
    timbre = &ADLIB_TimbreBank[ Voice[ voice ].timbre ];
-#endif
 
-   // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV >= 19950821L)
    port = Voice[ voice ].port;
    voc  = ( voice >= NUM_VOICES ) ? voice - NUM_VOICES : voice;
-#endif
    slot = slotVoice[ voc ][ 0 ];
    off  = offsetSlot[ slot ];
 
-#if (LIBVER_ASSREV < 19950821L)
-   VoiceLevel[ slot ][ port ] = 63 - ( timbre->Level[ 0 ] & 0x3f );
-   VoiceKsl[ slot ][ port ] = timbre->Level[ 0 ] & 0xc0;
-#else
    {
       unsigned char level = timbre->Level[ 0 ];
       VoiceLevel[ slot ][ port ] = 63 - ( level & 0x3f );
       VoiceKsl[ slot ][ port ]   = level & 0xc0;
    }
-#endif
 
    AL_SendOutput( port, 0xA0 + voc, 0 );
    AL_SendOutput( port, 0xB0 + voc, 0 );
@@ -337,19 +382,14 @@ static void AL_SetVoiceTimbre
    AL_SendOutput( port, 0x80 + off, 0xff );
 
    AL_SendOutput( port, 0x60 + off, timbre->Env1[ 0 ] );
-   WRITE_TIMBRE_BYTE( 0x80 + off, timbre->Env2[ 0 ] );
+   AL_SendOutput( port, 0x80 + off, timbre->Env2[ 0 ] );
    AL_SendOutput( port, 0x20 + off, timbre->SAVEK[ 0 ] );
    AL_SendOutput( port, 0xE0 + off, timbre->Wave[ 0 ] );
 
-   WRITE_TIMBRE_BYTE( 0x40 + off, timbre->Level[ 0 ] );
+   AL_SendOutput( port, 0x40 + off, timbre->Level[ 0 ] );
    slot = slotVoice[ voc ][ 1 ];
 
-   // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19950821L)
-   if ( AL_OPL3 )
-#else
    if ( AL_SendStereo )
-#endif
       {
       AL_SendOutputToPort( AL_LeftPort, 0xC0 + voice,
          ( timbre->Feedback & 0x0f ) | 0x20 );
@@ -358,15 +398,12 @@ static void AL_SetVoiceTimbre
       }
    else
       {
-      // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV >= 19950821L)
       if ( AL_OPL3 )
          {
          AL_SendOutput( port, 0xC0 + voc, ( timbre->Feedback & 0x0f ) |
             0x30 );
          }
       else
-#endif
          {
          AL_SendOutputToPort( ADLIB_PORT, 0xC0 + voice, timbre->Feedback );
          }
@@ -381,19 +418,12 @@ static void AL_SetVoiceTimbre
    // Let voice clear the release
    AL_SendOutput( port, 0x80 + carrierOffset, 0xff );
 
-   WRITE_TIMBRE_BYTE( 0x60 + carrierOffset, timbre->Env1[ 1 ] );
-   WRITE_TIMBRE_BYTE( 0x80 + carrierOffset, timbre->Env2[ 1 ] );
-   WRITE_TIMBRE_BYTE( 0x20 + carrierOffset, timbre->SAVEK[ 1 ] );
+   AL_SendOutput( port, 0x60 + carrierOffset, timbre->Env1[ 1 ] );
+   AL_SendOutput( port, 0x80 + carrierOffset, timbre->Env2[ 1 ] );
+   AL_SendOutput( port, 0x20 + carrierOffset, timbre->SAVEK[ 1 ] );
    AL_SendOutput( port, 0xE0 + carrierOffset, timbre->Wave[ 1 ] );
-// *** VERSIONS RESTORATION ***
-// FIXME REVERT HACK
-#if (LIBVER_ASSREV < 19950821L)
-#undef port
-#undef voc
-#undef carrierOffset
-#endif
-#undef WRITE_TIMBRE_BYTE
    }
+#endif
 
 
 /*---------------------------------------------------------------------

@@ -2116,3 +2116,52 @@ game.c, actors.c and premap.c.
 - METHOD: a body that differs at every site by the same leading instruction is a declaration fact (argument
   register), not an allocation outcome. Check all sites of an inline helper in the binary before fitting a
   function that uses it; three rounds of workers had tuned grouvline around the wrong body.
+
+## AL_SetVoiceTimbre: the tail written in both arms (2026-12-01; supervisor alone, user request)
+
+Scope: the last unmatched function outside the game units (Apogee Sound System, al_midi.c, 1:60b24, 1,112 B;
+14 differing bytes at +0x70 since 2026-11-28; the only exact form known needed an invented volatile struct and
+was rejected). Scratch: build/workers/alst/.
+
+- PROVEN (independent evidence) The Shadow Warrior prototype SW.EXE 1995-01-15 has Watcom line records for
+  51 modules: 24 of the Apogee Sound System (C:\PRG\AUDIO\source\*.c) and 27 of the Gravis GF1 library; its
+  AL_SetVoiceTimbre body is byte-identical to D3D's. The 38 records (lines 171..252 of the original al_midi.c)
+  show: (a) five declaration lines, so no extra locals; (b) two source lines in the percussion arm (192, 193) and
+  two lines after the else arm's code (205, 206) that carry no record; (c) the bank address (line 204) is emitted
+  as one uninterrupted run before the slot lookup (207), while later statements are freely interleaved by
+  Watcom 10's scheduler - the pattern of a block boundary between 204 and 207.
+- PROVEN (source) All three facts follow from one text: the statements `Voice[ voice ].timbre = patch;` and
+  `timbre = &ADLIB_TimbreBank[ patch ];` stand at the end of BOTH arms of `if ( channel == 9 )` (lines 192-193
+  and 203-204; the else arm has a blank line before them). The compiler merges the two identical tails into the
+  else arm's copy (hence one copy, the jump at +0x41 and no records for 192-193) and schedules that block apart
+  from the join block that starts with the slot lookup.
+- RESULT With that text and nothing else - plain Voice[ voice ] accesses, the percussion patch read in one
+  statement, plain AL_SendOutput calls - the unit verifies STRICT 26/26 (5,066 B) on the DOS host, CONST and
+  _BSS VERIFIED. The same natural text with the tail joined after the if gives 1,116 B and 696 differing bytes:
+  the earlier devices (CURRENT_VOICE byte-offset macro, drumPatch, value temporaries in WRITE_TIMBRE_BYTE) were
+  compensating for the joined form, exactly as grouvline's steering compensated for the wrong ksgn.
+- PROVEN (second oracle) Compiled with the unit's -d1, our function produces 38 line records with the same code
+  offsets and the same line numbers as January's after a constant shift of 64 lines (our file carries the
+  restoration's version conditionals above it): every statement, blank line and brace of the function sits on
+  the original line. This is source-level evidence independent of the code bytes.
+- Not reproduced: the two alignment bytes after the 18-byte offsetSlot table in _DATA (original 20 20, ours
+  72 20; source-read buffer residue, FINDINGS 2026-11-27). The unit's _DATA was never claimed verified.
+- LINE-RECORD AUDIT of the whole sound library (build/workers/alst/lineaudit.py; our build/verify objects against
+  SW.EXE 1995-01-15, relative line steps per function): 189 of 289 comparable functions have identical records.
+  The other 100 are a mixture of (a) version conditionals inside our functions that add lines, (b) January bodies
+  that already differ from December's (13 are shorter in SW), (c) real differences of statement layout in STRICT
+  functions. Class (c) marks where a matched function may still be a fitted text. Not pursued here.
+- METHOD (applies to the game code too): when a function's residue starts at the join of an if/else and both arms
+  end the same way in the original, try the tail written out in both arms before any allocation fitting. The
+  binary shows one copy either way; only allocation (and, with Watcom 10, scheduling) tells the forms apart.
+- INTEGRATION CHECKS: full DOS gate OK, 641/666 STRICT (214,576 bytes), no regression, verified data 10,630 and
+  verified _BSS 1,812,142 bytes unchanged. Build engine + A.ASM 123/123, MULTI 25/25, Apogee Sound System 375/375:
+  all 25 remaining non-STRICT functions are in the game units (GAME 11, SECTOR 4, PLAYER 3, ACTORS 3, GAMEDEF 2,
+  PREMAP 2).
+- PROVEN (compiler, 9.5b game profile; probe build/workers/alst/tm/tm.c, two functions that differ only in where
+  the common statements stand): Watcom 9.5 merges identical tails of the two arms of an if/else into one copy as
+  well, and the two source forms get different register allocations (tail in both arms: 96 B, one scratch
+  register saved; tail joined after the if: 104 B, three saved, the two global reads staged through registers).
+  So the lesson transfers to the game units: a join whose following code is allocated "wrongly" may be a tail that
+  the original wrote twice. 3D Realms' game code repeats statements across branches habitually (Duke 1.3D
+  ACTORS.C/SECTOR.C), which makes this a first-rank hypothesis for the 25 remaining functions.

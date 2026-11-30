@@ -468,7 +468,7 @@
      "status": "STRICT"
     },
     "AL_SetVoiceTimbre": {
-     "status": "NEAR_MATCH"
+     "status": "STRICT"
     },
     "AL_SetVoiceVolume": {
      "status": "STRICT"

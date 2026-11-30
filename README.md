@@ -46,8 +46,8 @@ size, so it can only grow by proving more of the original.
 | Game code (GAME, PREMAP, SECTOR, PLAYER, ACTORS, SOUNDS, MENUES, GAMEDEF) | `██████████░░░░░░░░░░░░░░░░░░░░`  32.0% | 118 / 143 | 68,048 / 212,556 |
 | Build engine (ENGINE.C + A.ASM) | `██████████████████████████████` 100.0% | 123 / 123 | 84,515 / 84,515 |
 | Multiplayer (MULTI.C) | `██████████████████████████████`  99.7% | 25 / 25 | 8,619 / 8,645 |
-| Apogee Sound System | `█████████████████████████████░`  97.1% | 374 / 375 | 52,282 / 53,853 |
-| **Whole program (all non-library code)** | `██████████████████░░░░░░░░░░░░`  59.4% | 640 / 666 | 213,464 / 359,569 |
+| Apogee Sound System | `██████████████████████████████`  99.1% | 375 / 375 | 53,394 / 53,853 |
+| **Whole program (all non-library code)** | `██████████████████░░░░░░░░░░░░`  59.7% | 641 / 666 | 214,576 / 359,569 |
 
 - Initialised data proven at its original address (CONST/_DATA): `███████░░░░░░░░░░░░░░░░░░░░░░░`  23.6% (10,630 of 45,056 file-backed bytes).
 - Uninitialised data (_BSS) whose layout is proven: 1,812,142 bytes.

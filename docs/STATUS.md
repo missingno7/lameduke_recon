@@ -8,7 +8,7 @@ Run `python tools/gate.py` then `python tools/status.py` for live numbers.
 | a_asm | 20 | 20 | 3,520 |
 | engine | 103 | 103 | 80,995 |
 | ass_adlibfx | 13 | 13 | 1,557 |
-| ass_al_midi | 26 | 25 | 3,954 |
+| ass_al_midi | 26 | 26 | 5,066 |
 | ass_awe32 | 13 | 13 | 2,263 |
 | ass_blastold | 51 | 51 | 7,029 |
 | ass_dma | 7 | 7 | 931 |
@@ -39,7 +39,7 @@ Run `python tools/gate.py` then `python tools/status.py` for live numbers.
 | game_premap | 12 | 10 | 5,413 |
 | game_actors | 18 | 15 | 6,712 |
 
-Totals: 640 STRICT / 666 functions, 213,464 bytes; LameDuke 266 STRICT (161,182 bytes); Apogee Sound System 374 (52,282 bytes); CODE_BYTES_MATCH 0; verified data 10,630 bytes, verified _BSS layout 1,812,142 bytes.
+Totals: 641 STRICT / 666 functions, 214,576 bytes; LameDuke 266 STRICT (161,182 bytes); Apogee Sound System 375 (53,394 bytes); CODE_BYTES_MATCH 0; verified data 10,630 bytes, verified _BSS layout 1,812,142 bytes.
 
 Identified, not reconstructed: Watcom 9.5 runtime (docs/RUNTIME_CENSUS.md), Creative AWE32 and Gravis GF1 vendor objects (docs/AUDIOLIB.md).
 
