@@ -1962,3 +1962,25 @@ Each entry names the command or artefact that supports it.
   0 CODE_BYTES_MATCH. All nine CONST pools still MISMATCH (70 of 126 alignment bytes differ: residue of the 1994
   library build). verified_data 10,630 and verified_bss 1,812,142 unchanged. Gate OK.
 
+## Feedback from the native port LameDuke32 (2026-11-30; D:/Prog/LameDuke32/docs/lameduke/RECON_FEEDBACK.md)
+- The port imported our sources on 2026-11-29 and ran them natively against the DOS captures. It reports NO
+  reconstruction logic error; every item is original undefined or layout-dependent behaviour, or a port issue.
+  All of it is consolidated in docs/ORIGINAL_BUGS.md. Checked here:
+- R7 (nested `include` terminator): RESOLVED as an original bug at instruction level - the branch
+  `textptr = bootleg_cache_alloc(j); textptr[j] = 0;` is inside parsecommand (STRICT, 5,476 B) and the allocator
+  (STRICT, 112 B) advances by exactly `j`; the original writes the terminator one byte past the allocation. The
+  runtime consequence the port saw (duplicate-definition warning) was not replayed under DOS.
+- R4 (checkhitceiling declared long in PLAYER, char in SECTOR; `test eax,eax` on a char return): original
+  cross-unit mismatch; both functions are STRICT and our headers keep the two declarations.
+- R1 (`<< 64` -> `shl ecx,0x40`), R3 (short passed as long* to findplayer), R6 (draw_water_distortion reads
+  before the frame buffer): original, inside matched code or already commented in the source.
+- O2-O5: four out-of-bounds accesses whose effect is fixed by the spacing of globals (sector[-1] = last sprite + 1
+  byte, sprite[-1].ang = extra[4094].tag[0], wall[-1] = tail of sector 1023, headspritesect[-1] = saved keyboard
+  vector selector). PROVEN preserved in our rebuilt executable: all four gaps equal the original's (the block is
+  displaced by 40 bytes as a whole). New regression check: `python -B tools/exe/check_layout.py`.
+- New facts from the port's writer traces: on the crane path the Y movement is the incoming ECX (X a caller-stack
+  word); the stale hitwall of 128 on L3 cursor 71 is the walldist argument pushed by moveexplosions' movesprite
+  call; with `cursectnum == -1` hitscan assigns nothing and hitsect is a stale script pointer pushed by
+  deletespritesect. These confirm that the remaining behavioural differences of our executable are exactly the
+  stale-stack reads tied to processinput's frame.
+
