@@ -26,6 +26,17 @@ PROVEN/STRONG/HYPOTHESIS/NEGATIVE) and `docs/TOOLCHAIN.md` before working.
   where possible. Never invent, modify or combine assembly sequences to obtain a match: that is fabricating code.
   (User decision 2026-11-27, widened from "PRAGMAS.H only": the rule protects against invented assembly, not against
   authentic historical code in another file. First case: grouvline's drawslab LOOP form from Ken's April-1994 ENGINE.C.)
+- Reconstructed inline primitives (user decision 2026-12-01; the only exception to the rule above): a historical
+  inline-assembly primitive that no surviving source attests may be reconstructed from binaries when ALL of these hold:
+  (a) its complete instruction sequence is identical at every site in the target binary and in at least one other
+  independently dated historical binary; (b) the calling convention (argument, result and modified registers) follows
+  from those sites, not from how well a candidate fits; (c) one declaration is used for every site in the tree; (d) the
+  held sources were searched and the negative result is recorded. Document it in FINDINGS and in a source comment at the
+  declaration, keeping apart what is RECOVERED (the instruction body, with the sites and binaries) and what is
+  INFERRED (the source-level declaration syntax, with the spellings that compile to the same code). This is not
+  permission to write assembly to obtain a match: a body seen at one site, differing between sites, assembled from
+  parts, or chosen because it fits remains fabricated code. First case: `ksgn` of December 1994 (12 sites in D3D.EXE
+  and SW.EXE 1995-01-15; src/engine/PRAGMAS.H).
 - Compiler options are per translation unit (one original .c compiled once from a makefile, e.g. MULTI's -5r). Never
   give individual functions different settings (#pragma or otherwise) or split units to fit bytes; a unit-level option
   change must be historically plausible and explain the whole unit.

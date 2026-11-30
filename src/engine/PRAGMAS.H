@@ -1154,12 +1154,20 @@
 	"skipnegate:",\
 	parm [eax]\
 
+// ksgn, December 1994 form. RECOVERED FROM BINARIES (AGENTS.md, reconstructed primitives; user decision 2026-12-01):
+// the five instructions are identical at all 10 sites of D3D.EXE 1994-12-30 (grouvline x2, moveeffectors x7,
+// moveactors x1) and at both grouvline sites of the Shadow Warrior prototype SW.EXE 1995-01-15. No dated Ken
+// source has this body; his later files (1995-03 onwards) use add ebx,ebx / sbb eax,eax / cmp eax,ebx / adc
+// with the argument in EBX. INFERRED: the declaration syntax. The argument register is EAX because every site
+// copies EAX to EBX first; EBX must be declared modified. Equivalent spellings (same code): modify [ebx],
+// modify exact [eax ebx], parm nomemory [eax] modify exact [eax ebx]. docs/FINDINGS.md 2026-12-01.
 #pragma aux ksgn =\
-	"add ebx, ebx",\
+	"mov ebx, eax",\
+	"add ebx, 0x80000000",\
 	"sbb eax, eax",\
-	"cmp eax, ebx",\
+	"add ebx, 0x7fffffff",\
 	"adc eax, 0",\
-	parm [ebx]\
+	parm [eax] modify [ebx]\
 
 	//eax = (unsigned min)umin(eax,ebx)
 #pragma aux umin =\

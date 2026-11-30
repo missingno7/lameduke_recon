@@ -2064,3 +2064,55 @@ NT-host probe compiles; the one integrated change was confirmed on the DOS host 
 - Width screen, still to read (may be allocation artefacts): execute (three `and r32,imm` we lack), checksectors
   (eight `movsx r,word` we lack), displayweapon (the original reloads the byte locals weapon_pos and gun_pos with
   movzx at seven sites where we keep a widened copy in a dword home), cheatkeys, operateactivators, main, dobonus.
+
+## grouvline: the December-1994 ksgn body and Ken's plain text (2026-12-01; supervisor alone, user request)
+
+Request: try to match grouvline with the Shadow Warrior prototype of 1995-01-15 (external/steam-swclassic/sw950115/
+SW.EXE, the closest binary donor: 2,167 B, same block counts). Scratch: build/workers/grouv/ (candidate in fin/,
+patches grouvline_engine.patch and grouvline_pragmas.patch against src/engine). The result depends on an
+inline-assembly body that no dated Ken source attests. INTEGRATED the same day after the user's decision: AGENTS.md
+now has a narrow exception for reconstructed inline primitives (identical body at every site of the target and in
+another dated binary, calling convention read from the sites, one declaration for the whole tree, recovered body and
+inferred syntax documented apart); the helper was replaced in src/engine/PRAGMAS.H and in the local pragmas of
+game.c, actors.c and premap.c.
+
+- PROVEN (binary) The sign helper of December 1994 is five instructions: mov ebx,eax / add ebx,0x80000000 /
+  sbb eax,eax / add ebx,0x7fffffff / adc eax,0. Every site in D3D.EXE has exactly this sequence including the
+  leading mov ebx,eax (10 of 10: grouvline +0x25c and +0x286, moveeffectors x7, moveactors x1; scan:
+  build/workers/grouv/sites.py). SW.EXE 1995-01-15 has it at both grouvline sites (2 of 2). The November-1994
+  Blood binaries were already known to share it. A helper declared with its argument in EBX can never produce
+  the leading copy at every site (our build loaded the argument straight into EBX), so the argument register was
+  EAX and the copy is part of the body.
+- NEGATIVE (source) No held text has this body: every ksgn/sgn definition in external/ (106 copies in the held source trees) is
+  the later add ebx,ebx / sbb eax,eax / cmp eax,ebx / adc form with the argument in EBX. The Capstone trees
+  (TekWar, Witchaven) and the PowerSlave demo carry Ken's engine as objects only, from mid-1995, after the change.
+- PROVEN (candidate, DOS host) With the body written as a pragma in Ken's style (argument in EAX, modify EBX) and
+  grouvline restored to Ken's own text, the ENGINE unit verifies STRICT 103/103, 80,995 bytes, CONST/_DATA/_BSS
+  VERIFIED (python -B tools/match.py --profile engine -i=build/workers/grouv/fin build/workers/grouv/fin/ENGINE.C).
+  The text is: Ken's March-1995 declarations and loops (y, temp, the two-statement swap, grid/dist updates in one
+  statement each), the April-1994 projection lines (x2 and y2 written out in full, then incr[0] and incr[1] repeat
+  the two expressions; xdimen for XDIM, the global angle and position names) and the April-1994 order of the
+  chained-mode page address (+0xa0000 before the page shift); the 320 and 640 lines are March's single statements.
+  All five steering devices of the previous candidate disappear (reordered declarations, gx/gy, the reused tempx,
+  the split page and projection statements): they were compensating for the wrong helper body.
+- RECOVERED versus INFERRED. Recovered from the binaries: the five instructions and their order, that the
+  argument arrives in EAX and the result leaves in EAX, and that EBX is destroyed. Inferred: the source-level
+  declaration. Adopted spelling, in the style of Ken's other pragmas (mulscale: parm ... modify [edx]): argument
+  list [eax], modify [ebx]. Equivalent spellings that compile grouvline to the same bytes: modify exact [eax ebx],
+  and parm nomemory [eax] modify exact [eax ebx]. Not equivalent: no modify clause (the compiler keeps a live value
+  in EBX across the helper; 81 of 89 blocks). Whether Ken's file spelled it as one of these, or under another
+  helper name, is unknown; the game units keep their own local copy of the pragma as before, with the same body.
+- INTEGRATION CHECKS (2026-12-01): full DOS gate OK, 640/666 STRICT (213,464 bytes; ENGINE 103/103, GAME 38/49,
+  PREMAP 10/12, ACTORS 15/18 as before), no regression, every data-segment proof kept. Entry-state replay of the
+  audited functions rebuilt from the new sources (build/workers/audit-check-all, native, 175 recordings): moveactors
+  10,572 / 10,572 equal, processinput 10,572, checksectors 10,572, cheatkeys 10,621, operatesectors 848 - identical
+  to the run of 2026-11-29.
+- GAME units (scratch copies in build/workers/grouv/g): replacing the present local ksgn pragma (immediate pair
+  with the argument in EBX, written before the pragma rule existed and equally unattested) by the EAX form loses
+  no STRICT function; moveeffectors 424 -> 426 of 492 blocks at the same size, moveactors unchanged (504 of 521).
+  No STRICT function uses ksgn: all ten sites are in the three unmatched functions.
+- The SW donor itself is not a closer text than ours: 500 of 634 instructions equal after masking (short umost and
+  dmost, a half-width global, dec/jnz slab loop). Its value was the second dated witness of the helper body.
+- METHOD: a body that differs at every site by the same leading instruction is a declaration fact (argument
+  register), not an allocation outcome. Check all sites of an inline helper in the binary before fitting a
+  function that uses it; three rounds of workers had tuned grouvline around the wrong body.

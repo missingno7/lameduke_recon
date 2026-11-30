@@ -4700,18 +4700,17 @@ permanentwritesprite (long thex, long they, short tilenum, signed char shade,
 
 }
 
+// grouvline: Ken Silverman's own text. Declarations, loops and the 320/640 page lines as in his ENGINE.C of
+// 1995-03-28; the projection lines (x2, y2 written out, then incr[]) and the order of the chained-mode page
+// address as in BUIL0422/ENGINE.C (1994-04-22). Needs the December-1994 ksgn of PRAGMAS.H (argument in EAX).
 grouvline (long xscr, long d1, long d2, short sectnum)
 {
 	char *ptr;
 	signed char shade;
-	/* COMPILER_STEERED. Preserve the indexed array homes in both traversals. */
-	long dist[2];
-	short index;
-	long pinc;
-	short dir[2];
-	long dinc[2], grid[2], p, lastdist;
-	long gx, gy, incr[2], tempx, tempy, x1, y1, y2, x2, sty, stx, cnt, dend;
-	long zoffs, heibufoffs, tilebufoffs, they, um, dm, zx, dat, col;
+	short dir[2], index;
+	long dist[2], dinc[2], incr[2], p, pinc, lastdist;
+	long grid[2], tempx, tempy, x1, y1, x2, y2, stx, sty, cnt, dend, temp;
+	long tilebufoffs, heibufoffs, zoffs, they, um, dm, y, zx, dat, col;
 
 	d1 >>= 6;
 	d2 >>= 6;
@@ -4729,35 +4728,30 @@ grouvline (long xscr, long d1, long d2, short sectnum)
 
 	if (option[0] == 0)
 	{
-		/* Finish the page address before programming the VGA sequencer. */
-		p = mul80(dmost[xscr]-1)+((xscr+viewoffset)>>2)+(page<<14)+0xa0000;
+		p = mul80(dmost[xscr]-1)+((xscr+viewoffset)>>2)+0xa0000+(page<<14);
 		koutpw(0x3c4,2+(256<<((xscr+viewoffset)&3)));
 		pinc = 80;
 	}
 	else if (option[0] != 7)
 	{
-		p = mul320(dmost[xscr]-1)+xscr+frameplace;
-		p += viewoffset;
+		p = mul320(dmost[xscr]-1)+xscr+frameplace+viewoffset;
 		pinc = 320;
 	}
 	else
 	{
-		p = mul640(dmost[xscr]-1)+xscr+frameplace;
-		p += viewoffset;
+		p = mul640(dmost[xscr]-1)+xscr+frameplace+viewoffset;
 		pinc = 640;
 	}
 
-	zx = xscr-(xdimen>>1);
-	tempy = (d1*zx)/(xdimen<<1); tempx = (d1>>2);
-	sty = (cosglobalang*tempx-singlobalang*tempy)>>12;
-	x1 = (globalposx<<6) + sty;
-	y1 = (cosglobalang*tempy+singlobalang*tempx)>>12;
-	y1 += (globalposy<<6);
-	tempy = (d2*zx)/(xdimen<<1); tempx = (d2>>2);
-	incr[0] = ((tempx*cosglobalang-tempy*singlobalang)>>12);
-	x2 = incr[0] + (globalposx<<6);
-	incr[1] = ((tempx*singlobalang+tempy*cosglobalang)>>12);
-	y2 = incr[1] + (globalposy<<6);
+	tempx = (d1>>2); tempy = (d1*(xscr-(xdimen>>1))) / (xdimen<<1);
+	x1 = (globalposx<<6) + ((tempx*cosglobalang - tempy*singlobalang)>>12);
+	y1 = (globalposy<<6) + ((tempy*cosglobalang + tempx*singlobalang)>>12);
+	tempx = (d2>>2); tempy = (d2*(xscr-(xdimen>>1))) / (xdimen<<1);
+	x2 = (globalposx<<6) + ((tempx*cosglobalang - tempy*singlobalang)>>12);
+	y2 = (globalposy<<6) + ((tempy*cosglobalang + tempx*singlobalang)>>12);
+
+	incr[0] = ((tempx*cosglobalang - tempy*singlobalang)>>12);
+	incr[1] = ((tempy*cosglobalang + tempx*singlobalang)>>12);
 
 	dir[0] = ksgn(incr[0]); incr[0] = klabs(incr[0]);
 	dir[1] = ksgn(incr[1]); incr[1] = klabs(incr[1]);
@@ -4794,8 +4788,8 @@ grouvline (long xscr, long d1, long d2, short sectnum)
 
 	um = umost[xscr] - globalhoriz;
 	dm = dmost[xscr] - globalhoriz;
-	/* COMPILER_STEERED. Reuse the projection temporary for the increment swap. */
-	tempx = incr[0]; incr[0] = incr[1]; incr[1] = -tempx;
+	temp = incr[0]; incr[0] = incr[1]; incr[1] = temp;
+	incr[1] = -incr[1];
 
 	if (waloff[sector[sectnum].floorpicnum] == -1) loadtile(sector[sectnum].floorpicnum);
 	if (waloff[sector[sectnum].floorheinum] == -1) loadtile(sector[sectnum].floorheinum);
@@ -4811,22 +4805,19 @@ grouvline (long xscr, long d1, long d2, short sectnum)
 	while (dist[index] < dend)
 	{
 		dat = groudat(grid[0],grid[1],heibufoffs);
-		tempy = divscale(zoffs-(dat<<8),dist[index],15);
-		if (tempy < 0) goto restisabove;
-		if (tempy <= dm)
+		y = divscale(zoffs-(dat<<8),dist[index],15);
+		if (y < 0) goto restisabove;
+		if (y <= dm)
 		{
 			ptr = (char *)(FP_OFF(palookup[globalpal])+(shade<<8)+groudat(grid[0],grid[1],tilebufoffs));
 			col = *ptr;
-			if (tempy <= um) goto finishgroudraw;
-			p = drawslab(p,dm-tempy+1,col,pinc);
-			dm = tempy-1;
+			if (y <= um) goto finishgroudraw;
+			p = drawslab(p,dm-y+1,col,pinc);
+			dm = y-1;
 		}
-		gx = grid[index];
-		gx += dir[index];
-		grid[index] = gx & 63;
+		grid[index] = ((grid[index]+dir[index])&63);
 		lastdist = dist[index];
-		gy = dinc[index];
-		dist[index] = lastdist + gy;
+		dist[index] += dinc[index];
 		cnt += incr[index];
 		index = (cnt >= 0);
 	}
@@ -4837,14 +4828,14 @@ grouvline (long xscr, long d1, long d2, short sectnum)
 	{
 		dat = groudat(grid[0],grid[1],heibufoffs);
 restisabove:
-		tempy = divscale(zoffs-(dat<<8),lastdist,15);
-		if (tempy <= dm)
+		y = divscale(zoffs-(dat<<8),lastdist,15);
+		if (y <= dm)
 		{
 			ptr = (char *)(FP_OFF(palookup[globalpal])+(shade<<8)+groudat(grid[0],grid[1],tilebufoffs));
 			col = *ptr;
-			if (tempy <= um) goto finishgroudraw;
-			p = drawslab(p,dm-tempy+1,col,pinc);
-			dm = tempy-1;
+			if (y <= um) goto finishgroudraw;
+			p = drawslab(p,dm-y+1,col,pinc);
+			dm = y-1;
 		}
 		grid[index] = ((grid[index]+dir[index])&63);
 		lastdist = dist[index];

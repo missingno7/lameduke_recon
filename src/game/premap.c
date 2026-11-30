@@ -146,10 +146,11 @@ extern signed char osyncvel[17], osyncsvel[17], osyncangvel[17];
 extern unsigned long osyncbits[17];
 extern struct sound_voice sound_voices[39];
 
-/* Inline Build helpers from the historical PRAGMAS.H. */
+/* Inline Build helpers from the historical PRAGMAS.H. ksgn is the December-1994 body recovered from the binaries
+   (argument in EAX); provenance and equivalent spellings in src/engine/PRAGMAS.H. */
 extern long ksgn(long value);
-#pragma aux ksgn = "add ebx,0x80000000" "sbb eax,eax" "add ebx,0x7fffffff" "adc eax,0" \
-    parm nomemory [ebx] modify exact [eax ebx];
+#pragma aux ksgn = "mov ebx,eax" "add ebx,0x80000000" "sbb eax,eax" "add ebx,0x7fffffff" "adc eax,0" \
+    parm [eax] modify [ebx];
 extern long klabs(long value);
 #pragma aux klabs = "test eax,eax" "jns skipnegate" "neg eax" "skipnegate:" \
     parm nomemory [eax];

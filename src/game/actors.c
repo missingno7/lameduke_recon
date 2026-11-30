@@ -5,10 +5,11 @@
 
 #include "actors.h"
 
-/* Ken's PRAGMAS.H sign helper, also used by PREMAP. */
+/* Ken's sign helper in its December-1994 body, recovered from the binaries (argument in EAX); provenance and
+   equivalent spellings in src/engine/PRAGMAS.H. */
 extern long ksgn(long value);
-#pragma aux ksgn = "add ebx,0x80000000" "sbb eax,eax" "add ebx,0x7fffffff" "adc eax,0" \
-    parm nomemory [ebx] modify exact [eax ebx];
+#pragma aux ksgn = "mov ebx,eax" "add ebx,0x80000000" "sbb eax,eax" "add ebx,0x7fffffff" "adc eax,0" \
+    parm [eax] modify [ebx];
 
 /* Tile names from the prototype DEFS.CON. */
 #define RADIUSEXPLOSION 46

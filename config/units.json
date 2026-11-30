@@ -225,7 +225,7 @@
      "status": "STRICT"
     },
     "grouvline": {
-     "status": "NEAR_MATCH"
+     "status": "STRICT"
     },
     "setsprite": {
      "status": "STRICT"
