@@ -2337,3 +2337,18 @@ DATA_SEGMENTS.md). Audit: build/workers/alst/lineaudit.py.
   wall loop `endwall = wallptr + wallnum; for (x = (short)wallptr; x < endwall; x++)`. `j` alone gives frame 0x5c;
   the combination restores 0x60. Open: case 4, 18 B and three instructions long
   (build/workers/h-dv-gsmall/f2/REPORT.md).
+- Joint helper round (2026-12-01; workers j-spawn, j-shoot, j-text): no candidate adopted.
+  - CORRECTION: dobonus contains nine expanded minitext loops, not three of nine (build/workers/j-text/REPORT.md).
+  - dobonus: a natural text without steering pairs all 159 blocks but reads the percentage at entry ESP-108
+    where the original uses ESP-104 (not exact, not proposed). minitext and the other text helpers are not the
+    cause; open question: the homes of the percentage and of `shade` together. 58 wordings recorded.
+  - shoot / spawn_pistol_tracer / processinput: 33 more wordings (91 with h-dv-player). Removing the firing scope
+    of shoot keeps it STRICT standalone, costs 16 caller blocks and fails all 29 captured crane entry states; the
+    direct decoy test fails the same 29. Open: the tracer's extra lifetime of the raw X. Needs new evidence.
+  - spawn / prelevel: 56 trials, canonical stays best (562/596 over both). PROVEN: the two-change prelevel
+    (direct GPSPEED store + split palette writes, without the split counter increment) reproduces all seven
+    caller stack homes and the 46-byte GPSPEED window; a tile-1360 control reproduces GPSPEED and the 74-byte
+    tile-761 window but merges stores the original emits in both arms (546/596). Source-first casing restores
+    three standalone homes of spawn and moves the caller homes (build/workers/j-spawn/REPORT.md, dos-audit.txt,
+    drip-audit.txt). STRONG: the two-change text is the base for further work on the caller's entry and case-13
+    exits; the split counter increment stays a HYPOTHESIS.
