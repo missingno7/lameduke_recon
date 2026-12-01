@@ -141,6 +141,10 @@ hide a misunderstanding.
   named fixup targets; `tools/widthscan.py` - operand-width screen of every NEAR function (a value the original
   computes in 32 bits and we narrow is a type fact, e.g. EGS zvel). Diagnostics only. A STRICT helper can be a
   false fit: check its callers and inline copies in the same unit (docs/FINDINGS.md, 2026-11-30).
+- `tools/inlinegraph.py [--md docs/INLINE_GRAPH.md]` - which game helper is expanded inline in which caller, with the
+  direct-call counts of our objects and of the original; `tools/inlineblame.py [--md docs/INLINE_BLAME.md]` - charges
+  every differing instruction of an unmatched function to its own text or to the inlined helper whose call line
+  produced it (unit recompiled with -d1). Diagnostics only. Read both before fitting a function that carries copies.
 - `tools/donors.py FUNC...` — one-stop donor lookup (source donors compiled with our Watcom 9.5, dated binary donors,
   Ken GAME.C ancestry, Duke 1.5 / extras / raynorpat hits). RULE: run it before writing or rewriting any function;
   start from the closest historical text and record which donor you used.

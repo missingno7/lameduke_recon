@@ -2165,3 +2165,55 @@ was rejected). Scratch: build/workers/alst/.
   So the lesson transfers to the game units: a join whose following code is allocated "wrongly" may be a tail that
   the original wrote twice. 3D Realms' game code repeats statements across branches habitually (Duke 1.3D
   ACTORS.C/SECTOR.C), which makes this a first-rank hypothesis for the 25 remaining functions.
+
+## Inline-helper-first review of the 25 unmatched game functions (2026-12-01; supervisor alone, user request)
+
+New tools: tools/inlinegraph.py (docs/INLINE_GRAPH.md) and tools/inlineblame.py (docs/INLINE_BLAME.md).
+Scratch: build/workers/inl/. No source change was integrated in this pass; everything below is evidence.
+
+- PROVEN (graph) For every function of the six game units the number of direct calls to each same-unit helper is
+  the same in our objects and in the original (no row in "direct calls that differ", matched or unmatched). So
+  Watcom's inline decisions are already reproduced everywhere: which call sites are expanded is not an open
+  question, and no helper is expanded in one build and called in the other. Note the -oe budget in action: dobonus
+  expands 3 of its 9 minitext calls and calls the other 6, in both builds.
+- METHOD (blame) Watcom 9.5 labels the instructions of an inlined helper with the line of the call. Compiling a
+  unit with -d1 (code unchanged, checked) therefore gives, for every instruction of an unmatched caller, the helper
+  call it belongs to. Differing rows per owner, largest first: animatesprites in displayrooms 740 (the caller's own
+  text: 37), spawn in prelevel 735 (own 108), minitext in dobonus 553 (own 98), setanimation in operatesectors 560
+  and activatewarpelevators 444 (own 730), shoot in processinput 493 and spawn_pistol_tracer 117 (own 156),
+  getpackets in sync 175 and in waitforeverybody 159 (own 90 and 22). Functions whose differences are almost all
+  in their own text: execute, parse, checksectors, cheatkeys, operateactivators, displayweapon, moveeffectors,
+  spawn, moveactors.
+- PROVEN (contexts) Several helpers are exact in more contexts than their standalone copy, which bounds what can be
+  wrong with their text: displayrooms' own text and one expanded animatesprites are exact inside STRICT
+  nonsharedkeys and STRICT playback; getpackets is exact inside STRICT wait_for_players; myos and next_text_shade
+  inside STRICT displaystatus and cameratext; minitext differs by 6 of 78 rows in operatefta and 16 of 231 in
+  displayhighscores but 553 of 485 in dobonus. For these the remaining differences belong to the caller's context
+  (which values get registers), not to a second wrong fact like EGS's zvel. No STRICT context exists for shoot,
+  setanimation, activatewarpelevators, ifhitbyweapon, ssp, move_actor, getincangle, numtext and operateforcefields
+  beyond their standalone copies: those are the helpers where a wrong text can still hide.
+- PROVEN (decoder copies) In waitforeverybody and in sync the two expanded copies of getpackets differ from the
+  original only in a handful of two-way choices (bit-test result in ECX or ESI at four sites, the final byte
+  shifted in ECX or ESI). Original, master copy then slave copy: C C S S s / C C C C c. Ours: C S C S c /
+  C C S C s. The choice pattern travels with the structure around the calls: slave written first gives it
+  C C C C c (the original's slave pattern) with the layout reversed; `if (!=) goto slave; master; return; slave:`
+  gives master-first layout with C S S C c / C C C C c, the slave copy right and the master copy two sites off.
+  Six structures tested (build/workers/inl/w1..w3.py), none reproduces both copies; the canonical form stays
+  (989 differing bytes; the alternatives 1,169 to 1,257). The pattern is a per-copy tie outcome, as in
+  docs/TIEFLIP.md, now characterised per site.
+- PROVEN (displayrooms) Both expanded copies of animatesprites keep the loop counter j in EDI and the sector on
+  the stack in the original; ours keeps j on the stack and the sector in a register (frame 0x18 against 0x14).
+  Writing drawmasks() (Duke 1.3D has it in both arms) into both arms changes nothing.
+- NEGATIVE (spawn_pistol_tracer, 592 B, no donor) The original computes the aim angle once (ang - 16 +
+  ((6 - gun position) << 4)), keeps it in a stack home, adds 1024 to it for the dot and reuses the home for the
+  dot's size; it widens the parameter in place (cwde) and has one more stack slot than any natural text gives,
+  holding the player's x across the evaluation of the y argument. So the present macro that re-expands the angle
+  at each use is not what the original did. 72 arrangements of the natural statements, 28 type combinations and 24
+  forms with a separate vertical-aim local were tried: the best natural text has fewer differing bytes (337
+  against 413) but FEWER matched blocks, standalone (3 of 5 against 4) and inside processinput (354 of 422 against
+  392), so it was not taken. Open; the byte count alone would have chosen it.
+- Whole executable (tools/link/link.py after the engine and sound fixes): the natural link resolves with no
+  undefined symbol and the image has exactly the original's length, 685,121 bytes. Agreement at fixed offsets is
+  21.8 % because every size deviation in a game function displaces all later code; with the engine, MULTI, A.ASM
+  and the sound library exact, the only code whose size differs is in the game units (processinput +6,
+  moveeffectors +13, operatesectors +100, execute +5, displayrooms +32, operateactivators -4).
