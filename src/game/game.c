@@ -2397,7 +2397,6 @@ void moveeffectors(void)
     short startwall;
     short endwall;
     short k;
-    long *height;
     short p;
     long *t;
     long x;
@@ -2969,17 +2968,17 @@ void moveeffectors(void)
             if (t[0] == 0)
                 break;
             if (sprite[i].ang == 1536)
-                height = &sector[sect].ceilingz;
+                l = (long)&sector[sect].ceilingz;
             else
-                height = &sector[sect].floorz;
+                l = (long)&sector[sect].floorz;
             if (t[0] == 1) {
-                sprite[i].xvel = ksgn(sprite[i].z - *height) * (sprite[i].yvel << 4);
+                sprite[i].xvel = ksgn(sprite[i].z - *(long *)l) * (sprite[i].yvel << 4);
                 t[0]++;
             }
             if (sector[sect].extra == 0) {
-                *height += sprite[i].xvel;
-                if (klabs(*height - sprite[i].z) < 1024) {
-                    *height = sprite[i].z;
+                *(long *)l += sprite[i].xvel;
+                if (klabs(*(long *)l - sprite[i].z) < 1024) {
+                    *(long *)l = sprite[i].z;
                     deletesprite(i);
                     goto BOLT;
                 }
@@ -3096,23 +3095,16 @@ void moveeffectors(void)
                 sprite[i].shade = 0;
             } else
                 sector[sect].floorz += sprite[i].zvel;
-            {
-                long j;
-
-                for (j = headspritesect[sect]; j >= 0; j = nextspritesect[j])
-                    if (sprite[j].statnum != STAT_EFFECTOR && sprite[j].statnum != STAT_PLAYER) {
-                        sprite[j].x += l;
-                        sprite[j].y += x;
-                        setsprite(j, sprite[j].x, sprite[j].y, sprite[j].z + sprite[i].zvel);
-                    }
-            }
+            for (j = headspritesect[sect]; j >= 0; j = nextspritesect[j])
+                if (sprite[j].statnum != STAT_EFFECTOR && sprite[j].statnum != STAT_PLAYER) {
+                    sprite[j].x += l;
+                    sprite[j].y += x;
+                    setsprite(j, sprite[j].x, sprite[j].y, sprite[j].z + sprite[i].zvel);
+                }
             for (p = connecthead; p >= 0; p = connectpoint2[p])
                 if (ps[p].cursectnum == sect && ps[p].on_ground) {
-                    long newx = l + ps[p].posx;
-                    long newy = x + ps[p].posy;
-
-                    ps[p].posx = newx;
-                    ps[p].posy = newy;
+                    ps[p].posx += l;
+                    ps[p].posy += x;
                     ps[p].posz += sprite[i].zvel;
                     setsprite(ps[p].i, ps[p].posx, ps[p].posy, ps[p].posz + 9216);
                 }
