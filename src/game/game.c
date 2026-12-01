@@ -1693,9 +1693,7 @@ play:
             if (ps[screenpeek].newowner >= 0)
                 cameratext();
             else {
-                short view = screenpeek; /* COMPILER_STEERED: use a local view index for the weapon. */
-
-                displayweapon(view);
+                displayweapon(screenpeek);
                 i = screenpeek;
                 displaystatus(i);
                 i = screenpeek;

@@ -2312,3 +2312,12 @@ DATA_SEGMENTS.md). Audit: build/workers/alst/lineaudit.py.
   costs 46 blocks in processinput; removing `old_sz` from shoot keeps it STRICT standalone and costs two caller
   blocks. Lead: the turret tile cast in moveactors adds a narrowing the original lacks; removing it alone loses
   nine blocks.
+- Donor reading, second round (2026-12-01; workers h-dv-gbig, h-dv-gsmall, h-dv-gamedef). Integrated: main calls
+  `displayweapon(screenpeek);` directly as Duke 1.5 does; the COMPILER_STEERED local `view` is gone (main 302 ->
+  304/308 blocks, extent 7,456 B, 16 B short of the original). NEGATIVE: displayrooms, dobonus, sync,
+  waitforeverybody, operatefta, strget, update_menu_cursor, displayhighscores, lotsofglass unchanged by donor
+  wordings (reports in the worker directories); parse 198/202, execute 223/236, prelevel 297/320 unchanged over 19
+  DOS trials. Leads: (HYPOTHESIS) moveeffectors case 23 reuses `j` (22 -> 25/26 blocks in the case, three blocks
+  lost elsewhere); (PROVEN at the site) the direct GPSPEED store of Duke 1.5 in prelevel reproduces 46 bytes and
+  four references of the original, but the function drops to 293/320 through displaced blocks of the inlined
+  spawn (build/workers/h-dv-gamedef/REPORT.md).
