@@ -2271,3 +2271,26 @@ DATA_SEGMENTS.md). Audit: build/workers/alst/lineaudit.py.
   say nothing about either. UNDERDETERMINED with the held material; no padding was fitted.
 - Left as found: GUS_ErrorString (one source line more than January before the INI error arm) and MV_Kill (one
   line fewer before the final MV_SetErrorCode); both STRICT, both noted here rather than adjusted by guess.
+
+## Game helpers, round of 2026-12-01 (workers h-sector, h-premap, h-tails)
+
+- PROVEN (spawn, crane tile 1175): the stores `msy[tempwallptr + 2] = s;` and `hittype[i][1] = sprite[s].sectnum;`
+  stand before the repeats and the coordinate copy, as in the Duke 1.5 text. spawn 261 -> 262/276 blocks, prelevel
+  297/320 unchanged; integrated. Seven other differences shared by the standalone spawn and its copy in prelevel
+  (casing coordinates, effector-3 palette packing, moving-wall offsets, subway argument, loop form and final
+  stores) were tested with 60 wordings: no effect or a loss (build/workers/h-premap/followup/REPORT.md).
+- PROVEN: the "tile-1404 divisor hoist" recorded for spawn/prelevel no longer exists in the current source.
+- PROVEN (stack roles, spawn): the original has no local that ours lacks; our `s` holds the slot the original
+  gives to `i` (standalone), `endwall` the inline one. Allocation outcome, not a missing or extra variable.
+- PROVEN (setanimation): its sector parameter is short. All 23 inline copies in the original reuse the incoming
+  sector bits without extension; a long parameter keeps the standalone helper STRICT but adds 23 sign extensions
+  (+152 B in operatesectors). Not a false fit of the EGS kind (build/workers/h-sector/CALL_SITES.md).
+- PROVEN (operatesectors, +100 B): 19 B in the setanimation windows, 8 B in the warp windows, 10 B in the
+  animation lookups, 64 B outside. The 22 extra instructions outside are 21 register transfers of different values
+  and no extensions: no single declaration explains them (build/workers/h-sector/INSTRUCTION_DELTA.md). 23 width
+  controls tested; closest 10,364 B (original 10,288) at 362 instead of 380 blocks and losing checkhitceiling.
+- PROVEN (Watcom 9.5, game_oe): a tail copied into the arms of an if/else is NOT merged back when it contains a
+  call that is expanded inline (displayrooms 3,300 -> 6,100 B, four drawrooms calls instead of two). The
+  both-arms form is therefore only a candidate for small tails without inlined calls. 29 single-site tail forms in
+  game.c and player.c: none admissible (build/workers/h-tails/LEDGER.md); the rest of the 191 ranked forms is run
+  by h-tails2.

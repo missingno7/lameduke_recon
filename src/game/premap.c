@@ -379,6 +379,10 @@ void spawn(long j, short pn)
         msx[tempwallptr + 2] = sprite[i].z;
         for (s = headspritestat[STAT_DEFAULT]; s >= 0; s = nextspritestat[s]) {
             if (sprite[s].picnum == 1174 && sprite[s].hitag == sprite[i].hitag) {
+                msy[tempwallptr + 2] = s;
+
+                hittype[i][1] = sprite[s].sectnum;
+
                 sprite[s].xrepeat = 48;
                 sprite[s].yrepeat = 128;
                 msx[tempwallptr + 1] = sprite[s].x;
@@ -386,9 +390,7 @@ void spawn(long j, short pn)
                 sprite[s].x = sprite[i].x;
                 sprite[s].y = sprite[i].y;
                 sprite[s].z = sprite[i].z;
-                hittype[i][1] = sprite[s].sectnum;
                 sprite[s].shade = sprite[i].shade;
-                msy[tempwallptr + 2] = s;
                 setsprite(s, sprite[s].x, sprite[s].y, sprite[s].z);
                 break;
             }
