@@ -884,16 +884,15 @@ void prelevel(void)
             ps[0].one_parallax_sectnum = i;
         if ((sector[i].lotag & 32767) == 32767)
             ps[0].max_secret_rooms++;
-        else if (sector[i].lotag == 2)
-            sector[i].ceilingpal = sector[i].floorpal = 1;
+        else if (sector[i].lotag == 2) {
+            sector[i].floorpal = 1;
+            sector[i].ceilingpal = 1;
+        }
     }
     for (i = headspritestat[STAT_DEFAULT]; i >= 0; i = nexti) {
         nexti = nextspritestat[i];
         if (sprite[i].picnum == 310) {
-            struct sectortype *sc;
-
-            sc = &sector[sprite[i].sectnum];
-            sc->extra = sprite[i].lotag;
+            sector[sprite[i].sectnum].extra = sprite[i].lotag;
             deletesprite(i);
         }
     }
@@ -942,7 +941,8 @@ void prelevel(void)
             /* fall through */
         case 764: case 765: case 766: case 767:
             animwall[numanimwalls].wallnum = i;
-            animwall[numanimwalls++].tag = wall[i].picnum;
+            animwall[numanimwalls].tag = wall[i].picnum;
+            numanimwalls++;
             break;
         case 406:
             wall[i].picnum = 405;

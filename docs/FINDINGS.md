@@ -2321,3 +2321,12 @@ DATA_SEGMENTS.md). Audit: build/workers/alst/lineaudit.py.
   lost elsewhere); (PROVEN at the site) the direct GPSPEED store of Duke 1.5 in prelevel reproduces 46 bytes and
   four references of the original, but the function drops to 293/320 through displaced blocks of the inlined
   spawn (build/workers/h-dv-gamedef/REPORT.md).
+- prelevel (2026-12-01, worker h-dv-gamedef round 2; 37 DOS trials): integrated three donor wordings, 297 ->
+  300/320 blocks, spawn 262/276 unchanged, PREMAP 10/12 STRICT kept. (1) STRONG: the GPSPEED tag is stored as
+  `sector[sprite[i].sectnum].extra = sprite[i].lotag;` (Duke 1.5); our pointer local `sc` did not exist.
+  (2) STRONG: lotag 2 writes `sector[i].floorpal = 1; sector[i].ceilingpal = 1;` as two statements. (3)
+  HYPOTHESIS: `animwall[numanimwalls].tag = wall[i].picnum; numanimwalls++;` (Duke 1.5 PREMAP.C 854-855 increments
+  in its own statement). Evidence against (3) as the right third piece: with (1)+(2) only the function has 296
+  blocks, but the GPSPEED site equals the original in all 46 bound bytes and all seven stack homes of the original
+  are reproduced; with (3) added the store compiles to 38 bytes and homes move
+  (build/workers/h-dv-gamedef/f2/REPORT.md, HOMES.md, palette/premap.c).
