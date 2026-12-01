@@ -51,9 +51,6 @@ enum MIDI_Errors
 
 #define MIDI_MaxVolume 255
 
-#if (LIBVER_ASSREV >= 19950821L)
-extern char MIDI_PatchMap[ 128 ];
-#endif
 
 typedef struct
    {
@@ -84,19 +81,8 @@ void MIDI_PauseSong( void );
 int  MIDI_SongPlaying( void );
 void MIDI_StopSong( void );
 int  MIDI_PlaySong( unsigned char *song, int loopflag );
-// *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19950821L)
 unsigned long MIDI_GetPosition( void );
 void  MIDI_SetPosition( unsigned long PositionInTicks );
-#else
-void MIDI_SetTempo( int tempo );
-int  MIDI_GetTempo( void );
-void MIDI_SetSongTick( unsigned long PositionInTicks );
-void MIDI_SetSongTime( unsigned long milliseconds );
-void MIDI_SetSongPosition( int measure, int beat, int tick );
-void MIDI_GetSongPosition( songposition *pos );
-void MIDI_GetSongLength( songposition *pos );
-#endif
 void MIDI_LoadTimbres( void );
 void MIDI_UnlockMemory( void );
 int  MIDI_LockMemory( void );

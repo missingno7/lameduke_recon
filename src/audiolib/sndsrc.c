@@ -44,9 +44,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include "sndcards.h"
 #include "user.h"
 #include "sndsrc.h"
-#if (LIBVER_ASSREV < 20011231L) // *** VERSIONS RESTORATION ***
 #include "memcheck.h"
-#endif
 
 #define TRUE  ( 1 == 1 )
 #define FALSE ( !TRUE )
@@ -147,9 +145,8 @@ static void SS_ServiceInterrupt
 
    {
    int port = SS_Port;
-   int callback;
+   int callback = FALSE;
 
-   callback = FALSE;
    while( ( inp( port + 1 ) & 0x40 ) == 0 )
       {
       outp( port, *SS_SoundPtr++ );
@@ -174,6 +171,7 @@ static void SS_ServiceInterrupt
          callback = TRUE;
          }
       }
+
 
    if ( callback == TRUE && SS_CallBack != NULL )
       {

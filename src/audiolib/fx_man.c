@@ -37,17 +37,12 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include "sndscape.h"
 #include "guswave.h"
 #include "sndsrc.h"
-// *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19960116L)
 #include "adlibfx.h"
 #include "pcfx.h"
-#endif
 #include "ll_man.h"
 #include "user.h"
 #include "fx_man.h"
-#if (LIBVER_ASSREV < 19960116L) // *** VERSIONS RESTORATION ***
 #include "memcheck.h"
-#endif
 
 #define TRUE  ( 1 == 1 )
 #define FALSE ( !TRUE )
@@ -56,10 +51,6 @@ static unsigned FX_MixRate;
 
 int FX_SoundDevice = -1;
 int FX_ErrorCode = FX_Ok;
-// *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV >= 19950821L)
-int FX_Installed = FALSE;
-#endif
 
 void TextMode( void );
 #pragma aux TextMode =  \
@@ -109,8 +100,6 @@ char *FX_ErrorString
                ErrorString = PAS_ErrorString( PAS_Error );
                break;
 
-            // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19960116L)
             case Adlib :
                ErrorString = ADLIBFX_ErrorString( ADLIBFX_Error );
                break;
@@ -118,7 +107,6 @@ char *FX_ErrorString
             case PC :
                ErrorString = PCFX_ErrorString( PCFX_Error );
                break;
-#endif
 
 
             case UltraSound :
@@ -170,10 +158,7 @@ int FX_SetupCard
    )
 
    {
-   // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19960116L)
    BLASTER_CONFIG Blaster;
-#endif
    int status;
    int DeviceStatus;
 
@@ -185,22 +170,14 @@ int FX_SetupCard
       {
       case SoundBlaster :
       case Awe32 :
-      // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19960116L)
          DeviceStatus = BLASTER_GetEnv( &Blaster );
          if ( DeviceStatus != BLASTER_Ok )
-#else
-         DeviceStatus = BLASTER_Init();
-         if ( DeviceStatus != BLASTER_Ok )
-#endif
             {
             FX_SetErrorCode( FX_SoundCardError );
             status = FX_Error;
             break;
             }
 
-         // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19960116L)
          BLASTER_SetCardSettings( Blaster );
 
          DeviceStatus = BLASTER_Init();
@@ -210,7 +187,6 @@ int FX_SetupCard
             status = FX_Error;
             break;
             }
-#endif
          device->MaxVoices = 8;
          BLASTER_GetCardInfo( &device->MaxSampleBits, &device->MaxChannels );
          break;
@@ -229,15 +205,12 @@ int FX_SetupCard
          PAS_GetCardInfo( &device->MaxSampleBits, &device->MaxChannels );
          break;
 
-      // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19960116L)
       case Adlib :
       case PC :
          device->MaxVoices     = 1;
          device->MaxChannels   = 1;
          device->MaxSampleBits = status;
          break;
-#endif
 
       case GenMidi :
       case SoundCanvas :
@@ -284,10 +257,6 @@ int FX_SetupCard
    }
 
 
-
-
-
-
 /*---------------------------------------------------------------------
    Function: FX_Init
 
@@ -328,10 +297,6 @@ int FX_Init
       case SoundMan16 :
       case SoundSource :
       case TandySoundSource :
-      // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV >= 19950821L)
-      case UltraSound :
-#endif
          mode = 0;
          if ( numchannels == 2 )
             {
@@ -349,9 +314,6 @@ int FX_Init
             }
          break;
 
-      // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19960116L)
-#if (LIBVER_ASSREV < 19950821L)
       case UltraSound :
          devicestatus = GUSWAVE_Init( numvoices );
          if ( devicestatus != GUSWAVE_Ok )
@@ -361,7 +323,6 @@ int FX_Init
             }
          break;
 
-#endif
       case Adlib :
          devicestatus = ADLIBFX_Init();
          if ( devicestatus != ADLIBFX_Ok )
@@ -380,7 +341,6 @@ int FX_Init
             }
          break;
 
-#endif // LIBVER_ASSREV
       default :
          FX_SetErrorCode( FX_InvalidCard );
          status = FX_Error;
@@ -390,13 +350,6 @@ int FX_Init
       {
       LL_UnlockMemory();
       }
-   // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV >= 19950821L)
-   else
-      {
-      FX_Installed = TRUE;
-      }
-#endif
 
 done:
    return( status );
@@ -418,13 +371,6 @@ int FX_Shutdown
    {
    int status;
 
-   // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV >= 19950821L)
-   if ( !FX_Installed )
-      {
-      return( FX_Ok );
-      }
-#endif
 
    status = FX_Ok;
    switch( FX_SoundDevice )
@@ -435,10 +381,6 @@ int FX_Shutdown
       case SoundMan16 :
       case SoundSource :
       case TandySoundSource :
-      // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV >= 19950821L)
-      case UltraSound :
-#endif
          status = MV_Shutdown();
          if ( status != MV_Ok )
             {
@@ -447,14 +389,10 @@ int FX_Shutdown
             }
          break;
 
-      // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19960116L)
-#if (LIBVER_ASSREV < 19950821L)
       case UltraSound :
          GUSWAVE_Shutdown();
          break;
 
-#endif
       case Adlib :
          ADLIBFX_Shutdown();
          break;
@@ -463,16 +401,11 @@ int FX_Shutdown
          PCFX_Shutdown();
          break;
 
-#endif // LIBVER_ASSREV
       default :
          FX_SetErrorCode( FX_InvalidCard );
          status = FX_Error;
       }
 
-   // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV >= 19950821L)
-   FX_Installed = FALSE;
-#endif
    LL_UnlockMemory();
 
    return( status );
@@ -503,21 +436,13 @@ int FX_SetCallBack
       case SoundMan16 :
       case SoundSource :
       case TandySoundSource :
-      // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV >= 19950821L)
-      case UltraSound :
-#endif
          MV_SetCallBack( function );
          break;
 
-      // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19960116L)
-#if (LIBVER_ASSREV < 19950821L)
       case UltraSound :
          GUSWAVE_SetCallBack( function );
          break;
 
-#endif
       case Adlib :
          ADLIBFX_SetCallBack( function );
          break;
@@ -526,7 +451,6 @@ int FX_SetCallBack
          PCFX_SetCallBack( function );
          break;
 
-#endif // LIBVER_ASSREV
       default :
          FX_SetErrorCode( FX_InvalidCard );
          status = FX_Error;
@@ -578,36 +502,22 @@ void FX_SetVolume
       case WaveBlaster :
          break;
 
-      // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19960116L)
       case SoundSource :
       case TandySoundSource :
-#endif
          MV_SetVolume( volume );
          break;
 
-      // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19960116L)
       case Adlib :
          ADLIBFX_SetTotalVolume( volume );
          break;
 
-#endif
       case UltraSound :
          GUSWAVE_SetVolume( volume );
          break;
 
-      // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19960116L)
       case PC :
          PCFX_SetTotalVolume( volume );
          break;
-#else
-      case SoundSource :
-      case TandySoundSource :
-         MV_SetVolume( volume );
-         break;
-#endif
       }
    }
 
@@ -660,8 +570,6 @@ int FX_GetVolume
          volume = GUSWAVE_GetVolume();
          break;
 
-      // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19960116L)
       case Adlib :
          volume = ADLIBFX_GetTotalVolume();
          break;
@@ -670,7 +578,6 @@ int FX_GetVolume
          volume = PCFX_GetTotalVolume();
          break;
 
-#endif
       case SoundSource :
       case TandySoundSource :
          volume = MV_GetVolume();
@@ -682,94 +589,6 @@ int FX_GetVolume
    return( volume );
    }
 
-
-
-
-
-
-
-
-
-
-// *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV >= 19950821L)
-/*---------------------------------------------------------------------
-   Function: FX_GetMaxReverbDelay
-
-   Returns the maximum delay time for reverb.
----------------------------------------------------------------------*/
-
-int FX_GetMaxReverbDelay
-   (
-   void
-   )
-
-   {
-   return MV_GetMaxReverbDelay();
-   }
-
-
-/*---------------------------------------------------------------------
-   Function: FX_GetReverbDelay
-
-   Returns the current delay time for reverb.
----------------------------------------------------------------------*/
-
-int FX_GetReverbDelay
-   (
-   void
-   )
-
-   {
-   return MV_GetReverbDelay();
-   }
-
-
-/*---------------------------------------------------------------------
-   Function: FX_SetReverbDelay
-
-   Sets the delay level of reverb to add to mix.
----------------------------------------------------------------------*/
-
-void FX_SetReverbDelay
-   (
-   int delay
-   )
-
-   {
-   MV_SetReverbDelay( delay );
-   }
-#endif // LIBVER_ASSREV
-
-
-
-// *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV >= 19960514L)
-/*---------------------------------------------------------------------
-   Function: FX_EndLooping
-
-   Stops the voice associated with the specified handle from looping
-   without stoping the sound.
----------------------------------------------------------------------*/
-
-int FX_EndLooping
-   (
-   int handle
-   )
-
-   {
-   int status;
-
-   status = MV_EndLooping( handle );
-   if ( status == MV_Error )
-      {
-      FX_SetErrorCode( FX_MultiVocError );
-      status = FX_Warning;
-      }
-
-   return( status );
-   }
-#endif
 
 /*---------------------------------------------------------------------
    Function: FX_SetPan
@@ -787,8 +606,6 @@ int FX_SetPan
    )
 
    {
-// *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19960116L)
    int status = FX_Ok;
 
    switch( FX_SoundDevice )
@@ -797,9 +614,6 @@ int FX_SetPan
       case Awe32 :
       case ProAudioSpectrum :
       case SoundMan16 :
-#if (LIBVER_ASSREV >= 19950821L) // VERSIONS RESTORATION
-      case UltraSound :
-#endif
       case SoundSource :
       case TandySoundSource :
          status = MV_SetPan( handle, vol, left, right );
@@ -819,9 +633,7 @@ int FX_SetPan
             }
          break;
 
-#if (LIBVER_ASSREV < 19950821L) // VERSIONS RESTORATION
       case UltraSound :
-#endif
       case PC :
          break;
 
@@ -829,16 +641,6 @@ int FX_SetPan
          FX_SetErrorCode( FX_InvalidCard );
          status = FX_Error;
       }
-#else // LIBVER_ASSREV
-   int status;
-
-   status = MV_SetPan( handle, vol, left, right );
-   if ( status == MV_Error )
-      {
-      FX_SetErrorCode( FX_MultiVocError );
-      status = FX_Warning;
-      }
-#endif // LIBVER_ASSREV
 
    return( status );
    }
@@ -857,9 +659,6 @@ int FX_SetPitch
    )
 
    {
-// *** VERSIONS RESTORATION ***
-// FIXME - Verify error codes come from the right enums, in ALL files
-#if (LIBVER_ASSREV < 19960116L)
    int status = FX_Ok;
 
    switch( FX_SoundDevice )
@@ -868,9 +667,6 @@ int FX_SetPitch
       case Awe32 :
       case ProAudioSpectrum :
       case SoundMan16 :
-#if (LIBVER_ASSREV >= 19950821L) // VERSIONS RESTORATION
-      case UltraSound :
-#endif
       case SoundSource :
       case TandySoundSource :
          status = MV_SetPitch( handle, pitchoffset );
@@ -881,17 +677,14 @@ int FX_SetPitch
             }
          break;
 
-#if (LIBVER_ASSREV < 19950821L) // VERSIONS RESTORATION
       case UltraSound :
          status = GUSWAVE_SetPitch( handle, pitchoffset );
-         // VERSIONS RESTORATION - A vanilla bug
          if ( handle == GUSWAVE_Error )
             {
             FX_SetErrorCode( FX_SoundCardError );
             }
          break;
 
-#endif
       case PC :
          break;
 
@@ -899,21 +692,9 @@ int FX_SetPitch
          FX_SetErrorCode( FX_InvalidCard );
          status = FX_Error;
       }
-#else // LIBVER_ASSREV
-   int status;
-
-   status = MV_SetPitch( handle, pitchoffset );
-   if ( status == MV_Error )
-      {
-      FX_SetErrorCode( FX_MultiVocError );
-      status = FX_Warning;
-      }
-#endif // LIBVER_ASSREV
 
    return( status );
    }
-
-
 
 
 /*---------------------------------------------------------------------
@@ -936,17 +717,12 @@ int FX_PlayVOC
    {
    int handle;
 
-// *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19960116L)
    switch( FX_SoundDevice )
       {
       case SoundBlaster :
       case Awe32 :
       case ProAudioSpectrum :
       case SoundMan16 :
-#if (LIBVER_ASSREV >= 19950821L) // VERSIONS RESTORATION
-      case UltraSound :
-#endif
       case SoundSource :
       case TandySoundSource :
          handle = MV_PlayVOC( ptr, pitchoffset, vol, left, right,
@@ -958,7 +734,6 @@ int FX_PlayVOC
             }
          break;
 
-#if (LIBVER_ASSREV < 19950821L) // VERSIONS RESTORATION
       case UltraSound :
          handle = GUSWAVE_PlayVOC( ptr, pitchoffset, 0, vol,
             priority, callbackval );
@@ -969,9 +744,7 @@ int FX_PlayVOC
             }
          break;
 
-#endif
       case Adlib :
-         // FIXME (RESTORATION) - Might be a vanilla bug here (swapped args)
          handle = ADLIBFX_Play( ptr, priority, vol, callbackval );
          if ( handle < ADLIBFX_Ok )
             {
@@ -993,24 +766,9 @@ int FX_PlayVOC
          FX_SetErrorCode( FX_InvalidCard );
          handle = FX_Error;
       }
-#else // LIBVER_ASSREV
-   handle = MV_PlayVOC( ptr, pitchoffset, vol, left, right,
-      priority, callbackval );
-   if ( handle == MV_Error )
-      {
-      FX_SetErrorCode( FX_MultiVocError );
-      handle = FX_Warning;
-      }
-#endif // LIBVER_ASSREV
 
    return( handle );
    }
-
-
-
-
-
-
 
 
 /*---------------------------------------------------------------------
@@ -1033,17 +791,12 @@ int FX_PlayVOC3D
    {
    int handle;
 
-// *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19960116L)
    switch( FX_SoundDevice )
       {
       case SoundBlaster :
       case Awe32 :
       case ProAudioSpectrum :
       case SoundMan16 :
-#if (LIBVER_ASSREV >= 19950821L) // VERSIONS RESTORATION
-      case UltraSound :
-#endif
       case SoundSource :
       case TandySoundSource :
          handle = MV_PlayVOC3D( ptr, pitchoffset, angle, distance,
@@ -1055,7 +808,6 @@ int FX_PlayVOC3D
             }
          break;
 
-#if (LIBVER_ASSREV < 19950821L) // VERSIONS RESTORATION
       case UltraSound :
          handle = GUSWAVE_PlayVOC( ptr, pitchoffset, angle, 255-distance,
             priority, callbackval );
@@ -1066,7 +818,6 @@ int FX_PlayVOC3D
             }
          break;
 
-#endif
       case Adlib :
          handle = ADLIBFX_Play( ptr, 255-distance, priority, callbackval );
          if ( handle < ADLIBFX_Ok )
@@ -1089,24 +840,9 @@ int FX_PlayVOC3D
          FX_SetErrorCode( FX_InvalidCard );
          handle = FX_Error;
       }
-#else // LIBVER_ASSREV
-   handle = MV_PlayVOC3D( ptr, pitchoffset, angle, distance,
-      priority, callbackval );
-   if ( handle == MV_Error )
-      {
-      FX_SetErrorCode( FX_MultiVocError );
-      handle = FX_Warning;
-      }
-#endif // LIBVER_ASSREV
 
    return( handle );
    }
-
-
-
-
-
-
 
 
 /*---------------------------------------------------------------------
@@ -1124,8 +860,6 @@ int FX_Pan3D
    )
 
    {
-// *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19960116L)
    int status = FX_Ok;
 
    switch( FX_SoundDevice )
@@ -1134,9 +868,6 @@ int FX_Pan3D
       case Awe32 :
       case ProAudioSpectrum :
       case SoundMan16 :
-#if (LIBVER_ASSREV >= 19950821L) // VERSIONS RESTORATION
-      case UltraSound :
-#endif
       case SoundSource :
       case TandySoundSource :
          status = MV_Pan3D( handle, angle, distance );
@@ -1147,12 +878,10 @@ int FX_Pan3D
             }
          break;
 
-#if (LIBVER_ASSREV < 19950821L) // VERSIONS RESTORATION
       case UltraSound :
          status = GUSWAVE_SetPan3D( handle, angle, distance );
          break;
 
-#endif
       case Adlib :
          status = ADLIBFX_SetVolume( handle, 255-distance );
          if ( status != ADLIBFX_Ok )
@@ -1169,16 +898,6 @@ int FX_Pan3D
          FX_SetErrorCode( FX_InvalidCard );
          status = FX_Error;
       }
-#else // LIBVER_ASSREV
-   int status;
-
-   status = MV_Pan3D( handle, angle, distance );
-   if ( status != MV_Ok )
-      {
-      FX_SetErrorCode( FX_MultiVocError );
-      status = FX_Warning;
-      }
-#endif // LIBVER_ASSREV
 
    return( status );
    }
@@ -1196,26 +915,19 @@ int FX_SoundActive
    )
 
    {
-// *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19960116L)
    switch( FX_SoundDevice )
       {
       case SoundBlaster :
       case Awe32 :
       case ProAudioSpectrum :
       case SoundMan16 :
-#if (LIBVER_ASSREV >= 19950821L) // VERSIONS RESTORATION
-      case UltraSound :
-#endif
       case SoundSource :
       case TandySoundSource :
          return( MV_VoicePlaying( handle ) );
 
-#if (LIBVER_ASSREV < 19950821L) // VERSIONS RESTORATION
       case UltraSound :
          return( GUSWAVE_VoicePlaying( handle ) );
 
-#endif
       case Adlib :
          return( ADLIBFX_SoundPlaying( handle ) );
 
@@ -1223,12 +935,7 @@ int FX_SoundActive
          return( PCFX_SoundPlaying( handle ) );
       }
    return( FALSE );
-#else // LIBVER_ASSREV
-   return( MV_VoicePlaying( handle ) );
-#endif // LIBVER_ASSREV
    }
-
-
 
 
 /*---------------------------------------------------------------------
@@ -1245,17 +952,12 @@ int FX_StopSound
    {
    int status;
 
-// *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19960116L)
    switch( FX_SoundDevice )
       {
       case SoundBlaster :
       case Awe32 :
       case ProAudioSpectrum :
       case SoundMan16 :
-#if (LIBVER_ASSREV >= 19950821L) // VERSIONS RESTORATION
-      case UltraSound :
-#endif
       case SoundSource :
       case TandySoundSource :
          status = MV_Kill( handle );
@@ -1266,7 +968,6 @@ int FX_StopSound
             }
          break;
 
-#if (LIBVER_ASSREV < 19950821L) // VERSIONS RESTORATION
       case UltraSound :
          status = GUSWAVE_Kill( handle );
          if ( status != GUSWAVE_Ok )
@@ -1276,7 +977,6 @@ int FX_StopSound
             }
          break;
 
-#endif
       case Adlib :
          status = ADLIBFX_Stop( handle );
          if ( status != ADLIBFX_Ok )
@@ -1298,14 +998,6 @@ int FX_StopSound
       default:
          FX_SetErrorCode( FX_InvalidCard );
        }
-#else // LIBVER_ASSREV
-   status = MV_Kill( handle );
-   if ( status != MV_Ok )
-      {
-      FX_SetErrorCode( FX_MultiVocError );
-      return( FX_Warning );
-      }
-#endif // LIBVER_ASSREV
 
    return( FX_Ok );
    }
@@ -1325,17 +1017,12 @@ int FX_StopAllSounds
    {
    int status;
 
-// *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19960116L)
    switch( FX_SoundDevice )
       {
       case SoundBlaster :
       case Awe32 :
       case ProAudioSpectrum :
       case SoundMan16 :
-#if (LIBVER_ASSREV >= 19950821L) // VERSIONS RESTORATION
-      case UltraSound :
-#endif
       case SoundSource :
       case TandySoundSource :
          status = MV_KillAllVoices();
@@ -1346,7 +1033,6 @@ int FX_StopAllSounds
             }
          break;
 
-#if (LIBVER_ASSREV < 19950821L) // VERSIONS RESTORATION
       case UltraSound :
          status = GUSWAVE_KillAllVoices();
          if ( status != GUSWAVE_Ok )
@@ -1356,7 +1042,6 @@ int FX_StopAllSounds
             }
          break;
 
-#endif
       case Adlib :
       case PC :
          break;
@@ -1364,14 +1049,6 @@ int FX_StopAllSounds
       default:
          FX_SetErrorCode( FX_InvalidCard );
       }
-#else // LIBVER_ASSREV
-   status = MV_KillAllVoices();
-   if ( status != MV_Ok )
-      {
-      FX_SetErrorCode( FX_MultiVocError );
-      return( FX_Warning );
-      }
-#endif // LIBVER_ASSREV
 
    return( FX_Ok );
    }

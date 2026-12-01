@@ -31,16 +31,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #ifndef __SNDCARDS_H
 #define __SNDCARDS_H
 
-// *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19950821L)
 #define ASS_VERSION_STRING "1.04"
-#elif (LIBVER_ASSREV < 19960116L)
-#define ASS_VERSION_STRING "1.09"
-#elif (LIBVER_ASSREV < 19960514L)
-#define ASS_VERSION_STRING "1.1"
-#else
-#define ASS_VERSION_STRING "1.12"
-#endif
 
 typedef enum
    {

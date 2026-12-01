@@ -40,30 +40,16 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include <dos.h>
 #include <conio.h>
 #include <string.h>
-#if (LIBVER_ASSREV < 20011231L) // *** VERSIONS RESTORATION ***
 #include "interrupt.h"
-#else
-#include "interrup.h"
-#endif
 #include "ll_man.h"
 #include "task_man.h"
 
-#ifdef USESTACK
 #include "dpmi.h"
-#endif
-#ifdef LOCKMEMORY
 #include "dpmi.h"
-#endif
 
-#ifdef USE_USRHOOKS
 #include "usrhooks.h"
 #define FreeMem( ptr )   USRHOOKS_FreeMem( ( ptr ) )
-#else
-#define FreeMem( ptr )   free( ( ptr ) )
-#endif
-#if (LIBVER_ASSREV < 20011231L) // *** VERSIONS RESTORATION ***
 #include "memcheck.h"
-#endif
 
 typedef struct
    {
@@ -76,15 +62,12 @@ typedef struct
    Global variables
 ---------------------------------------------------------------------*/
 
-#ifdef USESTACK
 
 // adequate stack size
 #define kStackSize 1024
 
 static unsigned short StackSelector = NULL;
 
-
-#endif
 
 static volatile tasklist TaskList;
 static unsigned long StackPointer;
@@ -95,17 +78,11 @@ static unsigned short oldStackSelector;
 static volatile long TaskServiceRate  = 0x10000L;
 static volatile long TaskServiceCount = 0;
 
-#ifndef NOINTS
-static volatile int  TS_TimesInInterrupt;
-#endif
 
 static char TS_Installed = FALSE;
 
 static char TS_ExitRegistered = FALSE;
 
-#ifndef NOINTS
-volatile int TS_InInterrupt = FALSE;
-#endif
 
 /*---------------------------------------------------------------------
    Function prototypes
@@ -176,14 +153,16 @@ static void TS_FreeTaskList
    node = list.start;
    while ( node != NULL )
       {
+
       next = node->next;
       FreeMem( node );
       node = next;
       }
 
-   RestoreInterrupts( flags );
    list.start = NULL;
    list.end = NULL;
+
+   RestoreInterrupts( flags );
    }
 
 
@@ -273,6 +252,7 @@ static void TS_SetTimerToMaxTaskRate
          {
          MaxServiceRate = ptr->rate;
          }
+
       ptr = ptr->next;
       }
 
@@ -285,7 +265,6 @@ static void TS_SetTimerToMaxTaskRate
    }
 
 
-#ifdef NOINTS
 /*---------------------------------------------------------------------
    Function: TS_ServiceSchedule
 
@@ -298,16 +277,16 @@ static void __interrupt __far TS_ServiceSchedule
    )
 
    {
-   #ifdef USESTACK
+
    GetStack( &oldStackSelector, &oldStackPointer );
+
+
    SetStack( StackSelector, StackPointer );
-   #endif
 
    TS_ServiceTasks();
 
-   #ifdef USESTACK
+
    SetStack( oldStackSelector, oldStackPointer );
-   #endif
 
    TaskServiceCount += TaskServiceRate;
    if ( TaskServiceCount > 0xffffL )
@@ -315,44 +294,12 @@ static void __interrupt __far TS_ServiceSchedule
       TaskServiceCount &= 0xffff;
       _chain_intr( OldInt8 );
       }
+
    outp( 0x20, 0x20 );
    }
 
 
-static void TS_ServiceTasks( void )
-   {
-   task *ptr = TaskList.start;
-   task *next;
-
-   if ( ptr )
-      {
-      do
-         {
-         next = ptr->next;
-         if ( ptr->active )
-            {
-            ptr->count += TaskServiceRate;
-            if ( ptr->count >= ptr->rate )
-               {
-               ptr->count -= ptr->rate;
-               ptr->TaskService( ptr );
-               }
-            }
-         ptr = next;
-         }
-      while ( ptr );
-      }
-   }
-
-#else
-
-/*---------------------------------------------------------------------
-   Function: TS_ServiceScheduleIntEnabled
-
-   Interrupt service routine with interrupts enabled.
----------------------------------------------------------------------*/
-
-static void __interrupt __far TS_ServiceScheduleIntEnabled
+static void TS_ServiceTasks
    (
    void
    )
@@ -361,66 +308,24 @@ static void __interrupt __far TS_ServiceScheduleIntEnabled
    task *ptr;
    task *next;
 
-   TS_TimesInInterrupt++;
-   TaskServiceCount += TaskServiceRate;
-   if ( TaskServiceCount > 0xffffL )
+   ptr = TaskList.start;
+   while ( ptr )
       {
-      TaskServiceCount &= 0xffff;
-      _chain_intr( OldInt8 );
-      }
+      next = ptr->next;
 
-   outp( 0x20,0x20 );
-
-   if ( TS_InInterrupt )
-      {
-      return;
-      }
-
-   TS_InInterrupt = TRUE;
-   _enable();
-
-   #ifdef USESTACK
-   // save stack
-   GetStack( &oldStackSelector, &oldStackPointer );
-
-   // set our stack
-   SetStack( StackSelector, StackPointer );
-   #endif
-
-   while( TS_TimesInInterrupt )
-      {
-      ptr = TaskList.start ;
-      while( ptr != NULL )
+      if ( ptr->active )
          {
-         next = ptr->next;
-
-         if ( ptr->active )
+         ptr->count += TaskServiceRate;
+         if ( ptr->count >= ptr->rate )
             {
-            ptr->count += TaskServiceRate;
-            if ( ptr->count >= ptr->rate )
-               {
-               ptr->count -= ptr->rate;
-               ptr->TaskService( ptr );
-               }
+            ptr->count -= ptr->rate;
+            ptr->TaskService( ptr );
             }
-         ptr = next;
          }
-      TS_TimesInInterrupt--;
+      ptr = next;
       }
-
-   _disable();
-
-   #ifdef USESTACK
-   // restore stack
-   SetStack( oldStackSelector, oldStackPointer );
-   #endif
-
-   TS_InInterrupt = FALSE;
    }
-#endif
 
-
-#ifdef USESTACK
 
 /*---------------------------------------------------------------------
    Function: TS_AllocateTimerStack
@@ -488,7 +393,6 @@ static void TS_DeallocateTimerStack
       }
    }
 
-#endif
 
 /*---------------------------------------------------------------------
    Function: TS_Startup
@@ -504,7 +408,6 @@ static int TS_Startup
    {
    if ( !TS_Installed )
       {
-#ifdef LOCKMEMORY
 
       int status;
 
@@ -515,26 +418,20 @@ static int TS_Startup
          return( status );
          }
 
-#endif
-
-#ifdef USESTACK
 
 	   StackSelector = TS_AllocateTimerStack( kStackSize );
       if ( StackSelector == NULL )
          {
 
-#ifdef LOCKMEMORY
 
          TS_UnlockMemory();
 
-#endif
          return( TASK_Error );
          }
 
       // Leave a little room at top of stack just for the hell of it...
       StackPointer = kStackSize - sizeof( long );
 
-#endif
 
 //static const task *TaskList = &HeadTask;
       TaskList.start = NULL;
@@ -543,16 +440,9 @@ static int TS_Startup
       TaskServiceRate  = 0x10000L;
       TaskServiceCount = 0;
 
-#ifndef NOINTS
-      TS_TimesInInterrupt = 0;
-#endif
 
       OldInt8 = _dos_getvect( 0x08 );
-      #ifdef NOINTS
          _dos_setvect( 0x08, TS_ServiceSchedule );
-      #else
-         _dos_setvect( 0x08, TS_ServiceScheduleIntEnabled );
-      #endif
 
       TS_Installed = TRUE;
       if ( !TS_ExitRegistered )
@@ -589,12 +479,10 @@ void TS_Shutdown
 
       _dos_setvect( 0x08, OldInt8 );
 
-#ifdef USESTACK
 
       TS_DeallocateTimerStack( StackSelector );
       StackSelector = NULL;
 
-#endif
 
       outp( 0x70, 0 );
       time.second = inp( 0x71 );
@@ -617,11 +505,9 @@ void TS_Shutdown
       date.year = ( date.year & 0xf ) + ( date.year >> 4 ) * 10;
       _dos_setdate( &date );
 
-#ifdef LOCKMEMORY
 
       TS_UnlockMemory();
 
-#endif
       TS_Installed = FALSE;
       }
    }
@@ -640,21 +526,14 @@ task *TS_ScheduleTask
    int   priority,
    void *data
    )
-
    {
    task *ptr;
 
-#ifdef USE_USRHOOKS
    int   status;
 
    ptr = NULL;
-
    status = USRHOOKS_GetMem( &ptr, sizeof( task ) );
    if ( status == USRHOOKS_Ok )
-#else
-   ptr = malloc( sizeof( task ) );
-   if ( ptr != NULL )
-#endif
       {
       if ( !TS_Installed )
          {
@@ -700,8 +579,9 @@ static void TS_AddTask
       }
    else
       {
-      ptr = TaskList.end;
-      if ( node->priority >= ptr->priority )
+
+
+      if ( node->priority >= TaskList.end->priority )
          {
          LL_AddToTail( task, &TaskList, node );
          return;
@@ -710,8 +590,11 @@ static void TS_AddTask
       ptr = TaskList.start;
       while ( node->priority >= ptr->priority )
          {
+
          ptr = ptr->next;
+
          }
+
       if ( ptr->prev == NULL )
          {
          LL_AddToHead( task, &TaskList, node );
@@ -723,6 +606,8 @@ static void TS_AddTask
       ptr->prev = node;
       node->prev->next = node;
       }
+
+
    }
 
 
@@ -824,8 +709,6 @@ void TS_SetTaskRate
    }
 
 
-#ifdef LOCKMEMORY
-
 /*---------------------------------------------------------------------
    Function: TS_LockEnd
 
@@ -860,17 +743,10 @@ void TS_UnlockMemory
    DPMI_Unlock( TaskServiceCount );
    DPMI_Unlock( TS_Installed );
    DPMI_Unlock( TS_ExitRegistered );
-
-#ifndef NOINTS
-   DPMI_Unlock( TS_TimesInInterrupt );
-#endif
-
-#ifdef USESTACK
    DPMI_Unlock( StackSelector );
    DPMI_Unlock( StackPointer );
    DPMI_Unlock( oldStackSelector );
    DPMI_Unlock( oldStackPointer );
-#endif
    }
 
 
@@ -895,17 +771,10 @@ int TS_LockMemory
    status |= DPMI_Lock( TaskServiceCount );
    status |= DPMI_Lock( TS_Installed );
    status |= DPMI_Lock( TS_ExitRegistered );
-
-#ifndef NOINTS
-   status |= DPMI_Lock( TS_TimesInInterrupt );
-#endif
-
-#ifdef USESTACK
    status |= DPMI_Lock( StackSelector );
    status |= DPMI_Lock( StackPointer );
    status |= DPMI_Lock( oldStackSelector );
    status |= DPMI_Lock( oldStackPointer );
-#endif
 
    if ( status != DPMI_Ok )
       {
@@ -916,7 +785,6 @@ int TS_LockMemory
    return( TASK_Ok );
    }
 
-#endif
 
 /*
 // Converts a hex byte to an integer

@@ -17,9 +17,7 @@ along with this program; if not, write to the Free Software
 Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 
 */
-#if (LIBVER_ASSREV < 19950821L) // *** VERSIONS RESTORATION ***
 #include "memcheck.h"
-#endif
 typedef struct
    {
    unsigned char SAVEK[ 2 ];
@@ -28,12 +26,7 @@ typedef struct
    unsigned char Env2[ 2 ];
    unsigned char Wave[ 2 ];
    unsigned char Feedback;
-#if (LIBVER_ASSREV < 19950821L) // *** VERSIONS RESTORATION ***
    unsigned char Transpose;
-#else
-   signed   char Transpose;
-   signed   char Velocity;
-#endif
    } TIMBRE;
 
 TIMBRE ADLIB_TimbreBank[ 256 ] =

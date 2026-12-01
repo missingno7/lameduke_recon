@@ -2230,3 +2230,44 @@ Scratch: build/workers/inl/. No source change was integrated in this pass; every
   (1994-11-09); Ken's later arrays differ. It is his C byte array, kept as ORIGINAL_DATA. src/multi/realcom.asm
   assembles to the same bytes but is a modern reconstruction (documentation, not a build input). UNDERDETERMINED
   with the held material: Ken's assembly text for it, his assembler and options.
+
+## Sound sources restored to their layout from the January-1995 line records (2026-12-01; worker sndlines, reviewed and integrated by the supervisor)
+
+Evidence: Watcom line records of 24 sound modules in SW.EXE 1995-01-15 (original directory C:/PRG/AUDIO/source).
+Worker material: build/workers/sndlines/ (REPORT.md, LEDGER.md, GAPS.md, BODY_CHANGES.md, LINE_SHIFTS.csv,
+DATA_SEGMENTS.md). Audit: build/workers/alst/lineaudit.py.
+
+- RESULT src/audiolib is a single-version December text: 216 version conditionals resolved, 212 restoration, HACK
+  and FIXME markers removed (about 2,800 lines), no fitted construct left because a natural one failed. Full DOS
+  gate OK: 375/375 sound functions STRICT (641/666 in all), every verified data segment still verified, verified
+  data 10,630 and verified _BSS 1,816,012 bytes unchanged.
+- PROVEN (layout) Functions whose line records equal January's (same code offsets, same line steps): 189 -> 225 of
+  the 289 my audit compares (the worker's wider audit: 237 -> 284 of 354). Of the functions whose code is the same
+  in December and January, only four still differ: InitMPU, ShutdownMPU (awe32.c), GUS_Init, LL_RemoveNode. In
+  each, January had 6 to 126 more source lines at one place that produced no code. Their text is not known, so the
+  place carries a short reconstruction note instead of blank padding; one more such note is in
+  AL_SendOutputToPort (3 lines). Single blank lines that the records require between statements (48 places) were
+  restored as ordinary spacing.
+- Natural forms corroborated by the records and still exact: AL_MIDI's helper takes ( reg, data ) and VoiceLevel /
+  VoiceKsl are one-dimensional (the three-argument adapter and the second index were restoration artefacts);
+  AL_Init calls BLASTER_GetEnv and tests the result in two statements; MIDI_LoadTimbres uses a plain if for meta
+  events; _MIDI_ResetTracks and TS_ServiceTasks are ordinary top-tested while loops; TS_FreeTaskList resets the
+  list before restoring the flags; TS_AddTask tests TaskList.end->priority directly; SS_ServiceInterrupt
+  initialises callback in its declaration.
+- PROVEN (December-to-January changes, not reconstruction errors) 47 of the compared functions have different
+  code in the two libraries. Established from both binaries: BLASTER's CardNotReady error value is 8 in December
+  and 9 in January (an enum entry was added before it); January adds USER_CheckParameter / printf / exit paths and
+  SoundScape dispatch to FX_SetupCard, FX_Init and MUSIC_Init; January's TS_Startup and TS_Shutdown add
+  LL_LockMemory / LL_UnlockMemory calls; MIDI_SetMidiFuncs returns a status in December and nothing in January;
+  the generic Play entries of GUSWAVE and MULTIVOC were reorganised. For those functions January's records only
+  constrain the unchanged statement runs (127 of 200 runs agree; 73 runs in 47 functions were not resolved).
+- No held binary has sound line records older than December: SW 1994-05-23 has a debug trailer but no sound
+  module records; the other witnesses carry later libraries (1.04, 1.09, 1.12).
+- PROVEN (padding is independent of the .c layout) Not one byte of the nine open string pools or of the small
+  _DATA pads changed although some 2,800 source lines were removed and moved. Together with the earlier model
+  (FINDINGS 2026-11-27: the bytes sample header text read last, earlier CONST packets and heap left by the
+  previous compile of the same DOS session) this settles what the remaining differences depend on: the byte
+  layout of the December headers and the order and memory history of the original build session. Line records
+  say nothing about either. UNDERDETERMINED with the held material; no padding was fitted.
+- Left as found: GUS_ErrorString (one source line more than January before the INI error arm) and MV_Kill (one
+  line fewer before the final MV_SetErrorCode); both STRICT, both noted here rather than adjusted by guess.

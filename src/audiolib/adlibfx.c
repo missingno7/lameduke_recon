@@ -33,16 +33,10 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include <conio.h>
 #include "dpmi.h"
 #include "task_man.h"
-#if (LIBVER_ASSREV < 20011231L) // *** VERSIONS RESTORATION ***
 #include "interrupt.h"
-#else
-#include "interrup.h"
-#endif
 #include "al_midi.h"
 #include "adlibfx.h"
-#if (LIBVER_ASSREV < 20011231L) // *** VERSIONS RESTORATION ***
 #include "memcheck.h"
-#endif
 
 #define TRUE  ( 1 == 1 )
 #define FALSE ( !TRUE )
@@ -320,8 +314,6 @@ int ADLIBFX_GetTotalVolume
    {
    return( ADLIBFX_TotalVolume );
    }
-
-
 
 
 /*---------------------------------------------------------------------

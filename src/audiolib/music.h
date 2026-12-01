@@ -48,17 +48,6 @@ enum MUSIC_ERRORS
    MUSIC_DPMI_Error
    };
 
-// *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV >= 19950821L)
-typedef struct
-   {
-   unsigned long tickposition;
-   unsigned long milliseconds;
-   unsigned int  measure;
-   unsigned int  beat;
-   unsigned int  tick;
-   } songposition;
-#endif
 
 #define MUSIC_LoopSong ( 1 == 1 )
 #define MUSIC_PlayOnce ( !MUSIC_LoopSong )
@@ -66,10 +55,6 @@ typedef struct
 char *MUSIC_ErrorString( int ErrorNumber );
 int   MUSIC_Init( int SoundCard, int Address );
 int   MUSIC_Shutdown( void );
-// *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV >= 19950821L)
-void  MUSIC_SetMaxFMMidiChannel( int channel );
-#endif
 void  MUSIC_SetVolume( int volume );
 void  MUSIC_SetMidiChannelVolume( int channel, int volume );
 void  MUSIC_ResetMidiChannelVolumes( void );
@@ -80,19 +65,8 @@ void  MUSIC_Continue( void );
 void  MUSIC_Pause( void );
 int   MUSIC_StopSong( void );
 int   MUSIC_PlaySong( unsigned char *song, int loopflag );
-// *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19950821L)
 unsigned long MUSIC_GetPosition( void );
 void  MUSIC_SetPosition( unsigned long PositionInTicks );
-#else
-void  MUSIC_SetContext( int context );
-int   MUSIC_GetContext( void );
-void  MUSIC_SetSongTick( unsigned long PositionInTicks );
-void  MUSIC_SetSongTime( unsigned long milliseconds );
-void  MUSIC_SetSongPosition( int measure, int beat, int tick );
-void  MUSIC_GetSongPosition( songposition *pos );
-void  MUSIC_GetSongLength( songposition *pos );
-#endif
 int   MUSIC_FadeVolume( int tovolume, int milliseconds );
 int   MUSIC_FadeActive( void );
 void  MUSIC_StopFade( void );

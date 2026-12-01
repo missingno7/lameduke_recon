@@ -35,7 +35,6 @@ extern "C" {
    }
 
 
-
 #define LL_AddNode(rootnode, newnode, next, prev) 			\
    {                                              			\
    (newnode)->next = (rootnode);                  			\

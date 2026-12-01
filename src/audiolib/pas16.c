@@ -39,19 +39,13 @@ static int PAS_IntController2Mask;
 #include <string.h>
 #include "dpmi.h"
 #include "dma.h"
-#if (LIBVER_ASSREV < 20011231L) // *** VERSIONS RESTORATION ***
 #include "interrupt.h"
-#else
-#include "interrup.h"
-#endif
 #include "irq.h"
 #define PAS16_SOURCE
 #include "pas16.h"
 #undef PAS16_SOURCE
 #include "_pas16.h"
-#if (LIBVER_ASSREV < 20011231L) // *** VERSIONS RESTORATION ***
 #include "memcheck.h"
-#endif
 
 #define USESTACK
 

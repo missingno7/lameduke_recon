@@ -48,9 +48,7 @@ static int     BLASTER_TotalDMABufferSize;
 
 #include "blaster.h"
 #include "_blaster.h"
-#if (LIBVER_ASSREV < 20011231L) // *** VERSIONS RESTORATION ***
 #include "memcheck.h"
-#endif
 
 #define USESTACK
 
@@ -337,20 +335,17 @@ void __interrupt __far BLASTER_ServiceInterrupt
    )
 
    {
-   #ifdef USESTACK
    // save stack
    GetStack( &BLASTER_OldStackSelector, &BLASTER_OldStackPointer );
 
    // set our stack
    SetStack( BLASTER_StackSelector, BLASTER_StackPointer );
-   #endif
 
    // Acknowledge interrupt
    // Check if this is this an SB16 or newer
    if ( BLASTER_Version >= DSP_Version4xx )
       {
-      outp( BLASTER_Config.Address + BLASTER_MixerAddressPort,
-         MIXER_DSP4xxISR_Ack );
+      outp( BLASTER_Config.Address + BLASTER_MixerAddressPort, MIXER_DSP4xxISR_Ack );
 
       GlobalStatus = inp( BLASTER_Config.Address + BLASTER_MixerDataPort );
 
@@ -366,10 +361,8 @@ void __interrupt __far BLASTER_ServiceInterrupt
          }
       else
          {
-         #ifdef USESTACK
          // restore stack
          SetStack( BLASTER_OldStackSelector, BLASTER_OldStackPointer );
-         #endif
 
          // Wasn't our interrupt.  Call the old one.
          _chain_intr( BLASTER_OldInt );
@@ -382,8 +375,8 @@ void __interrupt __far BLASTER_ServiceInterrupt
       }
 
    // Keep track of current buffer
-   BLASTER_CurrentDMABuffer += BLASTER_TransferLength;
 
+   BLASTER_CurrentDMABuffer += BLASTER_TransferLength;
    if ( BLASTER_CurrentDMABuffer >= BLASTER_DMABufferEnd )
       {
       BLASTER_CurrentDMABuffer = BLASTER_DMABuffer;
@@ -396,7 +389,6 @@ void __interrupt __far BLASTER_ServiceInterrupt
          {
          BLASTER_DSP1xx_BeginPlayback( BLASTER_TransferLength );
          }
-
       if ( BLASTER_SoundRecording )
          {
          BLASTER_DSP1xx_BeginRecord( BLASTER_TransferLength );
@@ -409,17 +401,14 @@ void __interrupt __far BLASTER_ServiceInterrupt
       BLASTER_CallBack();
       }
 
-   #ifdef USESTACK
    // restore stack
    SetStack( BLASTER_OldStackSelector, BLASTER_OldStackPointer );
-   #endif
 
    // send EOI to Interrupt Controller
    if ( BLASTER_Config.Interrupt > 7 )
       {
       outp( 0xA0, 0x20 );
       }
-
    outp( 0x20, 0x20 );
    }
 
@@ -1107,17 +1096,12 @@ int BLASTER_BeginBufferedPlayback
    int      MixMode,
    void  ( *CallBackFunc )( void )
    )
-
    {
    int DmaStatus;
    int TransferLength;
-
-   // VERSIONS RESTORATION
    // Do the check, based on version
 //JIM
-#if (LIBVER_ASSREV < 19960116L)
    if ( BLASTER_SoundPlaying || BLASTER_SoundRecording )
-#endif
       {
       BLASTER_StopPlayback();
       }
@@ -1292,17 +1276,12 @@ int BLASTER_BeginBufferedRecord
    int      MixMode,
    void  ( *CallBackFunc )( void )
    )
-
    {
    int DmaStatus;
    int TransferLength;
-
-   // VERSIONS RESTORATION
    // Do the check, based on version
 //JIM
-#if (LIBVER_ASSREV < 19960116L)
    if ( BLASTER_SoundPlaying || BLASTER_SoundRecording )
-#endif
       {
       BLASTER_StopPlayback();
       }
@@ -1572,15 +1551,7 @@ int BLASTER_CardHasMixer
          {
          BLASTER_MixerAddress = Blaster.Address;
          BLASTER_MixerType = 0;
-         // *** VERSIONS RESTORATION ***
-         // A bug that got fixed
-#if (LIBVER_ASSREV < 19950821L)
-         if ( ( Blaster.Type >= BLASTER_MinCardType ) ||
-            ( Blaster.Type <= BLASTER_MaxCardType ) )
-#else
-         if ( ( Blaster.Type < BLASTER_MinCardType ) ||
-            ( Blaster.Type > BLASTER_MaxCardType ) )
-#endif
+         if ( ( Blaster.Type >= BLASTER_MinCardType ) || ( Blaster.Type <= BLASTER_MaxCardType ) )
             {
             BLASTER_MixerType = Blaster.Type;
             }
@@ -2154,6 +2125,7 @@ void BLASTER_ShutdownWaveBlaster
       {
       // Restore the state of MPU401 interrupts.  If they are not disabled,
       // the SB16 will not produce sound or music.
+
       BLASTER_WriteMixer( MIXER_DSP4xxISR_Enable, BLASTER_WaveBlasterState );
       }
    }

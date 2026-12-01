@@ -33,9 +33,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include "dpmi.h"
 #include "standard.h"
 #include "pitch.h"
-#if (LIBVER_ASSREV < 20011231L) // *** VERSIONS RESTORATION ***
 #include "memcheck.h"
-#endif
 
 #define MAXDETUNE 25
 
@@ -119,8 +117,8 @@ unsigned long PITCH_GetScale
    note   = noteshift / 100;
    detune = ( noteshift % 100 ) / ( 100 / MAXDETUNE );
    scale = PitchTable[ note ][ detune ];
-   octaveshift = ( pitchoffset - noteshift ) / 1200;
 
+   octaveshift = ( pitchoffset - noteshift ) / 1200;
    if ( octaveshift < 0 )
       {
       scale >>= -octaveshift;

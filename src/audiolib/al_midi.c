@@ -35,20 +35,14 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include <stdlib.h>
 #include <math.h>
 #include "dpmi.h"
-#if (LIBVER_ASSREV < 20011231L) // *** VERSIONS RESTORATION ***
 #include "interrupt.h"
-#else
-#include "interrup.h"
-#endif
 #include "sndcards.h"
 #include "blaster.h"
 #include "user.h"
 #include "al_midi.h"
 #include "_al_midi.h"
 #include "ll_man.h"
-#if (LIBVER_ASSREV < 20011231L) // *** VERSIONS RESTORATION ***
 #include "memcheck.h"
-#endif
 
 #define TRUE  ( 1 == 1 )
 #define FALSE ( !TRUE )
@@ -72,15 +66,8 @@ static int slotVoice[ NUM_VOICES ][ 2 ] =
       { 14, 17 },  // 8
    };
 
-// *** VERSIONS RESTORATION ***
-// FIXME HACK
-#if (LIBVER_ASSREV < 19950821L)
-static int VoiceLevel[ NumChipSlots ][ 1 ];
-static int VoiceKsl[ NumChipSlots ][ 1 ];
-#else
-static int VoiceLevel[ NumChipSlots ][ 2 ];
-static int VoiceKsl[ NumChipSlots ][ 2 ];
-#endif
+static int VoiceLevel[ NumChipSlots ];
+static int VoiceKsl[ NumChipSlots ];
 
 // This table gives the offset of each slot within the chip.
 // offset = fn( slot)
@@ -104,42 +91,23 @@ static unsigned OctavePitch[ MAX_OCTAVE + 1 ] =
    OCTAVE_4, OCTAVE_5, OCTAVE_6, OCTAVE_7,
    };
 
-// *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19950821L)
 static int VoiceReserved[ NUM_VOICES ] =
    {
    FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE,
    };
 
 static VOICE     Voice[ NUM_VOICES ];
-#else
-static int VoiceReserved[ NUM_VOICES * 2 ] =
-   {
-   FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE,
-   FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
-   };
-
-static VOICE     Voice[ NUM_VOICES * 2 ];
-#endif
 static VOICELIST Voice_Pool;
 
 static CHANNEL   Channel[ NUM_CHANNELS ];
 
-// *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19950821L)
 static int PitchBendRange;
-#endif
 
 static int AL_LeftPort   = 0x388;
 static int AL_RightPort  = 0x388;
 static int AL_SendStereo = FALSE;
 static int AL_OPL3       = FALSE;
-// *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19950821L)
 #define AL_MaxMidiChannel 9
-#else
-static int AL_MaxMidiChannel = 16;
-#endif
 
 
 /**********************************************************************
@@ -168,10 +136,12 @@ void AL_SendOutputToPort
    {
    int delay;
 
+   // Reconstruction note: 3 more source lines stood here in the January 1995 file (Watcom line
+   // records of SW.EXE 1995-01-15); they produced no code and their text is not known.
+
    outp( port, reg );
 
    for( delay = 6; delay > 0 ; delay-- )
-//   for( delay = 2; delay > 0 ; delay-- )
       {
       inp( port );
       }
@@ -179,8 +149,8 @@ void AL_SendOutputToPort
    outp( port + 1, data );
 
 //   for( delay = 35; delay > 0 ; delay-- )
+
    for( delay = 35; delay > 0 ; delay-- )
-//   for( delay = 2; delay > 0 ; delay-- )
       {
       inp( port );
       }
@@ -195,15 +165,10 @@ void AL_SendOutputToPort
 
 void AL_SendOutput
    (
-#if (LIBVER_ASSREV >= 19950821L) // *** VERSIONS RESTORATION ***
-   int  voice,
-#endif
    int  reg,
    int  data
    )
-
    {
-   int port;
 
    if ( AL_SendStereo )
       {
@@ -212,18 +177,9 @@ void AL_SendOutput
       }
    else
       {
-      // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19950821L)
       AL_SendOutputToPort( ADLIB_PORT, reg, data );
-#else
-      port = ( voice == 0 ) ? AL_RightPort : AL_LeftPort;
-      AL_SendOutputToPort( port, reg, data );
-#endif
       }
    }
-#if (LIBVER_ASSREV < 19950821L) // *** VERSIONS RESTORATION *** - HACK
-#define AL_SendOutput(voice, reg, data) AL_SendOutput(reg, data)
-#endif
 
 
 /*---------------------------------------------------------------------
@@ -232,8 +188,6 @@ void AL_SendOutput
    Programs the specified voice's timbre.
 ---------------------------------------------------------------------*/
 
-// *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19950821L)
 // December 1994 form of AL_SetVoiceTimbre. BINARY_DERIVED with two independent witnesses:
 //  - D3D.EXE 1994-12-30 (1:60b24, 1,112 bytes; the same body is in ROTT 1.0 and Boppin' of late 1994);
 //  - the Watcom line records of al_midi.c in the Shadow Warrior prototype SW.EXE 1995-01-15, whose body is
@@ -243,9 +197,6 @@ void AL_SendOutput
 // merges the two tails, which is why the original has one copy, no records for the first arm's two lines,
 // and schedules the bank address apart from the slot lookup that follows the if. Percussion uses the
 // December library's separate PercussionTable (no +128 bank half, 11-byte TIMBRE).
-// Restoration artefacts kept only because the rest of this file shares one text for all revisions: the
-// second index [ 0 ] of VoiceLevel/VoiceKsl (one port in 1994). docs/FINDINGS.md 2026-12-01.
-#undef AL_SendOutput   // the December helper takes ( reg, data ); the wrapper macro returns below
 static void AL_SetVoiceTimbre
    (
    int voice
@@ -285,8 +236,8 @@ static void AL_SetVoiceTimbre
    slot = slotVoice[ voice ][ 0 ];
    off  = offsetSlot[ slot ];
 
-   VoiceLevel[ slot ][ 0 ] = 63 - ( timbre->Level[ 0 ] & 0x3f );
-   VoiceKsl[ slot ][ 0 ]   = timbre->Level[ 0 ] & 0xc0;
+   VoiceLevel[ slot ] = 63 - ( timbre->Level[ 0 ] & 0x3f );
+   VoiceKsl[ slot ]   = timbre->Level[ 0 ] & 0xc0;
 
    AL_SendOutput( 0xA0 + voice, 0 );
    AL_SendOutput( 0xB0 + voice, 0 );
@@ -316,8 +267,8 @@ static void AL_SetVoiceTimbre
 
    off = offsetSlot[ slot ];
 
-   VoiceLevel[ slot ][ 0 ] = 63 - ( timbre->Level[ 1 ] & 0x3f );
-   VoiceKsl[ slot ][ 0 ]   = timbre->Level[ 1 ] & 0xc0;
+   VoiceLevel[ slot ] = 63 - ( timbre->Level[ 1 ] & 0x3f );
+   VoiceKsl[ slot ]   = timbre->Level[ 1 ] & 0xc0;
    AL_SendOutput( 0x40 + off, 63 );
 
    // Let voice clear the release
@@ -328,102 +279,6 @@ static void AL_SetVoiceTimbre
    AL_SendOutput( 0x20 + off, timbre->SAVEK[ 1 ] );
    AL_SendOutput( 0xE0 + off, timbre->Wave[ 1 ] );
    }
-#define AL_SendOutput(voice, reg, data) AL_SendOutput(reg, data)
-#else
-static void AL_SetVoiceTimbre
-   (
-   int voice
-   )
-
-   {
-   int    off;
-   int    carrierOffset;
-   int    slot;
-   int    port;
-   int    voc;
-   int    patch;
-   int    channel;
-   TIMBRE *timbre;
-
-   channel = Voice[ voice ].channel;
-
-   if ( channel == 9 )
-      {
-      patch = Voice[ voice ].key + 128;
-      }
-   else
-      {
-      patch = Channel[ channel ].Timbre;
-      }
-
-   if ( Voice[ voice ].timbre == patch )
-      {
-      return;
-      }
-
-   Voice[ voice ].timbre = patch;
-   timbre = &ADLIB_TimbreBank[ Voice[ voice ].timbre ];
-
-   port = Voice[ voice ].port;
-   voc  = ( voice >= NUM_VOICES ) ? voice - NUM_VOICES : voice;
-   slot = slotVoice[ voc ][ 0 ];
-   off  = offsetSlot[ slot ];
-
-   {
-      unsigned char level = timbre->Level[ 0 ];
-      VoiceLevel[ slot ][ port ] = 63 - ( level & 0x3f );
-      VoiceKsl[ slot ][ port ]   = level & 0xc0;
-   }
-
-   AL_SendOutput( port, 0xA0 + voc, 0 );
-   AL_SendOutput( port, 0xB0 + voc, 0 );
-
-   // Let voice clear the release
-   AL_SendOutput( port, 0x80 + off, 0xff );
-
-   AL_SendOutput( port, 0x60 + off, timbre->Env1[ 0 ] );
-   AL_SendOutput( port, 0x80 + off, timbre->Env2[ 0 ] );
-   AL_SendOutput( port, 0x20 + off, timbre->SAVEK[ 0 ] );
-   AL_SendOutput( port, 0xE0 + off, timbre->Wave[ 0 ] );
-
-   AL_SendOutput( port, 0x40 + off, timbre->Level[ 0 ] );
-   slot = slotVoice[ voc ][ 1 ];
-
-   if ( AL_SendStereo )
-      {
-      AL_SendOutputToPort( AL_LeftPort, 0xC0 + voice,
-         ( timbre->Feedback & 0x0f ) | 0x20 );
-      AL_SendOutputToPort( AL_RightPort, 0xC0 + voice,
-         ( timbre->Feedback & 0x0f ) | 0x10 );
-      }
-   else
-      {
-      if ( AL_OPL3 )
-         {
-         AL_SendOutput( port, 0xC0 + voc, ( timbre->Feedback & 0x0f ) |
-            0x30 );
-         }
-      else
-         {
-         AL_SendOutputToPort( ADLIB_PORT, 0xC0 + voice, timbre->Feedback );
-         }
-      }
-
-   carrierOffset = offsetSlot[ slot ];
-
-   VoiceLevel[ slot ][ port ] = 63 - ( timbre->Level[ 1 ] & 0x3f );
-   VoiceKsl[ slot ][ port ]   = timbre->Level[ 1 ] & 0xc0;
-   AL_SendOutput( port, 0x40 + carrierOffset, 63 );
-
-   // Let voice clear the release
-   AL_SendOutput( port, 0x80 + carrierOffset, 0xff );
-
-   AL_SendOutput( port, 0x60 + carrierOffset, timbre->Env1[ 1 ] );
-   AL_SendOutput( port, 0x80 + carrierOffset, timbre->Env2[ 1 ] );
-   AL_SendOutput( port, 0x20 + carrierOffset, timbre->SAVEK[ 1 ] );
-   AL_SendOutput( port, 0xE0 + carrierOffset, timbre->Wave[ 1 ] );
-   }
-#endif
 
 
 /*---------------------------------------------------------------------
@@ -438,7 +293,6 @@ static void AL_SetVoiceVolume
    )
 
    {
-#if (LIBVER_ASSREV < 19950821L)
    int channel;
    int velocity;
    int slot;
@@ -446,122 +300,24 @@ static void AL_SetVoiceVolume
    unsigned long volume;
 
    channel = Voice[ voice ].channel;
+
    velocity = Voice[ voice ].velocity + Channel[ channel ].Velocity;
    velocity = max( velocity, MAX_VELOCITY );
 
    slot = slotVoice[ voice ][ 1 ];
-   t1 = ( unsigned )VoiceLevel[ slot ][ 0 ];
+
+   // amplitude
+   t1 = ( unsigned )VoiceLevel[ slot ];
+
    t1 *= velocity + 0x80;
    t1 = ( Channel[ channel ].Volume * t1 ) >> 15;
 
    if ( !AL_SendStereo )
       {
       volume = t1 ^ 63;
-      volume |= ( unsigned )VoiceKsl[ slot ][ 0 ];
+      volume |= ( unsigned )VoiceKsl[ slot ];
+
       AL_SendOutputToPort( ADLIB_PORT, 0x40 + offsetSlot[ slot ], volume );
-      }
-   else
-      {
-      volume = t1;
-      if ( Channel[ channel ].Pan < 64 )
-         {
-         volume *= Channel[ channel ].Pan;
-         volume >>= 6;
-         }
-      volume ^= 63;
-      volume |= ( unsigned )VoiceKsl[ slot ][ 0 ];
-      AL_SendOutputToPort( AL_LeftPort, 0x40 + offsetSlot[ slot ], volume );
-
-      volume = t1;
-      if ( Channel[ channel ].Pan > 64 )
-         {
-         volume *= 127 - Channel[ channel ].Pan;
-         volume >>= 6;
-         }
-      volume ^= 63;
-      volume |= ( unsigned )VoiceKsl[ slot ][ 0 ];
-      AL_SendOutputToPort( AL_RightPort, 0x40 + offsetSlot[ slot ], volume );
-      }
-#else
-   int channel;
-   int velocity;
-   int slot;
-// *** VERSIONS RESTORATION ***
-// FIXME HACK
-#if (LIBVER_ASSREV < 19950821L)
-#define port 0
-#define voc voice
-#else
-   int port;
-   int voc;
-#endif
-   unsigned long t1;
-   unsigned long t2;
-   unsigned long volume;
-   TIMBRE *timbre;
-
-   channel = Voice[ voice ].channel;
-
-   timbre = &ADLIB_TimbreBank[ Voice[ voice ].timbre ];
-
-   // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19950821L)
-   velocity = Voice[ voice ].velocity + Channel[ channel ].Velocity;
-#else
-   velocity = Voice[ voice ].velocity + timbre->Velocity;
-#endif
-   velocity = min( velocity, MAX_VELOCITY );
-
-#if (LIBVER_ASSREV >= 19950821L)
-   voc  = ( voice >= NUM_VOICES ) ? voice - NUM_VOICES : voice;
-#endif
-   slot = slotVoice[ voc ][ 1 ];
-#if (LIBVER_ASSREV >= 19950821L)
-   port = Voice[ voice ].port;
-#endif
-
-   // amplitude
-   t1  = ( unsigned )VoiceLevel[ slot ][ port ];
-   t1 *= ( velocity + 0x80 );
-   t1  = ( Channel[ channel ].Volume * t1 ) >> 15;
-
-   // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19950821L)
-   if ( !AL_SendStereo )
-#else
-   if ( !AL_SendStereo )
-#endif
-      {
-      volume  = t1 ^ 63;
-      volume |= ( unsigned )VoiceKsl[ slot ][ port ];
-
-      // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19950821L)
-      AL_SendOutputToPort( ADLIB_PORT, 0x40 + offsetSlot[ slot ], volume );
-#else
-      AL_SendOutput( port, 0x40 + offsetSlot[ slot ], volume );
-#endif
-
-      // Check if this timbre is Additive
-      if ( timbre->Feedback & 0x01 )
-         {
-         slot = slotVoice[ voc ][ 0 ];
-
-         // amplitude
-         t2  = ( unsigned )VoiceLevel[ slot ][ port ];
-         t2 *= ( velocity + 0x80 );
-         t2  = ( Channel[ channel ].Volume * t1 ) >> 15;
-
-         volume  = t2 ^ 63;
-         volume |= ( unsigned )VoiceKsl[ slot ][ port ];
-
-         // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19950821L)
-         AL_SendOutputToPort( ADLIB_PORT, 0x40 + offsetSlot[ slot ], volume );
-#else
-         AL_SendOutput( port, 0x40 + offsetSlot[ slot ], volume );
-#endif
-         }
       }
    else
       {
@@ -574,7 +330,7 @@ static void AL_SetVoiceVolume
          }
 
       volume ^= 63;
-      volume |= ( unsigned )VoiceKsl[ slot ][ port ];
+      volume |= ( unsigned )VoiceKsl[ slot ];
 
       AL_SendOutputToPort( AL_LeftPort, 0x40 + offsetSlot[ slot ], volume );
 
@@ -587,54 +343,10 @@ static void AL_SetVoiceVolume
          }
 
       volume ^= 63;
-      volume |= ( unsigned )VoiceKsl[ slot ][ port ];
+      volume |= ( unsigned )VoiceKsl[ slot ];
 
       AL_SendOutputToPort( AL_RightPort, 0x40 + offsetSlot[ slot ], volume );
-
-      // Check if this timbre is Additive
-      if ( timbre->Feedback & 0x01 )
-         {
-         // amplitude
-         t2  = ( unsigned )VoiceLevel[ slot ][ port ];
-         t2 *= ( velocity + 0x80 );
-         t2  = ( Channel[ channel ].Volume * t1 ) >> 15;
-
-         slot = slotVoice[ voc ][ 0 ];
-
-         // Set left channel volume
-         volume = t2;
-         if ( Channel[ channel ].Pan < 64 )
-            {
-            volume *= Channel[ channel ].Pan;
-            volume >>= 6;
-            }
-
-         volume ^= 63;
-         volume |= ( unsigned )VoiceKsl[ slot ][ port ];
-
-         AL_SendOutputToPort( AL_LeftPort, 0x40 + offsetSlot[ slot ], volume );
-
-         // Set right channel volume
-         volume = t2;
-         if ( Channel[ channel ].Pan > 64 )
-            {
-            volume *= 127 - Channel[ channel ].Pan;
-            volume >>= 6;
-            }
-
-         volume ^= 63;
-         volume |= ( unsigned )VoiceKsl[ slot ][ port ];
-
-         AL_SendOutputToPort( AL_RightPort, 0x40 + offsetSlot[ slot ], volume );
-         }
       }
-// *** VERSIONS RESTORATION ***
-// FIXME REVERT HACK
-#if (LIBVER_ASSREV < 19950821L)
-#undef port
-#undef voc
-#endif
-#endif
    }
 
 
@@ -704,7 +416,6 @@ static void AL_SetVoicePitch
    (
    int voice
    )
-
    {
    int note;
    int channel;
@@ -713,48 +424,19 @@ static void AL_SetVoicePitch
    int ScaleNote;
    int Octave;
    int pitch;
-// *** VERSIONS RESTORATION ***
-// FIXME HACK
-#if (LIBVER_ASSREV < 19950821L)
-#define port 0
-#define voc voice
-#else
-   int port;
-   int voc;
-#endif
 
-   // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV >= 19950821L)
-   port = Voice[ voice ].port;
-   voc  = ( voice >= NUM_VOICES ) ? voice - NUM_VOICES : voice;
-#endif
    channel = Voice[ voice ].channel;
 
    if ( channel == 9 )
       {
-#if (LIBVER_ASSREV < 19950821L)
       note = PercussionTable[ Voice[ voice ].key ].Key;
-#else
-      patch = Voice[ voice ].key + 128;
-      note  = ADLIB_TimbreBank[ patch ].Transpose;
-#endif
       }
    else
       {
-#if (LIBVER_ASSREV < 19950821L)
       note = Voice[ voice ].key;
-#else
-      patch = Channel[ channel ].Timbre;
-      note  = Voice[ voice ].key + ADLIB_TimbreBank[ patch ].Transpose;
-#endif
       }
 
-   // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19950821L)
    note += Channel[ channel ].KeyOffset + Channel[ channel ].RPN - 12;
-#else
-   note += Channel[ channel ].KeyOffset - 12;
-#endif
    if ( note > MAX_NOTE )
       {
       note = MAX_NOTE;
@@ -775,20 +457,11 @@ static void AL_SetVoicePitch
 
    pitch |= Voice[ voice ].status;
 
-   // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19950821L)
    if ( !AL_SendStereo )
       {
-      AL_SendOutputToPort( ADLIB_PORT, 0xA0 + voc, pitch );
-      AL_SendOutputToPort( ADLIB_PORT, 0xB0 + voc, pitch >> 8 );
+      AL_SendOutputToPort( ADLIB_PORT, 0xA0 + voice, pitch );
+      AL_SendOutputToPort( ADLIB_PORT, 0xB0 + voice, pitch >> 8 );
       }
-#else
-   if ( !AL_SendStereo )
-      {
-      AL_SendOutput( port, 0xA0 + voc, pitch );
-      AL_SendOutput( port, 0xB0 + voc, pitch >> 8 );
-      }
-#endif
    else
       {
       AL_SendOutputToPort( AL_LeftPort, 0xA0 + voice, pitch );
@@ -819,12 +492,6 @@ static void AL_SetVoicePitch
       AL_SendOutputToPort( AL_RightPort, 0xA0 + voice, pitch );
       AL_SendOutputToPort( AL_RightPort, 0xB0 + voice, pitch >> 8 );
       }
-// *** VERSIONS RESTORATION ***
-// FIXME REVERT HACK
-#if (LIBVER_ASSREV < 19950821L)
-#undef port
-#undef voc
-#endif
    }
 
 
@@ -904,7 +571,6 @@ static void AL_ResetVoices
    (
    void
    )
-
    {
    int index;
    int numvoices;
@@ -912,18 +578,9 @@ static void AL_ResetVoices
    Voice_Pool.start = NULL;
    Voice_Pool.end = NULL;
 
-   // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19950821L)
    PitchBendRange = AL_DefaultPitchBendRange;
+
    for( index = 0; index < NUM_VOICES; index++ )
-#else
-   numvoices = NUM_VOICES;
-   if ( ( AL_OPL3 ) && ( !AL_SendStereo ) )
-      {
-      numvoices = NUM_VOICES * 2;
-      }
-   for( index = 0; index < numvoices; index++ )
-#endif
       {
       if ( VoiceReserved[ index ] == FALSE )
          {
@@ -932,10 +589,6 @@ static void AL_ResetVoices
          Voice[ index ].velocity = 0;
          Voice[ index ].channel = -1;
          Voice[ index ].timbre = -1;
-         // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV >= 19950821L)
-         Voice[ index ].port = ( index < NUM_VOICES ) ? 0 : 1;
-#endif
          Voice[ index ].status = NOTE_OFF;
          LL_AddToTail( VOICE, &Voice_Pool, &Voice[ index ] );
          }
@@ -952,14 +605,7 @@ static void AL_ResetVoices
       Channel[ index ].Volume          = AL_DefaultChannelVolume;
       Channel[ index ].Pan             = 64;
       Channel[ index ].RPN             = 0;
-      // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19950821L)
       Channel[ index ].Velocity        = 0;
-#else
-      Channel[ index ].PitchBendRange     = AL_DefaultPitchBendRange;
-      Channel[ index ].PitchBendSemiTones = AL_DefaultPitchBendRange / 100;
-      Channel[ index ].PitchBendHundreds  = AL_DefaultPitchBendRange % 100;
-#endif
       }
    }
 
@@ -1007,43 +653,21 @@ void AL_FlushCard
    (
    int port
    )
-
    {
    int i;
    unsigned slot1;
    unsigned slot2;
-
    for( i = 0 ; i < NUM_VOICES; i++ )
       {
       if ( VoiceReserved[ i ] == FALSE )
          {
-         // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19950821L)
          AL_SendOutputToPort( port, 0xA0 + i, 0 );
          AL_SendOutputToPort( port, 0xB0 + i, 0 );
 
          AL_SendOutputToPort( port, 0xE0 + offsetSlot[ slotVoice[ i ][ 0 ] ], 0 );
+
          AL_SendOutputToPort( port, 0xE0 + offsetSlot[ slotVoice[ i ][ 1 ] ], 0 );
-#else
-         slot1 = offsetSlot[ slotVoice[ i ][ 0 ] ];
-         slot2 = offsetSlot[ slotVoice[ i ][ 1 ] ];
 
-         AL_SendOutputToPort( port, 0xA0 + i, 0 );
-         AL_SendOutputToPort( port, 0xB0 + i, 0 );
-
-         AL_SendOutputToPort( port, 0xE0 + slot1, 0 );
-         AL_SendOutputToPort( port, 0xE0 + slot2, 0 );
-
-         // Set the envelope to be fast and quiet
-         AL_SendOutputToPort( port, 0x60 + slot1, 0xff );
-         AL_SendOutputToPort( port, 0x60 + slot2, 0xff );
-         AL_SendOutputToPort( port, 0x80 + slot1, 0xff );
-         AL_SendOutputToPort( port, 0x80 + slot2, 0xff );
-
-         // Maximum attenuation
-         AL_SendOutputToPort( port, 0x40 + slot1, 0xff );
-         AL_SendOutputToPort( port, 0x40 + slot2, 0xff );
-#endif
          }
       }
    }
@@ -1174,15 +798,6 @@ void AL_NoteOff
 
    {
    int voice;
-// *** VERSIONS RESTORATION ***
-// FIXME HACK
-#if (LIBVER_ASSREV < 19950821L)
-#define port 0
-#define voc voice
-#else
-   int port;
-   int voc;
-#endif
 
    // We only play channels 1 through 10
    if ( channel > AL_MaxMidiChannel )
@@ -1199,15 +814,8 @@ void AL_NoteOff
 
    Voice[ voice ].status = NOTE_OFF;
 
-   // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19950821L)
-   if ( AL_SendStereo )
-#else
-   port = Voice[ voice ].port;
-   voc  = ( voice >= NUM_VOICES ) ? voice - NUM_VOICES : voice;
 
    if ( AL_SendStereo )
-#endif
       {
       AL_SendOutputToPort( AL_LeftPort, 0xB0 + voice,
          hibyte( Voice[ voice ].pitchleft ) );
@@ -1216,22 +824,12 @@ void AL_NoteOff
       }
    else
       {
-      // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19950821L)
-      AL_SendOutputToPort( ADLIB_PORT, 0xB0 + voc, hibyte( Voice[ voice ].pitchleft ) );
-#else
-      AL_SendOutput( port, 0xB0 + voc, hibyte( Voice[ voice ].pitchleft ) );
-#endif
+      AL_SendOutputToPort( ADLIB_PORT, 0xB0 + voice, hibyte( Voice[ voice ].pitchleft ) );
+
       }
 
    LL_Remove( VOICE, &Channel[ channel ].Voices, &Voice[ voice ] );
    LL_AddToTail( VOICE, &Voice_Pool, &Voice[ voice ] );
-// *** VERSIONS RESTORATION ***
-// FIXME REVERT HACK
-#if (LIBVER_ASSREV < 19950821L)
-#undef port
-#undef voc
-#endif
    }
 
 
@@ -1336,58 +934,21 @@ void AL_ControlChange
       case MIDI_VOLUME :
          AL_SetChannelVolume( channel, data );
          break;
-
       case MIDI_PAN :
          AL_SetChannelPan( channel, data );
          break;
-
       case MIDI_DETUNE :
          AL_SetChannelDetune( channel, data );
          break;
-
       case MIDI_ALL_NOTES_OFF :
          AL_AllNotesOff( channel );
          break;
-
       case MIDI_RESET_ALL_CONTROLLERS :
          AL_ResetVoices();
          AL_SetChannelVolume( channel, AL_DefaultChannelVolume );
          AL_SetChannelPan( channel, 64 );
          AL_SetChannelDetune( channel, 0 );
          break;
-
-      // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV >= 19950821L)
-      case MIDI_RPN_MSB :
-         Channel[ channel ].RPN &= 0x00FF;
-         Channel[ channel ].RPN |= ( data & 0xFF ) << 8;
-         break;
-
-      case MIDI_RPN_LSB :
-         Channel[ channel ].RPN &= 0xFF00;
-         Channel[ channel ].RPN |= data & 0xFF;
-         break;
-
-      case MIDI_DATAENTRY_MSB :
-         if ( Channel[ channel ].RPN == MIDI_PITCHBEND_RPN )
-            {
-            Channel[ channel ].PitchBendSemiTones = data;
-            Channel[ channel ].PitchBendRange     =
-               Channel[ channel ].PitchBendSemiTones * 100 +
-               Channel[ channel ].PitchBendHundreds;
-            }
-         break;
-
-      case MIDI_DATAENTRY_LSB :
-         if ( Channel[ channel ].RPN == MIDI_PITCHBEND_RPN )
-            {
-            Channel[ channel ].PitchBendHundreds = data;
-            Channel[ channel ].PitchBendRange    =
-               Channel[ channel ].PitchBendSemiTones * 100 +
-               Channel[ channel ].PitchBendHundreds;
-            }
-         break;
-#endif
       }
    }
 
@@ -1442,20 +1003,11 @@ void AL_SetPitchBend
    pitchbend = lsb + ( msb << 8 );
    Channel[ channel ].Pitchbend = pitchbend;
 
-   // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19950821L)
    TotalBend  = pitchbend * PitchBendRange;
    TotalBend /= ( PITCHBEND_CENTER / FINETUNE_RANGE );
 
    Channel[ channel ].KeyOffset  = ( int )( TotalBend / FINETUNE_RANGE );
    Channel[ channel ].KeyOffset -= PitchBendRange;
-#else
-   TotalBend  = pitchbend * Channel[ channel ].PitchBendRange;
-   TotalBend /= ( PITCHBEND_CENTER / FINETUNE_RANGE );
-
-   Channel[ channel ].KeyOffset  = ( int )( TotalBend / FINETUNE_RANGE );
-   Channel[ channel ].KeyOffset -= Channel[ channel ].PitchBendSemiTones;
-#endif
 
    Channel[ channel ].KeyDetune = ( unsigned )( TotalBend % FINETUNE_RANGE );
 
@@ -1540,6 +1092,7 @@ void AL_Shutdown
    {
    if ( AL_OPL3 )
       {
+
       AL_SendOutputToPort( AL_RightPort, 0x5, 0 );
       }
 
@@ -1560,38 +1113,13 @@ void AL_Shutdown
    DPMI_Unlock( Voice );
    DPMI_Unlock( Voice_Pool );
    DPMI_Unlock( Channel );
-   // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19950821L)
    DPMI_Unlock( PitchBendRange );
-#endif
    DPMI_Unlock( AL_LeftPort );
    DPMI_Unlock( AL_RightPort );
    DPMI_Unlock( AL_SendStereo );
    DPMI_Unlock( AL_OPL3 );
-   // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV >= 19950821L)
-   DPMI_Unlock( AL_MaxMidiChannel );
-#endif
    }
 
-
-// *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV >= 19950821L)
-/*---------------------------------------------------------------------
-   Function: AL_SetMaxMidiChannel
-
-   Sets the maximum MIDI channel that FM cards respond to.
----------------------------------------------------------------------*/
-
-void AL_SetMaxMidiChannel
-   (
-   int channel
-   )
-
-   {
-   AL_MaxMidiChannel = channel - 1;
-   }
-#endif
 
 /*---------------------------------------------------------------------
    Function: AL_Init
@@ -1621,18 +1149,11 @@ int AL_Init
    status |= DPMI_Lock( Voice );
    status |= DPMI_Lock( Voice_Pool );
    status |= DPMI_Lock( Channel );
-   // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19950821L)
    status |= DPMI_Lock( PitchBendRange );
-#endif
    status |= DPMI_Lock( AL_LeftPort );
    status |= DPMI_Lock( AL_RightPort );
    status |= DPMI_Lock( AL_SendStereo );
    status |= DPMI_Lock( AL_OPL3 );
-   // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV >= 19950821L)
-   status |= DPMI_Lock( AL_MaxMidiChannel );
-#endif
 
    if ( status != DPMI_Ok )
       {
@@ -1655,7 +1176,8 @@ int AL_Init
          break;
 
       case SoundBlaster :
-         if ( BLASTER_GetEnv( &Blaster ) != BLASTER_Ok )
+         status = BLASTER_GetEnv( &Blaster );
+         if ( status != BLASTER_Ok )
             {
             break;
             }
@@ -1665,14 +1187,14 @@ int AL_Init
             case SBPro2 :
             case SB16 :
                AL_OPL3 = TRUE;
-               AL_LeftPort = Blaster.Address;
                AL_SendStereo = TRUE;
+               AL_LeftPort = Blaster.Address;
                AL_RightPort = Blaster.Address + 2;
                break;
 
             case SBPro :
-               AL_LeftPort = Blaster.Address;
                AL_SendStereo = TRUE;
+               AL_LeftPort = Blaster.Address;
                AL_RightPort = Blaster.Address + 2;
                break;
             }
@@ -1680,14 +1202,8 @@ int AL_Init
       }
 
    AL_CalcPitchInfo();
-   // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19950821L)
    AL_ResetVoices();
    AL_Reset();
-#else
-   AL_Reset();
-   AL_ResetVoices();
-#endif
 
    return( AL_Ok );
    }

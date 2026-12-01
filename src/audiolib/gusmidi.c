@@ -17,7 +17,8 @@ along with this program; if not, write to the Free Software
 Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 
 */
-/**********************************************************************
+/***********
+***********************************************************
    file:   GUSMIDI.C
 
    author: James R. Dose
@@ -39,16 +40,10 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include <string.h>
 #include <stdlib.h>
 #include "usrhooks.h"
-#if (LIBVER_ASSREV < 20011231L) // *** VERSIONS RESTORATION ***
 #include "interrupt.h"
-#else
-#include "interrup.h"
-#endif
 #include "newgf1.h"
 #include "gusmidi.h"
-#if (LIBVER_ASSREV < 20011231L) // *** VERSIONS RESTORATION ***
 #include "memcheck.h"
-#endif
 
 #define TRUE  ( 1 == 1 )
 #define FALSE ( !TRUE )
@@ -73,12 +68,7 @@ static int   PatchMap[ NUM_PATCHES ][ MAX_MEM_CONFIG + 1 ];
 static char  ProgramName[ NUM_PATCHES ][ BIGGEST_NAME ];
 static char  PatchLoaded[ NUM_PATCHES ];
 
-// *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19950821L)
 static char  ConfigFileName[] = "ULTRAMID.INI";
-#else
-static char  ConfigFileName[] = "ULTRAMID.INI";
-#endif
 static char  ConfigDirectory[ 80 ] = { '\0' };
 
 // The name of the configuration directory
@@ -145,13 +135,8 @@ char *GUS_ErrorString
          break;
 
       case GUS_MissingConfig :
-         // *** VERSIONS RESTORATION ***
          // Uncomment the line with "GUSMIDI.INI" for the right versions
-#if (LIBVER_ASSREV < 19950821L)
          ErrorString = "Can't find ULTRASND.INI file.";
-#else
-         ErrorString = "Can't find ULTRAMID.INI file.";
-#endif
          break;
 
       case GUS_FileError :
@@ -165,7 +150,6 @@ char *GUS_ErrorString
 
    return( ErrorString );
    }
-
 
 
 /*---------------------------------------------------------------------
@@ -546,6 +530,7 @@ int GUSMIDI_Init
    int ret;
    int i;
 
+
    ret = GUS_Init();
    if ( ret != GUS_Ok )
       {
@@ -554,6 +539,7 @@ int GUSMIDI_Init
 
    GUS_TotalMemory = gf1_mem_avail();
    GUS_MemConfig = ( GUS_TotalMemory - 1 ) >> 18;
+
    if ( GUS_MemConfig < 0 )
       {
       GUS_MemConfig = 0;

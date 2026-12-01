@@ -43,9 +43,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include "sndscape.h"
 #include "ll_man.h"
 #include "user.h"
-#if (LIBVER_ASSREV < 20011231L) // *** VERSIONS RESTORATION ***
 #include "memcheck.h"
-#endif
 
 #define TRUE  ( 1 == 1 )
 #define FALSE ( !TRUE )
@@ -299,25 +297,7 @@ int MUSIC_Shutdown
    }
 
 
-// *** VERSIONS RESTORATION ***
 // Originally not present
-// FIXME - Try guessing ASSREV according to changelog, ANYWHERE
-#if (LIBVER_ASSREV >= 19950821L)
-/*---------------------------------------------------------------------
-   Function: MUSIC_SetMaxFMMidiChannel
-
-   Sets the maximum MIDI channel that FM cards respond to.
----------------------------------------------------------------------*/
-
-void MUSIC_SetMaxFMMidiChannel
-   (
-   int channel
-   )
-
-   {
-   AL_SetMaxMidiChannel( channel );
-   }
-#endif
 
 
 /*---------------------------------------------------------------------
@@ -340,10 +320,6 @@ void MUSIC_SetVolume
       MIDI_SetVolume( volume );
       }
    }
-
-
-
-
 
 
 /*---------------------------------------------------------------------
@@ -497,109 +473,7 @@ int MUSIC_PlaySong
    }
 
 
-// *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV >= 19950821L)
-/*---------------------------------------------------------------------
-   Function: MUSIC_SetContext
-
-   Sets the song context.
----------------------------------------------------------------------*/
-
-void MUSIC_SetContext
-   (
-   int context
-   )
-
-   {
-   MIDI_SetContext( context );
-   }
-
-
-/*---------------------------------------------------------------------
-   Function: MUSIC_GetContext
-
-   Returns the current song context.
----------------------------------------------------------------------*/
-
-int MUSIC_GetContext
-   (
-   void
-   )
-
-   {
-   return MIDI_GetContext();
-   }
-
-
-/*---------------------------------------------------------------------
-   Function: MUSIC_SetSongTick
-
-   Sets the position of the song pointer.
----------------------------------------------------------------------*/
-
-void MUSIC_SetSongTick
-   (
-   unsigned long PositionInTicks
-   )
-
-   {
-   MIDI_SetSongTick( PositionInTicks );
-   }
-
-
-/*---------------------------------------------------------------------
-   Function: MUSIC_SetSongTime
-
-   Sets the position of the song pointer.
----------------------------------------------------------------------*/
-
-void MUSIC_SetSongTime
-   (
-   unsigned long milliseconds
-   )
-
-   {
-   MIDI_SetSongTime( milliseconds );
-   }
-
-
-/*---------------------------------------------------------------------
-   Function: MUSIC_SetSongPosition
-
-   Sets the position of the song pointer.
----------------------------------------------------------------------*/
-
-void MUSIC_SetSongPosition
-   (
-   int measure,
-   int beat,
-   int tick
-   )
-
-   {
-   MIDI_SetSongPosition( measure, beat, tick );
-   }
-
-
-/*---------------------------------------------------------------------
-   Function: MUSIC_GetSongPosition
-
-   Returns the position of the song pointer.
----------------------------------------------------------------------*/
-
-void MUSIC_GetSongPosition
-   (
-   songposition *pos
-   )
-
-   {
-   MIDI_GetSongPosition( pos );
-   }
-#endif // LIBVER_ASSREV >= 19950821L
-// *** VERSIONS RESTORATION ***
-// FIXME - Guessing these were reversed, should unify with commented out
 // code above somehow
-#if (LIBVER_ASSREV < 19950821L)
 unsigned long MUSIC_GetPosition
    (
    void
@@ -616,28 +490,6 @@ void MUSIC_SetPosition
    {
    MIDI_SetPosition( PositionInTicks );
    }
-#endif // LIBVER_ASSREV < 19950821L
-
-
-
-// *** VERSIONS RESTORATION ***
-// FIXME - Guessing again
-#if (LIBVER_ASSREV >= 19950821L)
-/*---------------------------------------------------------------------
-   Function: MUSIC_GetSongLength
-
-   Returns the length of the song.
----------------------------------------------------------------------*/
-
-void MUSIC_GetSongLength
-   (
-   songposition *pos
-   )
-
-   {
-   MIDI_GetSongLength( pos );
-   }
-#endif // LIBVER_ASSREV >= 19950821L
 
 
 int MUSIC_InitAWE32
@@ -772,7 +624,6 @@ int MUSIC_InitMidi
 
    status = MUSIC_Ok;
 
-   // *** VERSIONS RESTORATION ***
    if ( card == WaveBlaster )
       {
       BLASTER_SetupWaveBlaster();

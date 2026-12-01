@@ -33,11 +33,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include <string.h>
 #include "dpmi.h"
 #include "usrhooks.h"
-#if (LIBVER_ASSREV < 20011231L) // *** VERSIONS RESTORATION ***
 #include "interrupt.h"
-#else
-#include "interrup.h"
-#endif
 #include "dpmi.h"
 #include "ll_man.h"
 #include "sndcards.h"
@@ -196,7 +192,6 @@ void MV_Mix8bitMono
    )
 
    {
-//   MONO8        *to;
    char         *to;
    VOLUME8      *VolumeTable;
    char         *start;
@@ -209,7 +204,8 @@ void MV_Mix8bitMono
 
    to = ( MONO8 * )MV_MixBuffer[ buffer ];
 
-   if ( voice->DemandFeed != NULL && voice->sound == NULL )
+   if ( ( voice->DemandFeed != NULL ) &&
+      ( voice->sound == NULL ) )
       {
       MV_GetNextVOCBlock( voice );
       if ( voice->sound == NULL || voice->length == 0 )
@@ -219,6 +215,7 @@ void MV_Mix8bitMono
       }
 
    VolumeTable = ( VOLUME8 * )&( *MV_8BitVolumeTable )[ voice->Volume ];
+
    start    = voice->sound;
    rate     = voice->RateScale;
    position = voice->position;
@@ -234,10 +231,12 @@ void MV_Mix8bitMono
          MV_GetNextVOCBlock( voice );
          if ( voice->Playing )
             {
-            if ( voice->DemandFeed != NULL && voice->sound == NULL )
+            if ( ( voice->DemandFeed != NULL ) &&
+               ( voice->sound == NULL ) )
                {
                return;
                }
+
             start    = voice->sound;
             rate     = voice->RateScale;
             position = voice->position;
@@ -248,8 +247,6 @@ void MV_Mix8bitMono
             }
          }
 
-//      from = ( unsigned char * )start + ( position >> 16 );
-//      *to += ( *VolumeTable )[ *from ];
       from = ( unsigned char * )start + ( position >> 16 );
       samp = ( ( int )*to ) + ( *VolumeTable )[ *from ];
       *to  = HarshClipTable[ samp + 0x80 ];
@@ -283,7 +280,6 @@ void MV_Mix8bitStereo
    char         *start;
    unsigned long position;
    int           length;
-//   int           sample;
    unsigned long rate;
 
    unsigned char *from;
@@ -291,7 +287,8 @@ void MV_Mix8bitStereo
 
    to = ( STEREO8 * )MV_MixBuffer[ buffer ];
 
-   if ( voice->DemandFeed != NULL && voice->sound == NULL )
+   if ( ( voice->DemandFeed != NULL ) &&
+      ( voice->sound == NULL ) )
       {
       MV_GetNextVOCBlock( voice );
       if ( voice->sound == NULL || voice->length == 0 )
@@ -302,6 +299,7 @@ void MV_Mix8bitStereo
 
    LeftVolumeTable  = ( VOLUME8 * )&( *MV_8BitVolumeTable )[ voice->LeftVolume ];
    RightVolumeTable = ( VOLUME8 * )&( *MV_8BitVolumeTable )[ voice->RightVolume ];
+
    start    = voice->sound;
    rate     = voice->RateScale;
    position = voice->position;
@@ -317,10 +315,12 @@ void MV_Mix8bitStereo
          MV_GetNextVOCBlock( voice );
          if ( voice->Playing )
             {
-            if ( voice->DemandFeed != NULL && voice->sound == NULL )
+            if ( ( voice->DemandFeed != NULL ) &&
+               ( voice->sound == NULL ) )
                {
                return;
                }
+
             start    = voice->sound;
             rate     = voice->RateScale;
             position = voice->position;
@@ -330,13 +330,11 @@ void MV_Mix8bitStereo
             break;
             }
          }
-//      sample = ( int )*( start + ( position >> 16 ) );
-//      to->left  += ( *LeftVolumeTable )[ sample ];
-//      to->right += ( *RightVolumeTable )[ sample ];
 
       from = ( unsigned char * )start + ( position >> 16 );
       samp = ( ( int )to->left ) + ( *LeftVolumeTable )[ *from ];
       to->left = HarshClipTable[ samp + 0x80 ];
+
       samp = ( ( int )to->right ) + ( *RightVolumeTable )[ *from ];
       to->right = HarshClipTable[ samp + 0x80 ];
 
@@ -1899,7 +1897,6 @@ void MV_SetVolume
 
    maxlevel = ( volume << 8 ) / MV_MaxTotalVolume;
    //printf( "maxlevel = %d\n", maxlevel );
-
    // Calculate volume table
    MV_CalcVolume( maxlevel );
    }

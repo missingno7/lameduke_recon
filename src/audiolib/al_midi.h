@@ -29,22 +29,13 @@ enum AL_Errors
 
 #define AL_MaxVolume             127
 #define AL_DefaultChannelVolume  90
-// *** VERSIONS RESTORATION ***
 // Uncomment seemingly older value for earlier versions
-#if (LIBVER_ASSREV < 19950821L)
 #define AL_DefaultPitchBendRange 2
-#else
-#define AL_DefaultPitchBendRange 200
-#endif
 
 #define ADLIB_PORT 0x388
 
 void AL_SendOutputToPort( int port, int reg, int data );
-#if (LIBVER_ASSREV < 19950821L) // *** VERSIONS RESTORATION ***
 void AL_SendOutput( int reg, int data );
-#else
-void AL_SendOutput( int  voice, int reg, int data );
-#endif
 int  AL_ReserveVoice( int voice );
 int  AL_ReleaseVoice( int voice );
 void AL_Shutdown( void );

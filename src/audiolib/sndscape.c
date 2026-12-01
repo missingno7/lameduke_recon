@@ -35,19 +35,13 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include <string.h>
 #include <ctype.h>
 #include <time.h>
-#if (LIBVER_ASSREV < 20011231L) // *** VERSIONS RESTORATION ***
 #include "interrupt.h"
-#else
-#include "interrup.h"
-#endif
 #include "dpmi.h"
 #include "dma.h"
 #include "irq.h"
 #include "sndscape.h"
 #include "_sndscap.h"
-#if (LIBVER_ASSREV < 20011231L) // *** VERSIONS RESTORATION ***
 #include "memcheck.h"
-#endif
 
 const int SOUNDSCAPE_Interrupts[ SOUNDSCAPE_MaxIrq + 1 ]  =
    {
@@ -166,27 +160,14 @@ char *SOUNDSCAPE_ErrorString
          break;
 
       case SOUNDSCAPE_EnvNotFound :
-         // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19950821L)
          ErrorString = "SNDSCAPE environment variable not set.  This is used to locate SNDSCAPE.INI \n"
                        "which is used to describe your sound card setup.";
-#else
-         ErrorString = "SNDSCAPE environment variable not set.  This is used to locate \n"
-                       "SNDSCAPE.INI which is used to describe your sound card setup.";
-#endif
          break;
 
       case SOUNDSCAPE_InitFileNotFound :
-         // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19950821L)
          ErrorString = "Missing SNDSCAPE.INI file for SoundScape.  This file should be located in \n"
                        "the directory indicated by the SNDSCAPE environment variable or in \n"
                        "'C:\SNDSCAPE' if SNDSCAPE is not set.";
-#else
-         ErrorString = "Missing SNDSCAPE.INI file for SoundScape.  This file should be \n"
-                       "located in the directory indicated by the SNDSCAPE environment \n"
-                       "variable or in 'C:\SNDSCAPE' if SNDSCAPE is not set.";
-#endif
          break;
 
       case SOUNDSCAPE_MissingProductInfo :
@@ -218,14 +199,8 @@ char *SOUNDSCAPE_ErrorString
          break;
 
       case SOUNDSCAPE_HardwareError :
-         // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19950821L)
          ErrorString = "Could not detect SoundScape.  Make sure your SNDSCAPE.INI file contains \n"
                        "correct information about your hardware setup.";
-#else
-         ErrorString = "Could not detect SoundScape.  Make sure your SNDSCAPE.INI file \n"
-                       "contains correct information about your hardware setup.";
-#endif
          break;
 
       case SOUNDSCAPE_NoSoundPlaying :

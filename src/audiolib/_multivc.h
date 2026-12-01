@@ -54,22 +54,13 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #define MV_MaxPanPosition  31
 #define MV_NumPanPositions ( MV_MaxPanPosition + 1 )
 #define MV_MaxTotalVolume  255
-// *** VERSIONS RESTORATION ***
 // Uncomment for earlier versions
-#if (LIBVER_ASSREV < 20011231L)
 #define MV_MaxVolume       15
-#endif
 #define MV_NumVoices       8
 
-// *** VERSIONS RESTORATION ***
 // Uncomment line for earlier revisions
-#if (LIBVER_ASSREV >= 20011231L)
-#define MIX_VOLUME( volume ) \
-   ( ( max( 0, min( ( volume ), 255 ) ) * ( MV_MaxVolume + 1 ) ) >> 8 )
-#else
 #define MIX_VOLUME( volume ) \
    ( ( max( 0, min( ( volume ), 255 ) ) ) >> 4 )
-#endif
 
 //#define SILENCE_16BIT     0x80008000
 #define SILENCE_16BIT     0x80008000
@@ -207,7 +198,6 @@ void ClearBuffer_DW( void *ptr, unsigned data, int length );
    "rep    stosd",           \
    "pop    es",              \
 parm [ edi ] [ eax ] [ ecx ] modify exact [ ecx edi ];
-
 
 
 #endif

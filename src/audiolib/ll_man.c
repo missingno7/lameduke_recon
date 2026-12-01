@@ -33,12 +33,8 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include <stddef.h>
 #include "ll_man.h"
 
-#ifdef LOCKMEMORY
 #include "dpmi.h"
-#endif
-#if (LIBVER_ASSREV < 20011231L) // *** VERSIONS RESTORATION ***
 #include "memcheck.h"
-#endif
 
 #define OFFSET( structure, offset ) \
    ( *( ( char ** )&( structure )[ offset ] ) )
@@ -89,6 +85,10 @@ void LL_RemoveNode
    )
 
    {
+
+   // Reconstruction note: 23 more source lines stood here in the January 1995 file (Watcom line
+   // records of SW.EXE 1995-01-15); they produced no code and their text is not known.
+
    if ( OFFSET( item, prev ) == NULL )
       {
       *head = OFFSET( item, next );
@@ -137,13 +137,9 @@ void LL_UnlockMemory
    (
    void
    )
-
    {
-#ifdef LOCKMEMORY
 
    DPMI_UnlockMemoryRegion( LL_LockStart, LL_LockEnd );
-
-#endif
    }
 
 
@@ -157,10 +153,7 @@ int LL_LockMemory
    (
    void
    )
-
    {
-
-#ifdef LOCKMEMORY
 
    int status;
 
@@ -170,7 +163,6 @@ int LL_LockMemory
       return( LL_Error );
       }
 
-#endif
 
    return( LL_Ok );
    }

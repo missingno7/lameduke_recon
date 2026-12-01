@@ -34,9 +34,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include "blaster.h"
 #include "ctaweapi.h"
 #include "awe32.h"
-#if (LIBVER_ASSREV < 20011231L) // *** VERSIONS RESTORATION ***
 #include "memcheck.h"
-#endif
 
 #define _inp    inp
 #define _outp   outp
@@ -162,19 +160,13 @@ void AWE32_ControlChange
    unsigned temp;
    int i;
    unsigned channelmask;
-   // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19950821L)
+
    channelmask = 1 << channel;
-#endif
 
    temp = SetES();
 
    if ( number == 0x7b )
       {
-      // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV >= 19950821L)
-      channelmask = 1 << channel;
-#endif
       for( i = 0; i < 128; i++ )
          {
          if ( NoteFlags[ i ] & channelmask )
@@ -236,9 +228,7 @@ static void AWE32_LockEnd
    }
 
 
-// *** VERSIONS RESTORATION ***
 // Uncomment code for certain versions
-#if (LIBVER_ASSREV < 19960514L)
 static int InitMPU
    (
    void
@@ -246,6 +236,9 @@ static int InitMPU
 
    {
    volatile DWORD dwCount;
+
+   // Reconstruction note: 126 more source lines stood here in the January 1995 file (Watcom line
+   // records of SW.EXE 1995-01-15); they produced no code and their text is not known.
 
    for (dwCount=0; dwCount<0x2000; dwCount++) ;
    dwCount = 0x2000;
@@ -283,8 +276,8 @@ static int InitMPU
    _outp(SBCPort(0x5), _inp(SBCPort(0x5)) & ~0x04);
 
    return FALSE;
+
    }
-#endif // LIBVER_ASSREV < 19950821L
 
 /*ีออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออธ*/
 /*ณ ShutdownMPU                                                    ณ*/
@@ -298,6 +291,9 @@ static void ShutdownMPU
 
    {
    volatile DWORD dwCount;
+
+   // Reconstruction note: 48 more source lines stood here in the January 1995 file (Watcom line
+   // records of SW.EXE 1995-01-15); they produced no code and their text is not known.
 
    for (dwCount=0; dwCount<0x2000; dwCount++) ;
    dwCount = 0x2000;
@@ -391,10 +387,10 @@ int AWE32_Init
       return( AWE32_Error );
       }
 
-
    status = InitMPU();
    if ( status )
       {
+
       return( AWE32_Error );
       }
 
@@ -419,6 +415,7 @@ int AWE32_Init
       {
       ShutdownMPU();
       awe32Terminate();
+
       return( AWE32_Error );
       }
 

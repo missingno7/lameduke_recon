@@ -112,40 +112,17 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #define EMIDI_AffectsCurrentCard( c, type ) \
    ( ( ( c ) == EMIDI_ALL_CARDS ) || ( ( c ) == ( type ) ) )
 
-// *** VERSIONS RESTORATION ***
-// FIXME - Currently using a smaller songcontext struct
 // (which presumably didn't exist)
 
 #define EMIDI_NUM_CONTEXTS      7
 typedef struct
    {
-// *** VERSIONS RESTORATION ***
-// FIXME - See note above
-#if (LIBVER_ASSREV < 19950821L)
    unsigned char *loopstart;
    long           loopcount;
-#else
-   unsigned char *pos;
-   unsigned char *loopstart;
-   short          loopcount;
-   short          RunningStatus;
-   unsigned       time;
-   long           FPSecondsPerTick;
-   short          tick;
-   short          beat;
-   short          measure;
-   short          BeatsPerMeasure;
-   short          TicksPerBeat;
-   short          TimeBase;
-   long           delay;
-   short          active;
-#endif
    } songcontext;
 
 typedef struct midi_track
    {
-   // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19950821L)
    struct midi_track *next;
    struct midi_track *prev;
    long           delay;
@@ -155,21 +132,6 @@ typedef struct midi_track
    unsigned char *start;
    unsigned char *pos;
 
-#else
-   unsigned char *start;
-   unsigned char *pos;
-
-   long           delay;
-   short          active;
-   short          RunningStatus;
-
-   short          currentcontext;
-   songcontext    context[ EMIDI_NUM_CONTEXTS ];
-
-   char           EMIDI_IncludeTrack;
-   char           EMIDI_ProgramChange;
-   char           EMIDI_VolumeChange;
-#endif
    } track;
 
 static long _MIDI_ReadNumber( void *from, size_t size );

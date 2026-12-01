@@ -34,11 +34,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include <stdio.h>
 #include <io.h>
 #include <string.h>
-#if (LIBVER_ASSREV < 20011231L) // *** VERSIONS RESTORATION ***
 #include "interrupt.h"
-#else
-#include "interrup.h"
-#endif
 #include "ll_man.h"
 #include "pitch.h"
 #include "user.h"
@@ -47,9 +43,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include "newgf1.h"
 #include "gusmidi.h"
 #include "guswave.h"
-#if (LIBVER_ASSREV < 20011231L) // *** VERSIONS RESTORATION ***
 #include "memcheck.h"
-#endif
 
 #define ATR_INDEX               0x3c0
 #define STATUS_REGISTER_1       0x3da
@@ -85,8 +79,6 @@ static void ( *GUSWAVE_CallBackFunc )( unsigned long ) = NULL;
 
 // current volume for dig audio - from 0 to 4095
 static int GUSWAVE_Volume = MAX_VOLUME;
-
-
 
 
 int GUSWAVE_ErrorCode = GUSWAVE_Ok;
@@ -205,8 +197,6 @@ static int LOADDS GUSWAVE_CallBack
    }
 
 
-
-
 /*---------------------------------------------------------------------
    Function: GUSWAVE_GetVoice
 
@@ -270,8 +260,6 @@ int GUSWAVE_VoicePlaying
 
    return( FALSE );
    }
-
-
 
 
 /*---------------------------------------------------------------------
@@ -342,10 +330,7 @@ int GUSWAVE_Kill
 
 //   RestoreInterrupts( flags );
 
-   // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19950821L)
    GUSWAVE_SetErrorCode( GUSWAVE_Ok );
-#endif
    return( GUSWAVE_Ok );
    }
 
@@ -444,10 +429,7 @@ int GUSWAVE_SetPitch
 
    RestoreInterrupts( flags );
 
-   // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19950821L)
    GUSWAVE_SetErrorCode( GUSWAVE_Ok );
-#endif
    return( GUSWAVE_Ok );
    }
 
@@ -503,10 +485,7 @@ int GUSWAVE_SetPan3D
 
    RestoreInterrupts( flags );
 
-   // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19950821L)
    GUSWAVE_SetErrorCode( GUSWAVE_Ok );
-#endif
    return( GUSWAVE_Ok );
    }
 
@@ -605,8 +584,6 @@ static VoiceNode *GUSWAVE_AllocVoice
 
    return( voice );
    }
-
-
 
 
 /*---------------------------------------------------------------------
@@ -751,10 +728,6 @@ void GUSWAVE_GetNextVOCBlock
    }
 
 
-
-
-
-
 /*---------------------------------------------------------------------
    Function: GUSWAVE_PlayVOC
 
@@ -837,14 +810,6 @@ int GUSWAVE_PlayVOC
    }
 
 
-
-
-
-
-
-
-
-
 /*---------------------------------------------------------------------
    Function: GUSWAVE_InitVoices
 
@@ -875,6 +840,7 @@ static int GUSWAVE_InitVoices
       GUSWAVE_Voices[ i ].num      = i;
       GUSWAVE_Voices[ i ].Active   = FALSE;
       GUSWAVE_Voices[ i ].GF1voice = 0;
+
       GUSWAVE_Voices[ i ].mem = gf1_malloc( GF1BSIZE );
       if ( GUSWAVE_Voices[ i ].mem == NULL )
          {
@@ -924,10 +890,6 @@ int GUSWAVE_Init
       GUSWAVE_Shutdown();
       }
 
-   // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV >= 19950821L)
-   GUSWAVE_SetErrorCode( GUSWAVE_Ok );
-#endif
 
    status = GUS_Init();
    if ( status != GUS_Ok )

@@ -36,18 +36,12 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include <string.h>
 #include <stdlib.h>
 #include "usrhooks.h"
-#if (LIBVER_ASSREV < 20011231L) // *** VERSIONS RESTORATION ***
 #include "interrupt.h"
-#else
-#include "interrup.h"
-#endif
 #include "newgf1.h"
 #include "gusmidi.h"
 #include "guswave.h"
 #include "_guswave.h"
-#if (LIBVER_ASSREV < 20011231L) // *** VERSIONS RESTORATION ***
 #include "memcheck.h"
-#endif
 
 #define TRUE  ( 1 == 1 )
 #define FALSE ( !TRUE )
@@ -128,11 +122,15 @@ int GUS_Init
 
    GetUltraCfg( &os );
 
+   // Reconstruction note: 6 more source lines stood here in the January 1995 file (Watcom line
+   // records of SW.EXE 1995-01-15); they produced no code and their text is not known.
+
    if ( !HoldBufferAllocated )
       {
       GUS_HoldBuffer.vptr = D32DosMemAlloc( DMABUFFSIZE );
       if ( GUS_HoldBuffer.vptr == NULL )
          {
+
          GUS_SetErrorCode( GUS_OutOfDosMemory );
          return( GUS_Error );
          }
@@ -168,10 +166,8 @@ void GUS_Shutdown
    )
 
    {
-   // *** VERSIONS RESTORATION ***
-#if (LIBVER_ASSREV < 19950821L)
    GUS_SetErrorCode( GUS_Ok );
-#endif
+
    if ( GUS_Installed > 0 )
       {
       GUS_Installed--;
