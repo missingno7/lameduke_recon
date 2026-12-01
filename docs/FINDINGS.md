@@ -2295,8 +2295,8 @@ DATA_SEGMENTS.md). Audit: build/workers/alst/lineaudit.py.
   game.c and player.c: none admissible (build/workers/h-tails/LEDGER.md); the rest of the 191 ranked forms is run
   by h-tails2.
 - PROVEN (moveeffectors, 2026-12-01, worker h-effect): the rising/falling sector case keeps the address of the
-  height in the general variable  (), as Duke 1.5
-  ACTORS.C writes it (); our separate  and three block-local temporaries
+  height in the general variable `l` (`l = (long)&sector[sect].ceilingz; ... *(long *)l += ...`), as Duke 1.5
+  ACTORS.C writes it (`l = (long) &sc->ceilingz;`); our separate `long *height` and three block-local temporaries
   (j, newx, newy) were not in the original. 426 -> 453/492 blocks, frame 0x54 -> 0x60 (original 0x60), 14,047 B
   against 14,016. The many unrelated tail rewrites that raised blocks (h-tails2) were perturbing an unstable
   allocation order, not finding source facts. Open: case 4 (+30 B), cases 23, 13, 17b.
