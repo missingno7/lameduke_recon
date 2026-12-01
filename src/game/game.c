@@ -2699,21 +2699,19 @@ void moveeffectors(void)
             break;
         case 11:
             if (t[4]) {
-                long j;
-                short step;
-                short last;
+                short startwall, endwall;
 
-                step = (sprite[i].yvel >> 3) * t[3];
-                t[2] += step;
-                t[4] += step;
+                k = (sprite[i].yvel >> 3) * t[3];
+                t[2] += k;
+                t[4] += k;
                 ms(i);
-                j = (short)sector[sect].wallptr;
-                last = (short)(j + sector[sect].wallnum);
-                for (; j < last; j++)
+                startwall = sector[sect].wallptr;
+                endwall = startwall + sector[sect].wallnum;
+                for (j = startwall; j < endwall; j++)
                     for (p = connecthead; p >= 0; p = connectpoint2[p])
                         if (clipinsidebox(ps[p].posx, ps[p].posy, j, 128) == 1) {
-                            t[4] -= step;
-                            t[2] -= step;
+                            t[4] -= k;
+                            t[2] -= k;
                             ms(i);
                         }
                 if (t[4] <= -511 || t[4] >= 512) {
@@ -2751,15 +2749,7 @@ void moveeffectors(void)
             break;
         }
         case 13: {
-            if (t[2] == 0) {
-                for (j = headspritestat[STAT_STANDABLE]; j >= 0; j = nextspritestat[j])
-                    if (sprite[j].picnum == 57 && sprite[j].shade == -32 && sprite[j].hitag == sprite[i].hitag) {
-                        for (j = headspritestat[STAT_EFFECTOR]; j >= 0; j = nextspritestat[j])
-                            if (sprite[j].lotag == 13 && sprite[j].hitag == sprite[i].hitag)
-                                hittype[j][2] = 1;
-                        break;
-                    }
-            } else {
+            if (t[2]) {
                 if (sprite[i].ang == 512) {
                     if (sprite[i].owner)
                         sector[sect].ceilingz += (t[0] - sector[sect].ceilingz) >> 1;
@@ -2792,6 +2782,14 @@ void moveeffectors(void)
                     deletesprite(i);
                     goto BOLT;
                 }
+            } else {
+                for (j = headspritestat[STAT_STANDABLE]; j >= 0; j = nextspritestat[j])
+                    if (sprite[j].picnum == 57 && sprite[j].shade == -32 && sprite[j].hitag == sprite[i].hitag) {
+                        for (j = headspritestat[STAT_EFFECTOR]; j >= 0; j = nextspritestat[j])
+                            if (sprite[j].lotag == 13 && sprite[j].hitag == sprite[i].hitag)
+                                hittype[j][2] = 1;
+                        break;
+                    }
             }
             if (t[2] == 4 && sprite[i].ang != 512) {
                 x = sector[sect].floorz - 12288 - ((krand() & 32) << 6);
@@ -2801,7 +2799,7 @@ void moveeffectors(void)
                    EGS's long zvel explains. */
                 for (x = 0; x < 30; x += 3)
                     EGS(sect, sprite[i].x, sprite[i].y, sector[sect].floorz - (krand() & 0x1000), 0, krand() % 11 + 235, -8, 24, 24,
-                        krand() & 2047, (krand() & 0x80) + 64, -(krand() & 511) - 512, i, 5);
+                        krand() & 2047, (krand() & 0x80) + 64, -512 - (krand() & 511), i, 5);
             }
             break;
         }

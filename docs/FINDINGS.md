@@ -2300,3 +2300,15 @@ DATA_SEGMENTS.md). Audit: build/workers/alst/lineaudit.py.
   (j, newx, newy) were not in the original. 426 -> 453/492 blocks, frame 0x54 -> 0x60 (original 0x60), 14,047 B
   against 14,016. The many unrelated tail rewrites that raised blocks (h-tails2) were perturbing an unstable
   allocation order, not finding source facts. Open: case 4 (+30 B), cases 23, 13, 17b.
+- STRONG (moveeffectors case 11, worker h-effect round 2): the swinging-door case uses the function's shared `j`
+  and `k` and `short startwall, endwall` (Ken's wall-loop wording), not block-local `step`, `last`, `j`; the case
+  reaches 11/11 blocks and the original instruction count. HYPOTHESIS (case 13): the active branch (`if (t[2])`)
+  is written first and the velocity is `-512 - (krand() & 511)`. moveeffectors 453 -> 461/492, 14,047 B, frame
+  0x60; integrated. Open: cases 4 and 23 (+31 B in total).
+- NEGATIVE (donor reading of how values are carried, 2026-12-01): ACTORS 21 wordings (moveactors 504/521,
+  moveexplosions 166/167, movestandables 150/155 unchanged; build/workers/h-dv-actors/REPORT.md), PLAYER 58
+  wordings (build/workers/h-dv-player/REPORT.md): the Duke 1.5 direct ceiling clamp in processinput diverges on
+  all 29 captured crane entry states; a single aim angle in spawn_pistol_tracer shrinks the frame to 0x1c and
+  costs 46 blocks in processinput; removing `old_sz` from shoot keeps it STRICT standalone and costs two caller
+  blocks. Lead: the turret tile cast in moveactors adds a narrowing the original lacks; removing it alone loses
+  nine blocks.
