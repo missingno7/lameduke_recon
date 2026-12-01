@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 from threading import local
@@ -105,6 +106,7 @@ class Pool:
 
     def __exit__(self, *exc):
         self.executor.shutdown()
+        shutil.rmtree(self.scratch, ignore_errors=True)
 
     def compile(self, unit, text, output=None):
         import threading

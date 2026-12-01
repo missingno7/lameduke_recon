@@ -67,6 +67,7 @@ def main():
     p.add_argument("--controlled",action="store_true",help="deliver virtual timer IRQs after each attract frame")
     p.add_argument("--stack",action="store_true",help="log stack reads and undefined byte lanes")
     p.add_argument("--audit",type=int,default=0,help="sample up to N entries per original public")
+    p.add_argument("--keep-raw",action="store_true",help="keep steps.bin of both sides when no semantic difference was found")
     a=p.parse_args();d=a.demo.resolve();label=a.name or d.stem
     if not re.fullmatch(r"[\w.-]+",label) or label in (".",".."):p.error("invalid trial name")
     info=demo_info(d);aliases={}
@@ -83,6 +84,9 @@ def main():
         jobs=[pool.submit(capture,s,d,loc/s[0],aliases,a.controlled,a.stack,a.audit) for s in sides]
         for job in jobs:job.result()
     compare_capture(d,loc,a.controlled)
+    # steps.bin is needed only to decode a difference. entries.bin (captured entry states) and executed.bin stay.
+    if not a.keep_raw and not json.loads((loc/"comparison.json").read_text())["semantic_differences"]:
+        for s in sides:(loc/s[0]/"steps.bin").unlink(missing_ok=True)
 
 def compare_capture(d,loc,controlled):
     sides=("original","rebuilt")

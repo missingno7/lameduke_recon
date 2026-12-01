@@ -47,6 +47,15 @@ PROVEN/STRONG/HYPOTHESIS/NEGATIVE) and `docs/TOOLCHAIN.md` before working.
 - Workers write only inside `build/workers/<name>/`, propose symbol bindings in an overlay JSON used with
   `match.py --symbols`, make no git commits, start no background processes, and run one compile at a time.
   Only the integrator edits `src/`, `config/symbols.json`, `config/units.json` and `docs/STATUS.md`.
+- Disk discipline (user decision 2026-12-01, after `build/` reached 82 GB and 1.4 million files): a worker directory
+  stays under 200 MB when the worker returns. Record a trial as one ledger line (edit or diff, object hash, score),
+  not as a copy of the translation unit; keep full source only for candidates the report cites. Do not copy `src/`,
+  headers, the toolchain, `assets/` or `external/` into a worker directory: read them in place. Put scratch in a
+  `tmp/` subdirectory and delete it, with objects, raw dumps and databases, before the final answer. Captures that
+  are expensive to regenerate and that later work depends on (original entry states, recordings made in the
+  original, downloads) go under `build/evidence/<name>/` with a README naming the command that produced them, or
+  in a directory marked with a `.keep` file; nothing else is guaranteed to survive. The integrator runs
+  `tools/prune.py` (dry run; `--apply` deletes; `--budget 200` lists offenders) at the end of every round.
 - Keep facts, hypotheses and open questions apart (PROVEN / STRONG / HYPOTHESIS / OPEN). Record negative results
   in `docs/FINDINGS.md` (integrator) or your worker report, with the exact toolchain and context.
 - Keep paths short when compiling (Watcom tools can crash on long paths); `build/tmp` is fine.
@@ -156,6 +165,10 @@ hide a misunderstanding.
   (incl. dated binary donors) and oracle-guided reasoning produced nearly all gains, so do not let it delay those.
 - docs/PARKED.md — functions where several independent methods failed on the same residual. RULE: do not re-attack a
   parked function without new evidence (new donor body, new compiler fact, or a change made anyway that moves it).
+- `tools/prune.py [--apply] [--budget MB] [WORKER...]` — retention for build/workers: keeps reports, small text,
+  cited paths, `.keep` directories and build/evidence; deletes objects, dumps, databases and variant grids.
+  `tools/msearch` keeps full source only for successful DOS confirmations (MSEARCH_KEEP=1 keeps all);
+  `tools/exe/replay_compare.py` drops steps.bin when no semantic difference was found (`--keep-raw`).
 - `tools/readme.py` — regenerates the README.md progress bars and the docs/STATUS.md unit table from build/verify.json (after `verify.py --update`).
 - Watcom 9.5b compiles run on the canonical DOS host (tools/doshost.py: the original DOS compiler under DOSBox-X,
   ~1.7 s per compile) because CONST padding residue depends on the host; LAMEDUKE_HOST=nt gives the same code

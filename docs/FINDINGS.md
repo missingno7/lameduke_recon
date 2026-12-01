@@ -2352,3 +2352,19 @@ DATA_SEGMENTS.md). Audit: build/workers/alst/lineaudit.py.
     three standalone homes of spawn and moves the caller homes (build/workers/j-spawn/REPORT.md, dos-audit.txt,
     drip-audit.txt). STRONG: the two-change text is the base for further work on the caller's entry and case-13
     exits; the split counter increment stays a HYPOTHESIS.
+
+## Build-folder cleanup and retention (2026-12-01)
+- `build/` had grown to 82 GB and 1.4 million files (51 GB raw `.bin` state dumps, about 24 GB of per-trial copies
+  of whole translation units with objects and result files, copied inputs, nothing ever deleted). It was reduced
+  to 3.3 GB: reports, small cited sources, downloads and tool outputs were kept; the gate passes on the reduced tree.
+- LOST in the cleanup (integrator error): the captured original entry states, `build/workers/exeval/entries/corpus/
+  <recording>/entries.bin` (182 recordings, 1.59 GB), with the recordings made in the original that produced 174
+  of them. The retention check covered cited files but not a cited directory, and `run_audit.py` reads the corpus
+  from `exeval`, not from `audit-check-all`. Still present: `entries/manifest.json` (SHA-256 of every stream and of
+  its input recording), the indexes' README, the exeval scripts and the semaudit harness. Consequence: the replay
+  required before integrating a change to moveactors, processinput, checksectors, cheatkeys or operatesectors
+  cannot run until the corpus is regenerated (exeval REPRODUCE.md; a regenerated deterministic stream can be
+  checked against `raw_sha` in the manifest). OPEN until regenerated; regenerate into `build/evidence/entries/`.
+- Retention from now on: AGENTS.md "Disk discipline", `tools/prune.py`, `build/evidence/`, `.keep` markers;
+  msearch keeps full source only for successful DOS confirmations and removes its compile scratch;
+  `replay_compare.py` drops `steps.bin` when no semantic difference was found.

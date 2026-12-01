@@ -319,6 +319,9 @@ def execute(spec,source,out,mode,slots,budget,complete=False,ledger=None):
         candidate=(folder/unit.source.name).read_bytes().decode("latin1")
         diff=difflib.unified_diff(raw.splitlines(True),candidate.splitlines(True),fromfile="start.c",tofile="candidate.c")
         (folder/"candidate.diff").write_bytes("".join(diff).encode("latin1"))
+        if not p["success"] and not os.environ.get("MSEARCH_KEEP"):
+            for f in folder.iterdir():
+                if f.is_file() and f.name!="candidate.diff":f.unlink()
     with (out/"events.jsonl").open("w",encoding="utf8") as f:
         for ev in events:
             f.write(packed(ev)+"\n")
