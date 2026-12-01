@@ -2368,3 +2368,14 @@ DATA_SEGMENTS.md). Audit: build/workers/alst/lineaudit.py.
 - Retention from now on: AGENTS.md "Disk discipline", `tools/prune.py`, `build/evidence/`, `.keep` markers;
   msearch keeps full source only for successful DOS confirmations and removes its compile scratch;
   `replay_compare.py` drops `steps.bin` when no semantic difference was found.
+- Entry states regenerated (2026-12-01, worker regen-entries, 56 min): 182/182 cases captured again from the
+  original into `build/evidence/entries/` (1.83 GiB; README with the commands, new manifest). All 182 streams are
+  NEW captures: no stream hash equals the old manifest (sampling schedule, mount paths and observer build differ;
+  not localisable without the old streams); 83 input recordings are byte-identical to the old ones, 59 scripted
+  recordings were not reproduced byte for byte, 40 live-key cases have no recording. Every stream passed its
+  independent first-main register/data check; six stream hashes re-checked by the integrator against the new
+  manifest. Replay of the current tree (sources and objects identical to the pre-cleanup receipts): moveactors
+  10,500, processinput 10,500, checksectors 10,500, cheatkeys 10,569, operatesectors 848 equal; 0 different,
+  0 incomplete (before the loss: 10,572 / 10,572 / 10,572 / 10,621 / 848). The audit driver
+  `build/workers/audit-check-all/run_audit.py` now reads `build/evidence/entries`. The loss above is CLOSED; the
+  old corpus's individual records (e.g. the 29 crane entries by ordinal) are replaced, not restored.
