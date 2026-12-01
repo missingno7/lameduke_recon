@@ -2026,8 +2026,8 @@
     "src/multi"
    ],
    "kind": "c",
-   "provenance": "LATER/EARLIER_SOURCE_BACKPORTED: network code of BUIL0422 ENGINE.C (Apr-94) + Aug-94 ENGINE.OBJ shapes + 1995 MULTI.OBJ; multi worker 2026-11-26; rmbuffer = ORIGINAL_DATA (historically a C byte array generated from realcom.asm)",
-   "quality": "Storage still split into multi_data.c (TU_STRUCTURE_PROVISIONAL). The real-mode serial/IPX template is Ken's static initialised rmbuffer[] in MULTI's _DATA, as in Ken's surviving SRC/MULTI.C and three 1995 MULTI.OBJs; its bytes come from src/multi/realcom.asm (assembled with MASM 5.10 + WLINK 9.5 to a COM image, kenlink worker 2026-11-26)",
+   "provenance": "LATER/EARLIER_SOURCE_BACKPORTED: network code of BUIL0422 ENGINE.C (Apr-94) + Aug-94 ENGINE.OBJ shapes + 1995 MULTI.OBJ; one translation unit as in Ken's MULTI.C (no header of its own). rmbuffer = ORIGINAL_DATA: Ken's static C byte array, 384 bytes identical to BUIL0801/ENGINE.OBJ (1994-08-01) and KENGAME.EXE (1994-11-09)",
+   "quality": "Declaration groups follow Ken's surviving MULTI.C; their order in the file is INFERRED (one order allowed by the December addresses and the Watcom 9.5 BSS rule, docs/units/multi_declarations.md), not recovered text. src/multi/realcom.asm is a modern reconstruction that assembles to the rmbuffer bytes (MASM 5.10); it is documentation, not a build input.",
    "functions": {
     "initmultiplayers": {
      "status": "STRICT"
@@ -2107,19 +2107,9 @@
    },
    "segments": {
     "CONST": "VERIFIED",
-    "_DATA": "VERIFIED"
+    "_DATA": "VERIFIED",
+    "_BSS": "VERIFIED"
    }
-  },
-  "multi_data": {
-   "source": "src/multi/multi_data.c",
-   "profile": "multi",
-   "include": [
-    "src/multi"
-   ],
-   "kind": "c",
-   "provenance": "provisional storage split of MULTI.OBJ",
-   "functions": {},
-   "segments": {}
   },
   "game_menues": {
    "source": "src/game/menues.c",

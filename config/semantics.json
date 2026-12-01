@@ -23075,7 +23075,7 @@
    "evidence": "multi worker 2026-11-26: Descriptive name for IPX previous-payload history. sendpacket copies the current payload here after emitting the previous payload.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 576,
      "static": false
@@ -23093,7 +23093,7 @@
    "evidence": "multi worker 2026-11-26: sendpacket serializes and increments this per-player outgoing sequence, reset by neton and the IPX reserved subtype. Later MULTI.C names this netoutcnt.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": null,
      "static": false
@@ -23111,7 +23111,7 @@
    "evidence": "multi worker 2026-11-26: getpacket checks and increments the incoming sequence per player, reset by neton and the IPX reserved subtype. Later MULTI.C names this netincnt.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": null,
      "static": false
@@ -23129,7 +23129,7 @@
    "evidence": "multi worker 2026-11-26: initmultiplayers initializes 16 short entries to -1. netuninitconnection links each remaining slot through this array, as in later MULTI.C.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": null,
      "static": false
@@ -23147,7 +23147,7 @@
    "evidence": "multi worker 2026-11-26: netinitconnection permutes the 16 player rows of 50 bytes alongside their addresses. BUIL0801 ENGINE.OBJ defines a matching username array.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": null,
      "static": false
@@ -23165,7 +23165,7 @@
    "evidence": "multi worker 2026-11-26: initmultiplayers initializes the 16 long entries to 0x7fffffff. netuninitconnection resets the indexed slot to this sentinel as in later MULTI.C.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": null,
      "static": false
@@ -23183,7 +23183,7 @@
    "evidence": "multi worker 2026-11-26: netinitconnection copies six node bytes here. netsend gives the address to the immediate-address field of the send ECB. BUIL0801 ENGINE.OBJ names this table bridgeaddr.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": null,
      "static": false
@@ -23201,7 +23201,7 @@
    "evidence": "multi worker 2026-11-26: netinitconnection records the 12-byte peer address here. netsend copies it into the IPX header, as in BUIL0801 ENGINE.OBJ and later MULTI.C.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": null,
      "static": false
@@ -23219,7 +23219,7 @@
    "evidence": "multi worker 2026-11-26: sendpacket saves ring positions for 64 serial sequence numbers and getpacket retrieves them on resend, as in BUIL0801 ENGINE.OBJ.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 256,
      "static": false
@@ -23237,7 +23237,7 @@
    "evidence": "multi worker 2026-11-26: BUIL0801 ENGINE.OBJ getcrc_ uses a _crctable relocation at +0x2c. The corresponding LE fixup leads here and December initcrc fills the same table.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 1024,
      "static": false
@@ -23255,7 +23255,7 @@
    "evidence": "multi worker 2026-11-26: getpacket appends serial bytes here and reads its header and CRC trailer, as in BUIL0801 ENGINE.OBJ and later MULTI.C.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 576,
      "static": false
@@ -23273,7 +23273,7 @@
    "evidence": "multi worker 2026-11-26: neton maps conventional memory +160 to this pointer and sets it as the receive data fragment. nethandler copies payload bytes from it.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23291,7 +23291,7 @@
    "evidence": "multi worker 2026-11-26: neton maps conventional memory +720 to this pointer. sendpacket writes payload bytes here, and netsend makes it the second ECB fragment.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23309,7 +23309,7 @@
    "evidence": "multi worker 2026-11-26: neton maps conventional memory +128 to this pointer. netsend constructs the 30-byte outgoing IPX header through it.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23327,7 +23327,7 @@
    "evidence": "multi worker 2026-11-26: neton populates the 16-bit IPX completion routine here and stores its segment:offset in receive ECB bytes 4-7.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23345,7 +23345,7 @@
    "evidence": "multi worker 2026-11-26: neton maps conventional memory +1296 and uses it to get the internetwork address with IPX request 9.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23363,7 +23363,7 @@
    "evidence": "multi worker 2026-11-26: neton allocates the 16-byte buffer at conventional memory +1280, as in later MULTI.C.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23381,7 +23381,7 @@
    "evidence": "multi worker 2026-11-26: neton maps conventional memory +96 to this pointer and describes it as the 30-byte receive header fragment. nethandler reads the IPX length at +2.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23399,7 +23399,7 @@
    "evidence": "multi worker 2026-11-26: Counter for copying payload in the IPX ISR, same role as in BUIL0801 ENGINE.OBJ nethandler_.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23417,7 +23417,7 @@
    "evidence": "multi worker 2026-11-26: neton maps conventional memory +48 to this pointer. netsend initializes its 48-byte ECB and submits it with IPX request 3.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23435,7 +23435,7 @@
    "evidence": "multi worker 2026-11-26: neton maps conventional memory +0 to this pointer and submits it with IPX request 4.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23453,7 +23453,7 @@
    "evidence": "multi worker 2026-11-26: Exact BUIL0801 ENGINE.OBJ simulateint_ uses _rmsegment16 at +0x68, and December neton derives this word from the conventional-memory base.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23471,7 +23471,7 @@
    "evidence": "multi worker 2026-11-26: Exact BUIL0801 ENGINE.OBJ simulateint_ uses _rmoffset32 at +0x4a, and December neton stores the conventional-memory base here.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23489,7 +23489,7 @@
    "evidence": "multi worker 2026-11-26: sendlogon derives the local serial ID from PIT bytes or emits the IPX ID from this long, following the later MULTI.C API.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23507,7 +23507,7 @@
    "evidence": "multi worker 2026-11-26: IPX initialization stores the local network address here and sendlogon emits the first ten bytes alongside myconnectnum.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 12,
      "static": false
@@ -23525,7 +23525,7 @@
    "evidence": "multi worker 2026-11-26: Exact BUIL0801 ENGINE.OBJ uninstallbicomhandlers_ restores _orig_pm_off from this relocation. December install saves E/EBX here.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23543,7 +23543,7 @@
    "evidence": "multi worker 2026-11-26: Exact BUIL0801 ENGINE.OBJ uninstallbicomhandlers_ references _comvect here. comon sets 0xb+(comnum&1) as in BUIL0422 ENGINE.C.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23561,7 +23561,7 @@
    "evidence": "multi worker 2026-11-26: comon clears this long and getpacket uses it to parse incoming escapes, corresponding to comescape in later MULTI.C.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23579,7 +23579,7 @@
    "evidence": "multi worker 2026-11-26: Six switch destinations store baud rates here. comon uses the long as the UART divisor denominator, as in BUIL0422 ENGINE.C.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23597,7 +23597,7 @@
    "evidence": "multi worker 2026-11-26: allocbicom sets this byte pointer to template +11. comoff and comhandler count down the pending error response through it, as in later MULTI.C.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23615,7 +23615,7 @@
    "evidence": "multi worker 2026-11-26: allocbicom sets this byte pointer to template +10. comon sets its pointee to UART FIFO depth 1 or 16 as in later MULTI.C.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23633,7 +23633,7 @@
    "evidence": "multi worker 2026-11-26: allocbicom maps this byte pointer to template +12. comoff emits its pointee as the serial error reply, as in later MULTI.C.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23651,7 +23651,7 @@
    "evidence": "multi worker 2026-11-26: Serial ISR FIFO iteration count initialized from comtype, as in later MULTI.C.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23669,7 +23669,7 @@
    "evidence": "multi worker 2026-11-26: allocbicom maps this short pointer to template +4. Serial transmit handlers advance its pointee.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23687,7 +23687,7 @@
    "evidence": "multi worker 2026-11-26: allocbicom maps this short pointer to template +0. getpacket advances its pointee while reading.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23705,7 +23705,7 @@
    "evidence": "multi worker 2026-11-26: comon clears this long alongside comescape and getpacket uses it for serial resynchronization, as in later MULTI.C.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23723,7 +23723,7 @@
    "evidence": "multi worker 2026-11-26: Serial ISR stores the low three bits of the UART interrupt identification register, as in later MULTI.C.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23741,7 +23741,7 @@
    "evidence": "multi worker 2026-11-26: Exact BUIL0801 ENGINE.OBJ comsend_ references _outbufend here. allocbicom maps it to template +6.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23759,7 +23759,7 @@
    "evidence": "multi worker 2026-11-26: allocbicom maps this short pointer to template +2. Serial receive handlers advance its pointee.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23777,7 +23777,7 @@
    "evidence": "multi worker 2026-11-26: initmultiplayers assigns the COM number, which comon uses to index the BIOS port table.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23795,7 +23795,7 @@
    "evidence": "multi worker 2026-11-26: allocbicom maps the pointer to template +8, then comon stores the BIOS serial I/O base port through it.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23813,7 +23813,7 @@
    "evidence": "multi worker 2026-11-26: Initialization clears it and sendpacket increments the serial sequence modulo 64. Counter role confirmed by later MULTI.C.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23831,7 +23831,7 @@
    "evidence": "multi worker 2026-11-26: Exact BUIL0801 ENGINE.OBJ comsend_ references _outbuf here. allocbicom sets this pointer at the second serial ring.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23849,7 +23849,7 @@
    "evidence": "multi worker 2026-11-26: allocbicom sets this pointer at the first serial ring. Serial receive IRQ stores bytes through it.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23867,7 +23867,7 @@
    "evidence": "multi worker 2026-11-26: Protected-mode IPX ISR stores the header length minus 30 at 1:486d6, then copies that many bytes. Compare BUIL0801 ENGINE.OBJ nethandler_.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23885,7 +23885,7 @@
    "evidence": "multi worker 2026-11-26: getpacket appends serial bytes at this index and uses it to calculate payload length, matching BUIL0801 ENGINE.OBJ and later MULTI.C.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23903,7 +23903,7 @@
    "evidence": "multi worker 2026-11-26: processreservedmessage decodes this long from the peer serial handshake. getpacket compares it with myconnectnum for arbitration, as in later MULTI.C.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 4,
      "static": false
@@ -23931,7 +23931,7 @@
    "evidence": "multi worker 2026-11-26: Descriptive name for stored IPX destination index. sendpacket writes it from the destination argument and reuses it for the redundancy payload.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 2,
      "static": false
@@ -23949,7 +23949,7 @@
    "evidence": "multi worker 2026-11-26: initmultiplayers sets this short count. netuninitconnection decrements it and sendlogoff tests for at least two players.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 2,
      "static": false
@@ -23967,7 +23967,7 @@
    "evidence": "multi worker 2026-11-26: Descriptive name for stored IPX payload length. sendpacket writes it from the length argument and reuses it for the redundancy payload.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 2,
      "static": false
@@ -23985,7 +23985,7 @@
    "evidence": "multi worker 2026-11-26: Cleared in initmultiplayers. Assignment when netuninitconnection finds first connected slot matches later MULTI.C and BUILD.TXT public variable list.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 2,
      "static": false
@@ -24003,7 +24003,7 @@
    "evidence": "multi worker 2026-11-26: Exact BUIL0801 ENGINE.OBJ uninstallbicomhandlers_ references _orig_rm_off here. install saves the real-mode DX offset here.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 2,
      "static": false
@@ -24021,7 +24021,7 @@
    "evidence": "multi worker 2026-11-26: Exact BUIL0801 ENGINE.OBJ uninstallbicomhandlers_ references _orig_rm_seg here. install saves the real-mode CX selector here.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 2,
      "static": false
@@ -24039,7 +24039,7 @@
    "evidence": "multi worker 2026-11-26: Exact BUIL0801 ENGINE.OBJ uninstallbicomhandlers_ references _orig_pm_sel here. install saves the protected-mode ES selector here.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 2,
      "static": false
@@ -24057,7 +24057,7 @@
    "evidence": "multi worker 2026-11-26: Exact BUIL0801 ENGINE.OBJ simulateint_ clears a 50-byte BSS object at the corresponding fixup. Later MULTI.C declares this DPMI register structure as RMI.",
    "defined_in": [
     {
-     "file": "src/multi/multi_data.c",
+     "file": "src/multi/multi.c",
      "segment": "BSS",
      "size": 50,
      "static": false

@@ -1,6 +1,6 @@
 /* Ken Silverman's Build multiplayer module, reconstructed for December 1994.
  * Later Build MULTI.C carries the Build Engine and Tools copyright and
- * BUILDLIC.TXT license. See ../NOTES.md for the reference and match evidence.
+ * BUILDLIC.TXT license. See docs/units/multi.md and docs/units/multi_declarations.md.
  */
 
 #include <dos.h>
@@ -9,7 +9,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "multi.h"
+#define MAXPLAYERS 16
 
 #define COMBUFSIZ 4096
 #define COMCODEBYTES 384
@@ -20,31 +20,30 @@
 #define MAXIPXSIZ 546
 #define SYNCBUFSIZ 576
 
-unsigned char multioption = 0, comrateoption = 0;
-extern long connectnum[MAXPLAYERS];
-extern long crctable[256];
-extern long myconnectnum, comspeed, comnum, comvect, comescape, comreset;
-extern unsigned char mycompaddr[12];
-extern volatile unsigned char *inbuf, *outbuf, *comtype, *comerror, *incnt;
-extern volatile short *inbufplc, *inbufend, *outbufplc, *outbufend, *comport;
-volatile long *lastpacket2clock = 0, *totalclockinreal = 0;
+/* INFERRED storage order: November debug addresses + Watcom BSS rule.
+ * This is one permitted first-declaration stream, not recovered text.
+ * Per-declaration provenance and page constraints: docs/units/multi_declarations.md. */
+unsigned char syncbuf[SYNCBUFSIZ];
+long syncbufleng, outbufindex[64], outcnt;
+long otherconnectnum, damessleng;
+long crctable[256];
+volatile unsigned char *inbuf, *outbuf;
+static unsigned short orig_pm_sel, orig_rm_seg, orig_rm_off;
+
+short numplayers, connecthead;
+long comnum, comvect, comspeed, comtemp, comi, comescape, comreset;
+static unsigned long orig_pm_off;
+volatile unsigned char *comerror, *incnt, *comtype;
+volatile short *inbufplc, *inbufend, *outbufplc, *outbufend, *comport;
+short prevpacketlength, prevpacketindex;
+void (__interrupt __far *oldnethandler)(void);
 extern long totalclock;
-extern long syncbufleng, outcnt;
-extern long damessleng, neti, comi, comtemp, otherconnectnum;
-extern long rmsegment16, rmoffset32;
-extern unsigned char syncbuf[SYNCBUFSIZ], prevpacket[SYNCBUFSIZ];
-extern short prevpacketlength, prevpacketindex;
-extern unsigned char netincnt[MAXPLAYERS], netoutcnt[MAXPLAYERS];
-extern unsigned char compaddr[MAXPLAYERS][12], bridgeaddr[MAXPLAYERS][6];
-extern unsigned char username[MAXPLAYERS][50];
-extern long outbufindex[64];
-extern volatile unsigned char *ecbget, *ecbput, *ipxin, *ipxout;
-extern volatile unsigned char *messin, *messout, *tempinbuf, *tempoutbuf;
-extern volatile unsigned char *rmnethandler;
-extern unsigned short orig_pm_sel, orig_rm_seg, orig_rm_off;
-extern unsigned long orig_pm_off;
-extern void (__interrupt __far *oldnethandler)(void);
-/* Serial IRQ template assembled from realcom.asm. */
+
+static unsigned char multioption = 0, comrateoption = 0;
+volatile long *lastpacket2clock = 0, *totalclockinreal = 0;
+/* ORIGINAL_DATA: Ken embeds a static C byte array (later MULTI.C:42).
+ * December bytes equal KENGAME.EXE (Nov-1994); see docs/units/multi.md.
+ * realcom.asm is a modern reconstruction, not recovered source. */
 static unsigned char rmbuffer[COMCODEBYTES] =
 {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -67,7 +66,30 @@ static unsigned char rmbuffer[COMCODEBYTES] =
     0xff, 0xb0, 0x20, 0xe6, 0x20, 0x5a, 0x66, 0x59, 0x5b, 0x58, 0xcf,
 };
 short myconnectindex = 0;
-extern struct rminfo RMI;
+short connectpoint2[MAXPLAYERS];
+unsigned char compaddr[MAXPLAYERS][12], mycompaddr[12];
+unsigned char bridgeaddr[MAXPLAYERS][6];
+unsigned char netincnt[MAXPLAYERS], netoutcnt[MAXPLAYERS];
+unsigned char prevpacket[SYNCBUFSIZ], username[MAXPLAYERS][50];
+long connectnum[MAXPLAYERS], rmoffset32, rmsegment16, neti, myconnectnum;
+volatile unsigned char *ecbget, *ecbput, *ipxin;
+
+volatile unsigned char *ipxout, *messout, *messin;
+volatile unsigned char *tempinbuf, *tempoutbuf, *rmnethandler;
+
+/* DOS/4GW real-mode interrupt register frame. */
+struct rminfo {
+    long EDI, ESI, EBP, ESP, EBX, EDX, ECX, EAX;
+    short flags, ES, DS, FS, GS, IP, CS, SP, SS;
+};
+
+void initmultiplayers(unsigned char option, unsigned char rate);
+void uninitmultiplayers(void);
+void sendpacket(short otherconnectindex, unsigned char *buffer, short length);
+short getpacket(short *otherconnectindex, unsigned char *buffer);
+void sendlogon(void);
+void sendlogoff(void);
+long getoutputcirclesize(void);
 
 int neton(void);
 int comon(void);
@@ -572,6 +594,8 @@ long convalloc32(long size)
 long simulateint(unsigned char intnum, long daeax, long daebx, long daecx,
                  long daedx, long daesi, long daedi)
 {
+    /* INFERRED block scope: private trailing BSS; Nov debug has no RMI public. */
+    static struct rminfo RMI;
     union REGS regs;
     struct SREGS sregs;
 

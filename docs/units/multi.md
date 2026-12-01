@@ -159,3 +159,24 @@ library bindings are still read from their original paths. The control's
 records the better `-4r -s` reproduction. Both function runs return 1 for
 remaining mismatches. `--data` prints segment checks and has no function
 rows, so the BSS result must be read from the segment line.
+
+## One translation unit (2026-12-01)
+
+`src/multi/multi.c` is now the whole MULTI object: the 56 BSS definitions of the former `multi_data.c` are declared
+in the file, `RMI` is a function-local static of `simulateint`, and the private header `multi.h` is folded in (Ken's
+own MULTI.C has no header, and no other unit included ours). DOS verification: STRICT 25/25 (8,619 bytes), CONST 118,
+_DATA 396 and _BSS 3,870 bytes VERIFIED, every global at its original address.
+
+What is recovered and what is inferred:
+- Recovered: the declaration groups and their wording follow Ken's surviving MULTI.C (advsys kenbuild2000 SRC.ZIP);
+  the ownership of every object by MULTI follows the November-1994 debug information of KENGAME.EXE.
+- Inferred: the order of the groups in the file. It is one order allowed by the December addresses and the Watcom
+  9.5 BSS rule (docs/BSS_LAYOUT.md); other orders are possible. Per-declaration ledger:
+  [multi_declarations.md](multi_declarations.md).
+
+The real-mode routine. Ken's source keeps it as a static C byte array (`rmbuffer`, "See realcom.asm" in his file).
+The December array (384 bytes) is identical to the copies in BUIL0801/ENGINE.OBJ (1994-08-01) and KENGAME.EXE
+(1994-11-09); the arrays in his later MULTI.C files differ. It is therefore kept as ORIGINAL_DATA in the C file.
+`src/multi/realcom.asm` assembles to the same bytes (MASM 5.10 + WLINK 9.5) but is a modern reconstruction: Ken's
+assembly text, his assembler and its options are not among the held material. It stays in the tree as documentation
+and is not a build input. Evidence and commands: build/workers/netsrc/REPORT.md.

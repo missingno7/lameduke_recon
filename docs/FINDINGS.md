@@ -2217,3 +2217,16 @@ Scratch: build/workers/inl/. No source change was integrated in this pass; every
   21.8 % because every size deviation in a game function displaces all later code; with the engine, MULTI, A.ASM
   and the sound library exact, the only code whose size differs is in the game units (processinput +6,
   moveeffectors +13, operatesectors +100, execute +5, displayrooms +32, operateactivators -4).
+
+## MULTI as one translation unit; the real-mode routine (2026-12-01; worker netsrc, integrated by the supervisor)
+
+- PROVEN src/multi/multi.c is the whole MULTI object (no multi_data.c, no private header): STRICT 25/25, CONST 118,
+  _DATA 396 and _BSS 3,870 bytes VERIFIED, every global at its original address. Full DOS gate OK; verified _BSS
+  1,812,142 -> 1,816,012 bytes.
+- RECOVERED the declaration groups (Ken's surviving MULTI.C) and the ownership of each object (November-1994 debug
+  information). INFERRED the order of the groups in the file: one order allowed by the December addresses and the
+  Watcom 9.5 BSS rule, not recovered text (docs/units/multi_declarations.md).
+- PROVEN the December rmbuffer (384 bytes) equals the arrays in BUIL0801/ENGINE.OBJ (1994-08-01) and KENGAME.EXE
+  (1994-11-09); Ken's later arrays differ. It is his C byte array, kept as ORIGINAL_DATA. src/multi/realcom.asm
+  assembles to the same bytes but is a modern reconstruction (documentation, not a build input). UNDERDETERMINED
+  with the held material: Ken's assembly text for it, his assembler and options.

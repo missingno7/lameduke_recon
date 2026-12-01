@@ -39,7 +39,7 @@ Run `python tools/gate.py` then `python tools/status.py` for live numbers.
 | game_premap | 12 | 10 | 5,413 |
 | game_actors | 18 | 15 | 6,712 |
 
-Totals: 641 STRICT / 666 functions, 214,576 bytes; LameDuke 266 STRICT (161,182 bytes); Apogee Sound System 375 (53,394 bytes); CODE_BYTES_MATCH 0; verified data 10,630 bytes, verified _BSS layout 1,812,142 bytes.
+Totals: 641 STRICT / 666 functions, 214,576 bytes; LameDuke 266 STRICT (161,182 bytes); Apogee Sound System 375 (53,394 bytes); CODE_BYTES_MATCH 0; verified data 10,630 bytes, verified _BSS layout 1,816,012 bytes.
 
 Identified, not reconstructed: Watcom 9.5 runtime (docs/RUNTIME_CENSUS.md), Creative AWE32 and Gravis GF1 vendor objects (docs/AUDIOLIB.md).
 
@@ -56,7 +56,7 @@ Identified, not reconstructed: Watcom 9.5 runtime (docs/RUNTIME_CENSUS.md), Crea
 | 2c1c0-2e700 | MENUES | src/game/menues.c |
 | 2e700-33e5c | GAMEDEF | src/game/gamedef.c |
 | 33e5c-47abf | ENGINE (Build) | src/engine/ENGINE.C |
-| 47abf-49c84 | MULTI (Ken) | src/multi/multi.c (+ realmode.asm, provisional) |
+| 47abf-49c84 | MULTI (Ken) | src/multi/multi.c (one translation unit; rmbuffer is Ken's original byte array) |
 | 49c84-55b30 | Creative AWE32 + Gravis GF1 vendor objects | identity only |
 | 55b30-62d8d | Apogee Sound System (22 C modules) | src/audiolib/ |
 | 62d8d-6b685 | Watcom 9.5 runtime | library |

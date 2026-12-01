@@ -18,7 +18,6 @@ file obj\menues.obj
 file obj\gamedef.obj
 file obj\engine.obj
 file obj\multi.obj
-file obj\mdata.obj
 
 # Vendor archive order (code order and associated data-only members).
 file v\nrpnvar.obj # stock AUDIO nrpnvar
