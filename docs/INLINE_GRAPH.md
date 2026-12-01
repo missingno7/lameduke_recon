@@ -7,26 +7,26 @@ Diagnostic only. A copy is a source call site that is not a direct call in our o
 
 | Helper | Unit | Status | Size | Steering marks | Unmatched callers | Their bytes | Copies | Callers |
 |---|---|---|---:|---:|---:|---:|---:|---|
-| minitext | game | STRICT | 224 | 2 | 5 | 13616 | 13 | displayhighscores, dobonus, main, operatefta, strget |
-| next_text_shade | game | STRICT | 48 | 0 | 4 | 12480 | 4 | displayhighscores, dobonus, main, update_menu_cursor |
-| getpackets | game | STRICT | 1040 | 1 | 3 | 12256 | 7 | main, sync, waitforeverybody |
-| domovethings | game | STRICT | 1968 | 0 | 3 | 12256 | 5 | main, sync, waitforeverybody |
-| record | game | STRICT | 112 | 0 | 3 | 12256 | 5 | main, sync, waitforeverybody |
-| movetransports | game | STRICT | 1680 | 0 | 3 | 12256 | 5 | main, sync, waitforeverybody |
-| gametext | game | STRICT | 256 | 0 | 3 | 12032 | 5 | dobonus, main, strget |
-| myos | game | STRICT | 144 | 0 | 3 | 8944 | 11 | main, strget, update_menu_cursor |
+| minitext | game | STRICT | 224 | 2 | 5 | 13600 | 13 | displayhighscores, dobonus, main, operatefta, strget |
+| next_text_shade | game | STRICT | 48 | 0 | 4 | 12464 | 4 | displayhighscores, dobonus, main, update_menu_cursor |
+| getpackets | game | STRICT | 1040 | 1 | 3 | 12240 | 7 | main, sync, waitforeverybody |
+| domovethings | game | STRICT | 1968 | 0 | 3 | 12240 | 5 | main, sync, waitforeverybody |
+| record | game | STRICT | 112 | 0 | 3 | 12240 | 5 | main, sync, waitforeverybody |
+| movetransports | game | STRICT | 1680 | 0 | 3 | 12240 | 5 | main, sync, waitforeverybody |
+| gametext | game | STRICT | 256 | 0 | 3 | 12016 | 5 | dobonus, main, strget |
+| myos | game | STRICT | 144 | 0 | 3 | 8928 | 11 | main, strget, update_menu_cursor |
 | operateforcefields | sector | STRICT | 256 | 0 | 2 | 19052 | 3 | cheatkeys, checksectors |
 | ifhitbyweapon | actors | STRICT | 288 | 0 | 2 | 16095 | 8 | moveactors, movestandables |
-| EGS | game | STRICT | 288 | 0 | 2 | 14509 | 2 | lotsofglass, moveeffectors |
-| animatesprites | game | STRICT | 1364 | 1 | 2 | 10772 | 6 | displayrooms, main |
-| draw_water_distortion | game | STRICT | 188 | 0 | 2 | 10772 | 3 | displayrooms, main |
+| EGS | game | STRICT | 288 | 0 | 2 | 14511 | 2 | lotsofglass, moveeffectors |
+| animatesprites | game | STRICT | 1364 | 1 | 2 | 10756 | 6 | displayrooms, main |
+| draw_water_distortion | game | STRICT | 188 | 0 | 2 | 10756 | 3 | displayrooms, main |
 | ssp | actors | STRICT | 144 | 0 | 2 | 7719 | 8 | moveexplosions, movestandables |
 | numtext | game | STRICT | 240 | 0 | 2 | 4560 | 8 | displayhighscores, dobonus |
 | update_air | player | STRICT | 400 | 0 | 1 | 15698 | 1 | processinput |
 | spawn_pistol_tracer | player | NEAR_MATCH | 592 | 2 | 1 | 15698 | 1 | processinput |
 | shoot | player | STRICT | 1728 | 3 | 1 | 15698 | 5 | processinput |
-| FTA | game | STRICT | 144 | 0 | 1 | 14029 | 2 | moveeffectors |
-| lotsofglass | game | NEAR_MATCH | 480 | 0 | 1 | 14029 | 1 | moveeffectors |
+| FTA | game | STRICT | 144 | 0 | 1 | 14031 | 2 | moveeffectors |
+| lotsofglass | game | NEAR_MATCH | 480 | 0 | 1 | 14031 | 1 | moveeffectors |
 | guts | actors | STRICT | 408 | 0 | 1 | 12360 | 1 | moveactors |
 | spawn_gib | actors | STRICT | 80 | 0 | 1 | 12360 | 5 | moveactors |
 | ifsquished | actors | STRICT | 384 | 0 | 1 | 12360 | 1 | moveactors |
@@ -37,18 +37,18 @@ Diagnostic only. A copy is a source call site that is not a direct call in our o
 | setanimation | sector | STRICT | 144 | 0 | 1 | 10388 | 23 | operatesectors |
 | checkcursectnums | sector | STRICT | 80 | 0 | 1 | 10388 | 1 | operatesectors |
 | activatewarpelevators | sector | STRICT | 380 | 0 | 1 | 10388 | 4 | operatesectors |
-| resetprestat | premap | STRICT | 616 | 0 | 1 | 9992 | 1 | prelevel |
-| resetplayer | premap | STRICT | 336 | 0 | 1 | 9992 | 1 | prelevel |
-| spawn | premap | NEAR_MATCH | 8736 | 3 | 1 | 9992 | 1 | prelevel |
-| wait_for_players | game | STRICT | 928 | 0 | 1 | 7472 | 1 | main |
-| playback | game | STRICT | 3184 | 2 | 1 | 7472 | 1 | main |
-| displayrooms | game | NEAR_MATCH | 3300 | 0 | 1 | 7472 | 3 | main |
-| cameratext | game | STRICT | 720 | 0 | 1 | 7472 | 1 | main |
-| displaystatus | game | STRICT | 2352 | 0 | 1 | 7472 | 1 | main |
-| numtext_fixed | game | STRICT | 128 | 0 | 1 | 7472 | 6 | main |
-| operatefta | game | NEAR_MATCH | 560 | 0 | 1 | 7472 | 1 | main |
-| strget | game | NEAR_MATCH | 1024 | 2 | 1 | 7472 | 1 | main |
-| sync | game | NEAR_MATCH | 2832 | 0 | 1 | 7472 | 1 | main |
+| resetprestat | premap | STRICT | 616 | 0 | 1 | 9976 | 1 | prelevel |
+| resetplayer | premap | STRICT | 336 | 0 | 1 | 9976 | 1 | prelevel |
+| spawn | premap | NEAR_MATCH | 8736 | 3 | 1 | 9976 | 1 | prelevel |
+| wait_for_players | game | STRICT | 928 | 0 | 1 | 7456 | 1 | main |
+| playback | game | STRICT | 3184 | 2 | 1 | 7456 | 1 | main |
+| displayrooms | game | NEAR_MATCH | 3300 | 0 | 1 | 7456 | 3 | main |
+| cameratext | game | STRICT | 720 | 0 | 1 | 7456 | 1 | main |
+| displaystatus | game | STRICT | 2352 | 0 | 1 | 7456 | 1 | main |
+| numtext_fixed | game | STRICT | 128 | 0 | 1 | 7456 | 6 | main |
+| operatefta | game | NEAR_MATCH | 560 | 0 | 1 | 7456 | 1 | main |
+| strget | game | NEAR_MATCH | 1024 | 2 | 1 | 7456 | 1 | main |
+| sync | game | NEAR_MATCH | 2832 | 0 | 1 | 7456 | 1 | main |
 | move_actor | gamedef | STRICT | 776 | 0 | 1 | 7429 | 1 | execute |
 | getincangle | gamedef | STRICT | 64 | 0 | 1 | 6580 | 1 | parse |
 | spawn_blood | actors | STRICT | 112 | 0 | 1 | 3984 | 3 | moveexplosions |
@@ -58,14 +58,14 @@ Diagnostic only. A copy is a source call site that is not a direct call in our o
 | Function | Unit | Size | Steering marks | Inline copies it carries | Direct calls that differ (ours / original) |
 |---|---|---:|---:|---|---|
 | processinput | player | 15698 | 3 | shoot x5, spawn_pistol_tracer x1, update_air x1 | - |
-| moveeffectors | game | 14029 | 2 | EGS x1, FTA x2, lotsofglass x1 | - |
+| moveeffectors | game | 14031 | 2 | EGS x1, FTA x2, lotsofglass x1 | - |
 | moveactors | actors | 12360 | 9 | guts x1, ifhitbyweapon x5, ifsquished x1, spawn_gib x5 | - |
 | checksectors | sector | 11448 | 0 | checkhitswitch x1, operateactivators x4, operateforcefields x2, operatemasterswitches x2 | - |
 | operatesectors | sector | 10388 | 2 | activatewarpelevators x4, checkcursectnums x1, getanimationgoal x4, setanimation x23 | - |
-| prelevel | premap | 9992 | 0 | resetplayer x1, resetprestat x1, spawn x1 | - |
+| prelevel | premap | 9976 | 0 | resetplayer x1, resetprestat x1, spawn x1 | - |
 | spawn | premap | 8736 | 3 | - | - |
 | cheatkeys | sector | 7604 | 1 | operateforcefields x1 | - |
-| main | game | 7472 | 2 | animatesprites x4, cameratext x1, displayrooms x3, displaystatus x1, domovethings x3, draw_water_distortion x2, gametext x2, getpackets x3, minitext x3, movetransports x3, myos x8, next_text_shade x1, numtext_fixed x6, operatefta x1, playback x1, record x3, strget x1, sync x1, wait_for_players x1 | - |
+| main | game | 7456 | 1 | animatesprites x4, cameratext x1, displayrooms x3, displaystatus x1, domovethings x3, draw_water_distortion x2, gametext x2, getpackets x3, minitext x3, movetransports x3, myos x8, next_text_shade x1, numtext_fixed x6, operatefta x1, playback x1, record x3, strget x1, sync x1, wait_for_players x1 | - |
 | execute | gamedef | 7429 | 0 | move_actor x1 | - |
 | parse | gamedef | 6580 | 0 | getincangle x1 | - |
 | operateactivators | sector | 4992 | 0 | - | - |

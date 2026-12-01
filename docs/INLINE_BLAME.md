@@ -31,8 +31,8 @@ A row is one instruction of our build; differing rows are charged to the functio
 
 | Function | Rows | Differing rows | In its own text | In inlined helpers (differing / rows) |
 |---|---:|---:|---:|---|
-| moveeffectors | 3220 | 1087 | 1060 / 3094 | FTA 17/74, lotsofglass 10/52 |
-| main | 1841 | 279 | 80 / 915 | sync 79/234, playback 42/129, displayrooms 28/282, strget 24/119, gametext 20/142, wait_for_players 6/20 |
+| moveeffectors | 3221 | 1065 | 1044 / 3094 | FTA 12/74, lotsofglass 9/53 |
+| main | 1838 | 272 | 81 / 912 | sync 79/234, playback 38/129, displayrooms 26/282, strget 24/119, gametext 18/142, wait_for_players 6/20 |
 | dobonus | 986 | 742 | 98 / 244 | minitext 553/485, numtext 74/113, gametext 17/143, next_text_shade 0/1 |
 | displayrooms | 778 | 794 | 37 / 104 | animatesprites 740/626, draw_water_distortion 17/48 |
 | sync | 721 | 265 | 90 / 291 | getpackets 175/430 |
@@ -47,8 +47,8 @@ A row is one instruction of our build; differing rows are charged to the functio
 
 | Function | Rows | Differing rows | In its own text | In inlined helpers (differing / rows) |
 |---|---:|---:|---:|---|
-| prelevel | 2175 | 877 | 108 / 298 | spawn 735/1814, resetprestat 34/63 |
-| spawn | 2184 | 694 | 694 / 2184 | - |
+| prelevel | 2171 | 918 | 103 / 297 | spawn 781/1811, resetprestat 34/63 |
+| spawn | 2185 | 670 | 670 / 2185 | - |
 
 ## game_actors
 
@@ -62,8 +62,8 @@ A row is one instruction of our build; differing rows are charged to the functio
 
 | Helper | Differing rows | Rows in copies | Share | Callers (differing / rows) |
 |---|---:|---:|---:|---|
+| spawn | 781 | 1811 | 43 % | prelevel 781/1811 |
 | animatesprites | 740 | 626 | 118 % | displayrooms 740/626 |
-| spawn | 735 | 1814 | 41 % | prelevel 735/1814 |
 | minitext | 594 | 852 | 70 % | dobonus 553/485, strget 19/58, displayhighscores 16/231, operatefta 6/78 |
 | setanimation | 560 | 829 | 68 % | operatesectors 560/829 |
 | shoot | 493 | 2077 | 24 % | processinput 493/2077 |
@@ -74,21 +74,21 @@ A row is one instruction of our build; differing rows are charged to the functio
 | numtext | 77 | 138 | 56 % | dobonus 74/113, displayhighscores 3/25 |
 | ifhitbyweapon | 76 | 450 | 17 % | moveactors 50/261, movestandables 26/189 |
 | move_actor | 52 | 177 | 29 % | execute 52/177 |
-| gametext | 52 | 356 | 15 % | main 20/142, dobonus 17/143, strget 15/71 |
+| gametext | 50 | 356 | 14 % | main 18/142, dobonus 17/143, strget 15/71 |
 | ssp | 44 | 246 | 18 % | moveexplosions 29/194, movestandables 15/52 |
-| playback | 42 | 129 | 33 % | main 42/129 |
 | myos | 41 | 69 | 59 % | strget 39/60, update_menu_cursor 2/9 |
 | operateforcefields | 40 | 52 | 77 % | cheatkeys 40/52 |
+| playback | 38 | 129 | 29 % | main 38/129 |
 | resetprestat | 34 | 63 | 54 % | prelevel 34/63 |
-| displayrooms | 28 | 282 | 10 % | main 28/282 |
+| displayrooms | 26 | 282 | 9 % | main 26/282 |
 | strget | 24 | 119 | 20 % | main 24/119 |
 | getanimationgoal | 18 | 42 | 43 % | operatesectors 18/42 |
-| FTA | 17 | 74 | 23 % | moveeffectors 17/74 |
 | draw_water_distortion | 17 | 48 | 35 % | displayrooms 17/48 |
 | EGS | 17 | 79 | 22 % | lotsofglass 17/79 |
 | getincangle | 15 | 50 | 30 % | parse 15/50 |
 | checkhitswitch | 14 | 136 | 10 % | checksectors 14/136 |
-| lotsofglass | 10 | 52 | 19 % | moveeffectors 10/52 |
+| FTA | 12 | 74 | 16 % | moveeffectors 12/74 |
+| lotsofglass | 9 | 53 | 17 % | moveeffectors 9/53 |
 | spawn_blood | 9 | 83 | 11 % | moveexplosions 9/83 |
 | checkcursectnums | 8 | 18 | 44 % | operatesectors 8/18 |
 | update_air | 7 | 73 | 10 % | processinput 7/73 |

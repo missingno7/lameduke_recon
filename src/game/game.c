@@ -2465,15 +2465,12 @@ void moveeffectors(void)
             }
             break;
         case 3: {
-            short palette;
-            short endwall;
 
             if (t[4] == 0)
                 break;
             if ((randomstash / (sprite[i].hitag + 1)) & 1) {
-                palette = sprite[i].owner;
-                sector[sect].ceilingpal = palette >> 8;
-                sector[sect].floorpal = palette;
+                sector[sect].ceilingpal = sprite[i].owner >> 8;
+                sector[sect].floorpal = sprite[i].owner & 0xff;
                 t[0] = sprite[i].shade;
             } else {
                 sector[sect].ceilingpal = 0;
@@ -2494,7 +2491,7 @@ void moveeffectors(void)
                 t[1] = sprite[i].shade;
                 t[0] = sprite[i].shade;
                 sector[sect].ceilingpal = sprite[i].owner >> 8;
-                sector[sect].floorpal = sprite[i].owner;
+                sector[sect].floorpal = sprite[i].owner & 0xff;
             } else {
                 t[1] = t[2];
                 sector[sect].ceilingpal = 0;
@@ -2502,10 +2499,8 @@ void moveeffectors(void)
                 sector[sect].floorpal = 0;
             }
             sector[sect].ceilingshade = sector[sect].floorshade = t[1];
-            endwall = (short)sector[sect].wallptr;
-            x = endwall;
-            endwall += sector[sect].wallnum;
-            for (; x < endwall; x++)
+            endwall = sector[sect].wallptr + sector[sect].wallnum;
+            for (x = (short)sector[sect].wallptr; x < endwall; x++)
                 if (!(wall[x].hitag & 1))
                     wall[x].shade = t[0];
             break;
@@ -3002,11 +2997,11 @@ void moveeffectors(void)
                 for (j = startwall; j < endwall; j++)
                     if (sector[wall[j].nextsector1].hitag == sector[l].hitag)
                         wall[j].picnum = 49;
-                q = 0x80000000;
+                j = 0x80000000;
                 for (x = 0; x < t[0]; x++) {
                     l = msx[t[1] + x];
-                    if (q < sector[l].floorz && (sector[l].lotag & 1)) {
-                        q = sector[l].floorz;
+                    if (j < sector[l].floorz && (sector[l].lotag & 1)) {
+                        j = sector[l].floorz;
                         t[2] = l;
                     }
                 }
@@ -3024,7 +3019,7 @@ void moveeffectors(void)
                             sector[l].floorz = sector[l].ceilingz;
                     }
                 }
-                if (sector[sect].floorz < sprite[i].z) {
+                if (sprite[i].z > sector[sect].floorz) {
                     deletesprite(i);
                     goto BOLT;
                 }

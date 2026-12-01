@@ -2330,3 +2330,10 @@ DATA_SEGMENTS.md). Audit: build/workers/alst/lineaudit.py.
   blocks, but the GPSPEED site equals the original in all 46 bound bytes and all seven stack homes of the original
   are reproduced; with (3) added the store compiles to 38 bytes and homes move
   (build/workers/h-dv-gamedef/f2/REPORT.md, HOMES.md, palette/premap.c).
+- moveeffectors (2026-12-01, worker h-dv-gsmall round 2): 461 -> 467/492 blocks, 14,047 -> 14,031 B (original
+  14,016), frame 0x60; integrated. STRONG: case 23 is complete (26/26): the highest-neighbour search reuses `j`
+  (not `q`) and the deletion test is `sprite[i].z > sector[sect].floorz`. Case 3 (7/8): no `palette` temporary;
+  `sector[sect].ceilingpal = sprite[i].owner >> 8; sector[sect].floorpal = sprite[i].owner & 0xff;` as in Duke 1.5,
+  wall loop `endwall = wallptr + wallnum; for (x = (short)wallptr; x < endwall; x++)`. `j` alone gives frame 0x5c;
+  the combination restores 0x60. Open: case 4, 18 B and three instructions long
+  (build/workers/h-dv-gsmall/f2/REPORT.md).
